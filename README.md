@@ -1,6 +1,6 @@
 # Coup
 
-Online multiplayer Coup for 2–6 players. Text-first UI, authoritative server, deterministic seeded engine.
+Online multiplayer Coup for 2–6 players. First-person emerald-and-stone battlefield UI, authoritative server, deterministic seeded engine.
 
 ## Rules implemented
 
@@ -25,6 +25,8 @@ npm start
 ```
 
 Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo.
+
+The match view is a first-person table: opponents across the felt, a right-side Resolution stack, physical coin stacks, and a fanned hand. Hover a card to zoom its exact role ability and block rules.
 
 Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends.
 
