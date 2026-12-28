@@ -6,3 +6,5 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+test-results/
+playwright-report/
