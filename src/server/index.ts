@@ -26,6 +26,8 @@ import { narrateCommand } from "../shared/narrate.ts";
 import {
   assertNoHiddenLeak,
   buildSnapshot,
+  turnIdOf,
+  windowIdOf,
   type RoomView,
 } from "../shared/snapshot.ts";
 
@@ -779,6 +781,22 @@ export function startServer(
         }
         const snapshot = buildSnapshot(roomView(room), session.occupantId, "player");
         send(socket, { type: "snapshot", snapshot });
+        return;
+      }
+      if (data.turnId !== undefined && data.turnId !== turnIdOf(room.game)) {
+        send(socket, {
+          type: "error",
+          code: "stale_turn",
+          message: "turnId does not match the current turn",
+        });
+        return;
+      }
+      if (data.windowId !== undefined && data.windowId !== windowIdOf(room.game)) {
+        send(socket, {
+          type: "error",
+          code: "stale_window",
+          message: "windowId does not match the current response window",
+        });
         return;
       }
       const result = applySeatCommand(
