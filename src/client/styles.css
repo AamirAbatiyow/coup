@@ -1,0 +1,35 @@
+:root {
+  color: #111;
+  background: #fff;
+  font: 16px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 52rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+}
+h1, h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+label, button, input {
+  font: inherit;
+}
+section, p, pre, ol {
+  margin: 0 0 0.75rem;
+}
+button {
+  display: inline-block;
+  margin: 0.15rem 0.35rem 0.15rem 0;
+}
+#players, #log {
+  white-space: pre-wrap;
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+}
+#error {
+  color: #a00;
+}

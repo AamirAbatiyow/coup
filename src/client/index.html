@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coup</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Coup</h1>
+      <p id="status">Create or join a room.</p>
+      <section id="lobby">
+        <label>Name <input id="name" maxlength="24" value="Player" /></label>
+        <button id="create" type="button">Create room</button>
+        <label>Room code <input id="code" maxlength="4" /></label>
+        <button id="join" type="button">Join</button>
+        <button id="spectate" type="button">Spectate</button>
+      </section>
+      <section id="table" hidden>
+        <p id="roomline"></p>
+        <p id="you"></p>
+        <pre id="players"></pre>
+        <div id="actions"></div>
+        <h2>Transcript</h2>
+        <ol id="log"></ol>
+      </section>
+      <p id="error"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
