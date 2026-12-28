@@ -34,6 +34,8 @@ type Snapshot = {
   exchangePlayerId: string | null;
   proveClaimantId: string | null;
   winnerId: string | null;
+  turn: number;
+  windowId: number;
   legal: Command[];
   log: string[];
 };
@@ -88,7 +90,13 @@ class Client {
   }
 
   command(command: unknown, commandId: string = crypto.randomUUID()): void {
-    this.send({ type: "command", commandId, command });
+    this.send({
+      type: "command",
+      commandId,
+      command,
+      windowId: this.snapshot?.windowId ?? 0,
+      turnId: this.snapshot?.turn ?? 0,
+    });
   }
 
   close(): void {
@@ -411,6 +419,8 @@ async function testSpoof(base: string): Promise<string> {
     type: "command",
     commandId: "spoof-command-1",
     command: { kind: "income" },
+    windowId: other.snapshot?.windowId ?? 0,
+    turnId: other.snapshot?.turn ?? 0,
     playerId: host.playerId,
   });
   await other.waitFor(() => other.errors.some((error) => error.code === "spoofed_player"), "spoof reject");
