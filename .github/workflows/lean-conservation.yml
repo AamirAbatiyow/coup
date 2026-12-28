@@ -1,0 +1,20 @@
+name: lean-conservation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lean-conservation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formal/lean-conservation
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build proofs, print axioms, run mutation test
+        run: bash run.sh

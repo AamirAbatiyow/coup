@@ -39,6 +39,12 @@ npm run harness
 npm run fuzz
 ```
 
+Lean 4 conservation proofs for the 15-card economy live in `formal/lean-conservation`. After installing Lean via elan:
+
+```bash
+bash formal/lean-conservation/run.sh
+```
+
 `npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, spoofing, duplicate commands, hidden-card leak scans, reconnects, host transfer, a bot game, and 2, 4, and 6 player games with rematch. `npm run fuzz` plays 100,000 games and checks invariants after every transition.
 
 ## Table rules on the wire
