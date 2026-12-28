@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#0B0B0C"/>
+  <polygon points="32,6 58,32 32,58 6,32" fill="none" stroke="#D4AF77" stroke-width="2.4"/>
+  <polygon points="32,16 48,32 32,48 16,32" fill="none" stroke="#C5A572" stroke-width="1.4"/>
+  <text x="32" y="37" text-anchor="middle" fill="#F3E6C8" font-family="Palatino, serif" font-size="14">C</text>
+</svg>

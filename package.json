@@ -2,7 +2,7 @@
   "name": "coup",
   "version": "1.0.0",
   "private": true,
-  "description": "Online multiplayer Coup with a deterministic state machine, bots, and a text-first UI",
+  "description": "Online multiplayer Coup with a deterministic state machine, bots, and an Art Deco speakeasy UI",
   "type": "module",
   "scripts": {
     "dev": "tsx src/server/index.ts",

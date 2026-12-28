@@ -3,76 +3,125 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coup</title>
+    <title>Coup · The Velvet Room</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
+    <div class="sunburst" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <p class="eyebrow">After hours · Members only</p>
       <h1>Coup</h1>
+      <p class="house-line">The Velvet Room</p>
       <p id="status">Connecting…</p>
     </header>
 
     <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
+      <section id="home" class="deco-panel home-panel">
+        <p class="kicker">Private table</p>
+        <h2>Reserve a seat</h2>
+        <p class="lede">
+          Online Coup for 2–6 players. Influence stays face-down until it is lost.
+        </p>
         <p class="note">
           Official 2-player rule: the starting player begins with 1 coin; the
           other player begins with 2. Everyone else starts with 2 coins.
         </p>
         <label>
           Display name
-          <input id="name" maxlength="20" autocomplete="nickname" />
+          <input id="name" maxlength="20" autocomplete="nickname" placeholder="Your name at the table" />
         </label>
         <div class="row">
-          <button id="create" type="button">Create room</button>
+          <button id="create" type="button" class="btn btn-gold">Create room</button>
         </div>
+        <div class="split-rule" aria-hidden="true"><span>or join</span></div>
         <label>
           Room code
-          <input id="room" maxlength="8" autocomplete="off" />
+          <input id="room" maxlength="8" autocomplete="off" placeholder="ABCD" />
         </label>
         <div class="row">
-          <button id="join" type="button">Join room</button>
+          <button id="join" type="button" class="btn">Join room</button>
         </div>
         <p id="home-error" class="error" hidden></p>
       </section>
 
-      <section id="lobby" hidden>
+      <section id="lobby" class="deco-panel lobby-panel" hidden>
+        <p class="kicker">The door is open</p>
         <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
-          Invite:
+        <p class="invite-row">
+          Invite
           <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
+          <button id="copy-invite" type="button" class="btn btn-small">Copy link</button>
         </p>
         <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
+        <ul id="seat-list" class="seat-list"></ul>
         <div class="row" id="lobby-actions"></div>
         <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
       </section>
 
       <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+        <div class="table-layout">
+          <div class="table-stage deco-panel">
+            <div class="phase-banner">
+              <p class="kicker">Live table</p>
+              <h2 id="phase-header">Game</h2>
+              <p id="meta"></p>
+            </div>
+
+            <div id="challenge-bar" class="challenge-bar" hidden>
+              <p id="challenge-copy" class="challenge-copy"></p>
+              <div id="challenge-actions" class="challenge-actions"></div>
+            </div>
+
+            <div class="felt">
+              <h3 class="section-label">Players</h3>
+              <ul id="players" class="player-ring"></ul>
+            </div>
+
+            <div class="action-dock">
+              <h3 class="section-label">Actions</h3>
+              <div id="choices" class="choices"></div>
+            </div>
+
+            <div class="hand-block">
+              <h3 class="section-label">Your influence</h3>
+              <div id="your-cards" class="your-cards"></div>
+            </div>
+
+            <div class="row table-controls">
+              <button id="rematch" type="button" class="btn btn-gold" hidden>Rematch</button>
+              <button id="leave" type="button" class="btn">Leave</button>
+            </div>
+            <p class="help">
+              Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
+              confirm exchange.
+            </p>
+          </div>
+
+          <aside class="event-ledger deco-panel">
+            <h3 class="section-label">Event log</h3>
+            <ol id="feed"></ol>
+          </aside>
         </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
-        <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
-          <button id="leave" type="button">Leave</button>
+
+        <div id="exchange" class="exchange-modal" hidden>
+          <div class="exchange-backdrop" data-exchange-dismiss></div>
+          <div class="exchange-dialog deco-panel" role="dialog" aria-modal="true" aria-labelledby="exchange-title">
+            <p class="kicker">Ambassador</p>
+            <h2 id="exchange-title">Exchange with the Court</h2>
+            <p id="exchange-help">Choose cards to keep. Court draws are included.</p>
+            <div id="exchange-pool" class="exchange-pool"></div>
+            <button id="exchange-confirm" type="button" class="btn btn-gold">Confirm exchange</button>
+          </div>
         </div>
-        <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
-        </p>
       </section>
     </main>
 
