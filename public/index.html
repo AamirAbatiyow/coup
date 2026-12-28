@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to table</a>
     <div class="walnut-table">
       <div class="table-inlay">
         <header class="court-header">
@@ -25,9 +26,9 @@
           </div>
         </header>
 
-        <main>
+        <main id="main">
           <section id="home" class="parchment-panel home-panel">
-            <h2>The antechamber</h2>
+            <h2 tabindex="-1">The antechamber</h2>
             <p class="lede">
               Sit at the royal table. Hidden influence stays hidden. Bluff,
               challenge, and outlast the court.
@@ -36,7 +37,7 @@
               Official 2-player rule: the starting player begins with 1 coin; the
               other player begins with 2. Everyone else starts with 2 coins.
             </p>
-            <div class="crest-row" aria-hidden="true">
+            <div class="crest-row">
               <figure><img src="/art/duke.svg" alt="" /><figcaption>Duke</figcaption></figure>
               <figure><img src="/art/assassin.svg" alt="" /><figcaption>Assassin</figcaption></figure>
               <figure><img src="/art/captain.svg" alt="" /><figcaption>Captain</figcaption></figure>
@@ -62,7 +63,7 @@
 
           <section id="lobby" class="parchment-panel" hidden>
             <p class="eyebrow">Chamber of seats</p>
-            <h2>Lobby <span id="lobby-code" class="room-code"></span></h2>
+            <h2 tabindex="-1">Lobby <span id="lobby-code" class="room-code"></span></h2>
             <p class="invite-line">
               Invite:
               <a id="invite" href="#"></a>
@@ -77,7 +78,7 @@
           <section id="game" hidden>
             <div class="phase-banner parchment-panel">
               <p class="eyebrow">The court is in session</p>
-              <h2 id="phase-header">Game</h2>
+              <h2 id="phase-header" tabindex="-1" aria-live="polite">Game</h2>
               <p id="meta"></p>
             </div>
 
@@ -111,16 +112,17 @@
 
             <section class="ledger parchment-panel">
               <h3>Court ledger</h3>
-              <ol id="feed"></ol>
+              <ol id="feed" tabindex="0" aria-label="Court ledger"></ol>
             </section>
 
             <div class="row game-footer">
               <button id="rematch" type="button" class="btn-bronze" hidden>Rematch</button>
               <button id="leave" type="button">Leave table</button>
             </div>
-            <p class="help">
+            <p class="help parchment-help">
               Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-              confirm exchange.
+              confirm exchange. Shortcuts apply while the table is focused, not
+              while Leave or Rematch is focused.
             </p>
           </section>
         </main>

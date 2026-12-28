@@ -48,6 +48,7 @@ let session = loadSession();
 let latestLobby = null;
 let latestGame = null;
 let exchangeKeep = new Set();
+let lastView = null;
 
 function loadSession() {
   try {
@@ -189,7 +190,7 @@ function crestImg(character, className) {
 }
 
 function makeFaceCard(character, mini) {
-  const card = document.createElement("article");
+  const card = document.createElement("div");
   card.className = mini ? "mini-card" : "play-card";
   card.append(crestImg(character, mini ? "" : "crest"));
   const label = document.createElement("span");
@@ -207,7 +208,7 @@ function makeFaceCard(character, mini) {
 }
 
 function makeBackCard(mini) {
-  const card = document.createElement("article");
+  const card = document.createElement("div");
   card.className = mini ? "mini-card back" : "play-card back";
   const img = document.createElement("img");
   img.src = "/art/card-back.svg";
@@ -225,32 +226,68 @@ function makeCoins(count) {
   img.alt = "";
   wrap.append(img);
   const text = document.createElement("span");
-  text.textContent = `${count} ${count === 1 ? "coin" : "coins"}`;
+  text.textContent =
+    count >= 10
+      ? `${count} coins · must Coup`
+      : `${count} ${count === 1 ? "coin" : "coins"}`;
   wrap.append(text);
-  wrap.setAttribute(
-    "aria-label",
-    `${count} ${count === 1 ? "coin" : "coins"}${count >= 10 ? ", must coup" : ""}`,
-  );
   return wrap;
+}
+
+function currentView() {
+  if (!latestLobby) return "home";
+  if (!latestGame) return "lobby";
+  return "game";
+}
+
+function focusViewHeading(view) {
+  const heading =
+    view === "home"
+      ? document.querySelector("#home h2")
+      : view === "lobby"
+        ? document.querySelector("#lobby h2")
+        : els.phaseHeader;
+  heading?.focus();
+}
+
+function restoreGameFocus() {
+  const active = document.activeElement;
+  if (active && active !== document.body && active !== document.documentElement) {
+    return;
+  }
+  const next =
+    els.choices.querySelector("button") ||
+    els.exchangePool.querySelector("button") ||
+    els.phaseHeader;
+  next?.focus();
 }
 
 function render() {
   const inRoom = Boolean(latestLobby);
   const inGame = Boolean(latestGame);
+  const view = currentView();
+  const viewChanged = lastView !== null && lastView !== view;
   els.home.hidden = inRoom;
   els.lobby.hidden = !inRoom || inGame;
   els.game.hidden = !inGame;
 
   if (!inRoom) {
     els.status.textContent = ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent;
+    if (viewChanged) focusViewHeading("home");
+    lastView = view;
     return;
   }
 
   if (!inGame) {
     renderLobby();
+    if (viewChanged) focusViewHeading("lobby");
+    lastView = view;
     return;
   }
   renderGame();
+  if (viewChanged) focusViewHeading("game");
+  else restoreGameFocus();
+  lastView = view;
 }
 
 function renderLobby() {
@@ -340,6 +377,7 @@ function renderGame() {
       tags.className = "seat-tags";
       const tagBits = [];
       if (p.id === game.youId) tagBits.push("you");
+      if (acting.has(p.id)) tagBits.push("to act");
       if (!p.alive) tagBits.push("eliminated");
       tags.textContent = tagBits.join(" · ");
       nameRow.append(name, tags);
@@ -413,6 +451,7 @@ function renderChoices(game) {
         const caption = document.createElement("span");
         caption.textContent = `${index + 1}. ${character}`;
         button.append(caption);
+        button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
           if (exchangeKeep.has(index)) exchangeKeep.delete(index);
           else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
@@ -507,7 +546,12 @@ document.getElementById("join").addEventListener("click", () => {
 });
 document.getElementById("copy-invite").addEventListener("click", async () => {
   if (!latestLobby) return;
-  await navigator.clipboard.writeText(`${location.origin}${latestLobby.invitePath}`);
+  try {
+    await navigator.clipboard.writeText(`${location.origin}${latestLobby.invitePath}`);
+    els.status.textContent = "Invite link copied";
+  } catch {
+    els.status.textContent = "Could not copy invite link";
+  }
 });
 document.getElementById("leave").addEventListener("click", () => send({ type: "leave" }));
 els.rematch.addEventListener("click", () => send({ type: "rematch" }));
@@ -516,6 +560,16 @@ els.exchangeConfirm.addEventListener("click", confirmExchange);
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
   if (!latestGame) return;
+  const target = event.target;
+  if (
+    target instanceof HTMLElement &&
+    (target.closest("#leave") ||
+      target.closest("#rematch") ||
+      target.closest("#copy-invite") ||
+      target.closest("a"))
+  ) {
+    return;
+  }
   const key = event.key.toLowerCase();
   if (key >= "1" && key <= "9") {
     const choice = latestGame.legal[Number(key) - 1];
