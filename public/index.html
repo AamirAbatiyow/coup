@@ -3,75 +3,112 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coup</title>
+    <title>COUP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=IBM+Plex+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Connecting…</p>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="mast">
+      <p class="kicker">HIDDEN INFLUENCE · 2–6 PLAYERS</p>
+      <h1>COUP</h1>
+      <p id="status" class="status-pill" aria-live="polite">Connecting…</p>
     </header>
 
     <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
+      <section id="home" class="panel">
+        <p class="lede">Bluff. Challenge. Take the table.</p>
         <p class="note">
           Official 2-player rule: the starting player begins with 1 coin; the
           other player begins with 2. Everyone else starts with 2 coins.
         </p>
+        <div class="role-row" aria-label="Court roles">
+          <figure class="role-chip">
+            <img src="/stamps/duke.svg" alt="" width="72" height="72" />
+            <figcaption>Duke · Tax</figcaption>
+          </figure>
+          <figure class="role-chip">
+            <img src="/stamps/assassin.svg" alt="" width="72" height="72" />
+            <figcaption>Assassin · Kill</figcaption>
+          </figure>
+          <figure class="role-chip">
+            <img src="/stamps/captain.svg" alt="" width="72" height="72" />
+            <figcaption>Captain · Steal</figcaption>
+          </figure>
+          <figure class="role-chip">
+            <img src="/stamps/ambassador.svg" alt="" width="72" height="72" />
+            <figcaption>Ambassador · Swap</figcaption>
+          </figure>
+          <figure class="role-chip">
+            <img src="/stamps/contessa.svg" alt="" width="72" height="72" />
+            <figcaption>Contessa · Block</figcaption>
+          </figure>
+        </div>
         <label>
           Display name
           <input id="name" maxlength="20" autocomplete="nickname" />
         </label>
         <div class="row">
-          <button id="create" type="button">Create room</button>
+          <button id="create" class="btn btn-acid" type="button">Create room</button>
         </div>
         <label>
           Room code
           <input id="room" maxlength="8" autocomplete="off" />
         </label>
         <div class="row">
-          <button id="join" type="button">Join room</button>
+          <button id="join" class="btn" type="button">Join room</button>
         </div>
         <p id="home-error" class="error" hidden></p>
       </section>
 
-      <section id="lobby" hidden>
-        <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
+      <section id="lobby" class="panel" hidden>
+        <h2>Lobby <span id="lobby-code" class="room-code"></span></h2>
+        <p class="invite-line">
           Invite:
           <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
+          <button id="copy-invite" class="btn btn-small" type="button">Copy link</button>
         </p>
         <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
+        <ul id="seat-list" class="seat-list"></ul>
         <div class="row" id="lobby-actions"></div>
         <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
       </section>
 
       <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+        <div id="phase-banner" class="phase-banner">
+          <h2 id="phase-header" aria-live="polite">Game</h2>
+          <p id="meta"></p>
         </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
+
+        <h3 class="section-label">Table</h3>
+        <ul id="players" class="player-grid"></ul>
+
+        <h3 class="section-label">Your influence</h3>
+        <div id="your-cards" class="your-cards"></div>
+
+        <h3 class="section-label">Actions</h3>
+        <div id="choices" class="choices"></div>
+        <div id="exchange" class="exchange-panel" hidden>
+          <p id="exchange-note">Choose cards to keep. Court draws are included.</p>
+          <div id="exchange-pool" class="choices stamp-choices"></div>
+          <p id="exchange-error" class="error" hidden></p>
+          <button id="exchange-confirm" class="btn btn-acid" type="button">Confirm exchange</button>
+        </div>
+
+        <h3 class="section-label">Event feed</h3>
+        <ol id="feed" class="feed"></ol>
         <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
-          <button id="leave" type="button">Leave</button>
+          <button id="rematch" class="btn btn-acid" type="button" hidden>Rematch</button>
+          <button id="leave" class="btn" type="button">Leave</button>
         </div>
         <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
+          Keyboard: 1-9 choose or toggle exchange cards, C challenge, P pass, B
+          first block, Enter confirm exchange.
         </p>
       </section>
     </main>
