@@ -1,0 +1,33 @@
+name: assassinate-edgecases
+
+on:
+  push:
+    paths:
+      - "formal/assassinate-edgecases/**"
+      - "packages/coup-engine/**"
+      - ".github/workflows/assassinate-edgecases.yml"
+  pull_request:
+    paths:
+      - "formal/assassinate-edgecases/**"
+      - "packages/coup-engine/**"
+      - ".github/workflows/assassinate-edgecases.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run Assassinate edge-case suite
+        run: bash formal/assassinate-edgecases/run.sh
