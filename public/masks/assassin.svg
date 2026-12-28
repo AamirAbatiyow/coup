@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Assassin mask">
+  <defs>
+    <linearGradient id="asnEnamel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2430"/>
+      <stop offset="1" stop-color="#0c0a10"/>
+    </linearGradient>
+    <linearGradient id="asnEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b1e3f"/>
+      <stop offset="1" stop-color="#d4af67"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 56c8-30 30-46 64-46s56 16 64 46c-10 24-30 40-64 40S26 80 16 56z" fill="url(#asnEnamel)" stroke="url(#asnEdge)" stroke-width="3"/>
+  <path d="M22 58l18-8-6 16zm116 0l-18-8 6 16z" fill="#8b1e3f"/>
+  <path d="M48 50h24l-4 10H52zm40 0h24l-4 10H92z" fill="#07060a" stroke="#c9a227" stroke-width="1.4"/>
+  <path d="M80 54l-6 22h12z" fill="#8b1e3f"/>
+  <path d="M36 40c14-8 28-8 40-2M124 40c-14-8-28-8-40-2" fill="none" stroke="#d4af67" stroke-width="1.5"/>
+  <path d="M80 14l4 10h-8z" fill="#c9a227"/>
+  <path d="M50 80c10 6 20 8 30 8s20-2 30-8" fill="none" stroke="#8b1e3f" stroke-width="1.6"/>
+</svg>

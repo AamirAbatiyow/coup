@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Captain mask">
+  <defs>
+    <linearGradient id="capEnamel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f5f72"/>
+      <stop offset="1" stop-color="#0d2a3a"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 58c4-28 28-46 62-46s58 18 62 46c-8 22-28 38-62 38S26 80 18 58z" fill="url(#capEnamel)" stroke="#d4af67" stroke-width="3"/>
+  <path d="M30 70c12-8 22-4 30 2 8-8 20-8 28 0 8-6 18-10 30-2" fill="none" stroke="#7ec8d4" stroke-width="2"/>
+  <ellipse cx="56" cy="50" rx="15" ry="11" fill="#07141c"/>
+  <ellipse cx="104" cy="50" rx="15" ry="11" fill="#07141c"/>
+  <path d="M40 46c8-8 22-8 30 0M90 46c8-8 22-8 30 0" fill="none" stroke="#f3d48a" stroke-width="2"/>
+  <circle cx="80" cy="30" r="7" fill="none" stroke="#d4af67" stroke-width="2"/>
+  <path d="M80 23v14M73 30h14" stroke="#d4af67" stroke-width="1.6"/>
+  <path d="M80 58c-3 8-3 16 0 22 3-6 3-14 0-22z" fill="#d4af67"/>
+  <path d="M24 54c6 2 10 2 14 0M136 54c-6 2-10 2-14 0" stroke="#f3d48a" stroke-width="1.5"/>
+</svg>

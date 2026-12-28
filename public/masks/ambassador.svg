@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Ambassador mask">
+  <defs>
+    <linearGradient id="ambEnamel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe2c8"/>
+      <stop offset="1" stop-color="#cbb892"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 58c4-28 28-46 62-46s58 18 62 46c-8 22-28 38-62 38S26 80 18 58z" fill="url(#ambEnamel)" stroke="#2a3a78" stroke-width="3"/>
+  <path d="M26 40c10-16 24-22 36-18M134 40c-10-16-24-22-36-18" fill="none" stroke="#2a3a78" stroke-width="2"/>
+  <ellipse cx="56" cy="52" rx="16" ry="12" fill="#141a3a"/>
+  <ellipse cx="104" cy="52" rx="16" ry="12" fill="#141a3a"/>
+  <path d="M38 50c10-12 26-12 36 0M86 50c10-12 26-12 36 0" fill="none" stroke="#2a3a78" stroke-width="2"/>
+  <path d="M80 58c-4 10-4 18 0 24 4-6 4-14 0-24z" fill="#2a3a78"/>
+  <circle cx="80" cy="28" r="3" fill="#2a3a78"/>
+  <path d="M44 78c12 8 24 10 36 10s24-2 36-10" fill="none" stroke="#2a3a78" stroke-width="1.5"/>
+  <path d="M32 62c8 4 14 4 20 0M128 62c-8 4-14 4-20 0" fill="none" stroke="#8a7340" stroke-width="1.4"/>
+</svg>
