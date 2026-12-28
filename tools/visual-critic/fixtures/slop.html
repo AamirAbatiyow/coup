@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Slop fixture</title>
+    <style>
+      body {
+        margin: 0;
+        width: 1600px;
+        font-family: sans-serif;
+        background: linear-gradient(135deg, #7c3aed, #22d3ee);
+        color: #9ca3af;
+      }
+      .clip {
+        width: 36px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin: 4px;
+        background: #111827;
+        color: #e5e7eb;
+        box-shadow: 0 0 18px #a855f7;
+      }
+      .low {
+        color: #94a3b8;
+        background: #9ca3af;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎲 Coup Arena ✨</h1>
+    <p class="low">Muted caption on a near-matching gray field.</p>
+    <button class="clip" type="button">Challenge this claim now</button>
+    <button type="button">⚔️</button>
+    <div>
+      <span class="pill">Alpha</span>
+      <span class="pill">Bravo</span>
+      <span class="pill">Charlie</span>
+      <span class="pill">Delta</span>
+      <span class="pill">Echo</span>
+      <span class="pill">Foxtrot</span>
+      <span class="pill">Golf</span>
+      <span class="pill">Hotel</span>
+      <span class="pill">India</span>
+    </div>
+    <h3>Players</h3>
+    <ul id="players">
+      <li class="you">You</li>
+      <li>Rival</li>
+    </ul>
+    <h3>Your cards</h3>
+    <p id="your-cards">Duke, Contessa</p>
+    <div id="choices"><button type="button">Income</button></div>
+  </body>
+</html>

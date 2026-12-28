@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "simulate": "tsx src/domain/simulate-cli.ts"
+    "simulate": "tsx src/domain/simulate-cli.ts",
+    "visual-critic": "tsx tools/visual-critic/src/cli.ts",
+    "visual-critic:report": "tsx tools/visual-critic/src/cli.ts --report-only"
   },
   "engines": {
     "node": ">=20"
@@ -22,5 +24,8 @@
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
   }
 }

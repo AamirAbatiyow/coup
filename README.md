@@ -34,6 +34,9 @@ Reconnect uses a session token stored in the browser. The server never sends oth
 npm test
 npm run typecheck
 npm run simulate -- 1000
+npm run visual-critic
 ```
+
+`npm run visual-critic` boots the server, plays a bot game, captures desktop and mobile screenshots, and scores the UI against the anti-AI-slop gate in `tools/visual-critic/`.
 
 Any finished game can be replayed from its seed plus command log (`replayGame` in `src/domain/engine.ts`).

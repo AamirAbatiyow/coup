@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Clean table fixture</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1b140f;
+        color: #f3e6c8;
+        font-family: "Palatino Linotype", Palatino, serif;
+      }
+      .play-surface {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background:
+          radial-gradient(ellipse at center, #5a3a22 0%, #2a1b12 70%);
+      }
+      [data-seat="opponent"] {
+        padding: 16px 20px;
+        text-align: center;
+      }
+      .felt {
+        margin: 12px 24px;
+        border: 2px solid #c4a46a;
+        min-height: 180px;
+      }
+      [data-region="hand"] {
+        padding: 16px 20px 24px;
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+      .card {
+        width: 88px;
+        height: 124px;
+        background: #efe0b8;
+        color: #2a1b12;
+        border: 1px solid #8a6a32;
+        display: grid;
+        place-items: center;
+      }
+      button {
+        background: #efe0b8;
+        color: #2a1b12;
+        border: 1px solid #8a6a32;
+        padding: 10px 14px;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="play-surface" data-region="table">
+      <section data-seat="opponent">House Orsini · 2 influence · 3 coins</section>
+      <div class="felt">Council table</div>
+      <section data-region="hand" data-seat="self">
+        <div class="card">Duke</div>
+        <div class="card">Contessa</div>
+        <button type="button">Tax</button>
+        <button type="button">Pass</button>
+      </section>
+    </main>
+  </body>
+</html>
