@@ -1,0 +1,25 @@
+[package]
+name = "coup-chaos"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "WebSocket chaos proxy and fault-injection harness for Coup"
+publish = false
+
+[[bin]]
+name = "coup-chaos"
+path = "src/bin/coup-chaos.rs"
+
+[dependencies]
+futures-util = "0.3"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["handshake", "connect"] }
+tungstenite = { version = "0.24", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
