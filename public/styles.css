@@ -388,7 +388,8 @@ input {
 }
 
 .card.selectable {
-  outline: 1px solid var(--brass);
+  outline: 2px solid var(--brass);
+  box-shadow: 0 0 0 4px rgba(196, 161, 90, 0.22), 0 8px 14px rgba(0, 0, 0, 0.48);
 }
 
 .card.kept {
@@ -438,9 +439,10 @@ input {
 
 .pile-stack {
   position: relative;
-  width: 6.2rem;
-  height: 8.7rem;
+  width: 6.6rem;
+  height: 9.2rem;
   margin: 0 auto;
+  filter: drop-shadow(-8px 10px 0 rgba(8, 10, 12, 0.85));
 }
 
 .pile-stack .card {
@@ -465,10 +467,10 @@ input {
 }
 
 .pile-stack .card:nth-child(1) { transform: translate(0, 0); }
-.pile-stack .card:nth-child(2) { transform: translate(3px, -3px); }
-.pile-stack .card:nth-child(3) { transform: translate(6px, -6px); }
-.pile-stack .card:nth-child(4) { transform: translate(9px, -9px); }
-.pile-stack .card:nth-child(5) { transform: translate(12px, -12px); }
+.pile-stack .card:nth-child(2) { transform: translate(5px, -5px); }
+.pile-stack .card:nth-child(3) { transform: translate(10px, -10px); }
+.pile-stack .card:nth-child(4) { transform: translate(15px, -15px); }
+.pile-stack .card:nth-child(5) { transform: translate(20px, -20px); }
 
 .pile-label {
   margin-top: 0.4rem;
@@ -543,7 +545,22 @@ input {
 }
 
 .self-zone .revealed-row {
-  margin-bottom: -0.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.self-zone .revealed-row .card {
+  --card-w: 5.2rem;
+}
+
+.hand-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 19.4rem;
+  transform: translateX(-50%);
+  margin: 0;
+  color: var(--brass);
+  font-size: 0.9rem;
+  z-index: 5;
 }
 
 .action-tray {
@@ -792,13 +809,19 @@ input {
   .phase-dock,
   .log-dock,
   .exchange-layer,
-  .game-over {
+  .game-over,
+  .hand-prompt {
     position: relative;
     left: auto;
     right: auto;
     bottom: auto;
     top: auto;
     transform: none;
+  }
+
+  .self-zone {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .self-zone,

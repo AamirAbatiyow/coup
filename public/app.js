@@ -41,6 +41,7 @@ const els = {
   hand: document.getElementById("hand"),
   actionTray: document.getElementById("action-tray"),
   targetHint: document.getElementById("target-hint"),
+  handPrompt: document.getElementById("hand-prompt"),
   stackRail: document.getElementById("stack-rail"),
   stackChain: document.getElementById("stack-chain"),
   stackList: document.getElementById("stack-list"),
@@ -482,6 +483,8 @@ function renderSelf(game, you) {
   const canLose =
     game.phase.type === "AwaitingInfluenceLoss" &&
     game.phase.playerId === game.youId;
+  els.handPrompt.hidden = !canLose;
+  els.handPrompt.textContent = canLose ? "Choose a card to reveal" : "";
 
   if (you.influence?.length) {
     els.hand.replaceChildren(
