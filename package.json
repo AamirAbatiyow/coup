@@ -14,7 +14,8 @@
     "typecheck": "npm run build -w @coup/engine && tsc --noEmit",
     "test": "npm test -w @coup/engine",
     "harness": "npm run build -w @coup/engine && tsx test/harness.ts",
-    "fuzz": "npm run fuzz -w @coup/engine"
+    "fuzz": "npm run fuzz -w @coup/engine",
+    "formal:ts": "bash formal/ts-modelcheck/run.sh"
   },
   "engines": {
     "node": ">=20"
@@ -28,6 +29,7 @@
     "@types/node": "^22.10.2",
     "@types/ws": "^8.18.1",
     "esbuild": "^0.25.0",
+    "fast-check": "^5.0.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
