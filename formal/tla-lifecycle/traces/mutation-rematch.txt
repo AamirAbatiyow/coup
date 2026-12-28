@@ -1,0 +1,181 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Running breadth-first search Model-Checking with fp 117 and seed 7125455727984631704 with 4 workers on 4 cores with 1820MB heap and 64MB offheap memory [pid: 2581] (Linux 6.12.120+ amd64, Ubuntu 21.0.13.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /agent/repos/coup/formal/tla-lifecycle/RoomLifecycle.tla
+Parsing file /tmp/tlc-13727239337588861617/Integers.tla (jar:file:/agent/repos/coup/formal/tla-lifecycle/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-13727239337588861617/Sequences.tla (jar:file:/agent/repos/coup/formal/tla-lifecycle/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-13727239337588861617/FiniteSets.tla (jar:file:/agent/repos/coup/formal/tla-lifecycle/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-13727239337588861617/TLC.tla (jar:file:/agent/repos/coup/formal/tla-lifecycle/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-13727239337588861617/Naturals.tla (jar:file:/agent/repos/coup/formal/tla-lifecycle/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module RoomLifecycle
+Linting of module RoomLifecycle
+Starting... (2026-12-28 03:08:16)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-28 03:08:17.
+Error: Invariant RematchCleanReset is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "Idle"
+/\ codeAtStart = "----"
+/\ freshDeal = FALSE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<>>
+/\ deckSize = 0
+/\ coins = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = "none"
+/\ seats = <<>>
+/\ roomCode = "----"
+/\ gameEpoch = 0
+/\ deckEpoch = 0
+/\ watchers = {}
+/\ started = FALSE
+
+State 2: <CreateRoom line 194, col 3 to line 203, col 66 of module RoomLifecycle>
+/\ phase = "Lobby"
+/\ codeAtStart = "----"
+/\ freshDeal = FALSE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<>>
+/\ deckSize = 0
+/\ coins = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h1
+/\ seats = <<[id |-> h1, bot |-> FALSE, connected |-> FALSE]>>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 0
+/\ deckEpoch = 0
+/\ watchers = {}
+/\ started = FALSE
+
+State 3: <JoinHuman(h2) line 206, col 3 to line 213, col 58 of module RoomLifecycle>
+/\ phase = "Lobby"
+/\ codeAtStart = "----"
+/\ freshDeal = FALSE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<>>
+/\ deckSize = 0
+/\ coins = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h1
+/\ seats = << [id |-> h1, bot |-> FALSE, connected |-> FALSE],
+   [id |-> h2, bot |-> FALSE, connected |-> FALSE] >>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 0
+/\ deckEpoch = 0
+/\ watchers = {}
+/\ started = FALSE
+
+State 4: <Spectate(w1) line 218, col 3 to line 223, col 58 of module RoomLifecycle>
+/\ phase = "Lobby"
+/\ codeAtStart = "----"
+/\ freshDeal = FALSE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<>>
+/\ deckSize = 0
+/\ coins = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h1
+/\ seats = << [id |-> h1, bot |-> FALSE, connected |-> FALSE],
+   [id |-> h2, bot |-> FALSE, connected |-> FALSE] >>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 0
+/\ deckEpoch = 0
+/\ watchers = {[id |-> w1, connected |-> FALSE]}
+/\ started = FALSE
+
+State 5: <ConnectSeat(h2) line 226, col 3 to line 235, col 58 of module RoomLifecycle>
+/\ phase = "Lobby"
+/\ codeAtStart = "----"
+/\ freshDeal = FALSE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<>>
+/\ deckSize = 0
+/\ coins = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h2
+/\ seats = << [id |-> h1, bot |-> FALSE, connected |-> FALSE],
+   [id |-> h2, bot |-> FALSE, connected |-> TRUE] >>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 0
+/\ deckEpoch = 0
+/\ watchers = {[id |-> w1, connected |-> FALSE]}
+/\ started = FALSE
+
+State 6: <Start line 294, col 3 to line 303, col 52 of module RoomLifecycle>
+/\ phase = "Playing"
+/\ codeAtStart = "ABCD"
+/\ freshDeal = TRUE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 1 @@ h2 :> 1 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<h1, h2>>
+/\ deckSize = 11
+/\ coins = (h1 :> 1 @@ h2 :> 2 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 2 @@ h2 :> 2 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h2
+/\ seats = << [id |-> h1, bot |-> FALSE, connected |-> FALSE],
+   [id |-> h2, bot |-> FALSE, connected |-> TRUE] >>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 1
+/\ deckEpoch = 1
+/\ watchers = {[id |-> w1, connected |-> FALSE]}
+/\ started = TRUE
+
+State 7: <Finish line 323, col 3 to line 329, col 47 of module RoomLifecycle>
+/\ phase = "GameOver"
+/\ codeAtStart = "ABCD"
+/\ freshDeal = FALSE
+/\ window = "none"
+/\ cardEpoch = (h1 :> 1 @@ h2 :> 1 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<h1, h2>>
+/\ deckSize = 11
+/\ coins = (h1 :> 1 @@ h2 :> 2 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 2 @@ h2 :> 2 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h2
+/\ seats = << [id |-> h1, bot |-> FALSE, connected |-> FALSE],
+   [id |-> h2, bot |-> FALSE, connected |-> TRUE] >>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 1
+/\ deckEpoch = 1
+/\ watchers = {[id |-> w1, connected |-> FALSE]}
+/\ started = TRUE
+
+State 8: <Rematch line 358, col 3 to line 358, col 59 of module RoomLifecycle>
+/\ phase = "Playing"
+/\ codeAtStart = "ABCD"
+/\ freshDeal = TRUE
+/\ window = "challenge"
+/\ cardEpoch = (h1 :> 1 @@ h2 :> 1 @@ b1 :> 0 @@ b2 :> 0)
+/\ revealed = (h1 :> 0 @@ h2 :> 0 @@ b1 :> 0 @@ b2 :> 0)
+/\ rosterAtStart = <<h1, h2>>
+/\ deckSize = 11
+/\ coins = (h1 :> 1 @@ h2 :> 2 @@ b1 :> 0 @@ b2 :> 0)
+/\ influence = (h1 :> 2 @@ h2 :> 2 @@ b1 :> 0 @@ b2 :> 0)
+/\ host = h2
+/\ seats = << [id |-> h1, bot |-> FALSE, connected |-> FALSE],
+   [id |-> h2, bot |-> FALSE, connected |-> TRUE] >>
+/\ roomCode = "ABCD"
+/\ gameEpoch = 2
+/\ deckEpoch = 1
+/\ watchers = {[id |-> w1, connected |-> FALSE]}
+/\ started = TRUE
+
+874 states generated, 346 distinct states found, 202 states left on queue.
+The depth of the complete state graph search is 9.
+Finished in 03s at (2026-12-28 03:08:17)

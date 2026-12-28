@@ -1,0 +1,5 @@
+states/
+*.st
+tla2tools.jar
+*.toolbox
+scratch/states/
