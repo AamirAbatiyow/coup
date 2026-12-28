@@ -6,3 +6,6 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/alloy/.alloy/
+formal/alloy/out/
+formal/alloy/*.jar
