@@ -1,0 +1,21 @@
+[package]
+name = "coup-security"
+version = "0.1.0"
+edition = "2021"
+description = "Anti-cheat, rate-limiting, and protocol guards for Coup WebSocket rooms"
+license = "MIT"
+
+[dependencies]
+futures-util = "0.3"
+getrandom = "0.2"
+http = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2.6"
+thiserror = "1"
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "net", "sync", "time", "io-util"] }
+tokio-tungstenite = "0.24"
+
+[dev-dependencies]
+tokio = { version = "1.40", features = ["full"] }
+tokio-tungstenite = "0.24"
