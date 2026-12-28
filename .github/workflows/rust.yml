@@ -1,0 +1,17 @@
+name: rust
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace
+      - run: cargo build --release -p coup-server -p coup-bench
+      - run: ./target/release/coup-bench load --rooms 8 --players 4 --seconds 4 --server-bin target/release/coup-server
+      - run: ./target/release/coup-bench load --rooms 8 --players 4 --seconds 4 --codec bin --server-bin target/release/coup-server
