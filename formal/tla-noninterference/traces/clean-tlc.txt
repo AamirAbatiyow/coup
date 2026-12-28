@@ -1,0 +1,39 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Running breadth-first search Model-Checking with fp 16 and seed -1147863762131215906 with 4 workers on 4 cores with 2731MB heap and 64MB offheap memory [pid: 3326] (Linux 6.12.120+ amd64, Ubuntu 21.0.13.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /agent/repos/coup/formal/tla-noninterference/NonInterference.tla
+Parsing file /agent/repos/coup/formal/tla-noninterference/Projection.tla
+Parsing file /tmp/tlc-3970532222339552427/_TLCTrace.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3970532222339552427/Naturals.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3970532222339552427/Sequences.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3970532222339552427/FiniteSets.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3970532222339552427/TLC.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3970532222339552427/TLCExt.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3970532222339552427/Integers.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Projection
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module NonInterference
+Linting of module Projection
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module NonInterference
+Starting... (2026-12-28 03:08:16)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Finished computing initial states: 5 distinct states generated at 2026-12-28 03:08:16.
+Progress(7) at 2026-12-28 03:08:19: 14,079 states generated (14,079 s/min), 5,496 distinct states found (5,496 ds/min), 3,519 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.1E-10
+  based on the actual fingerprints:  val = 5.8E-11
+190495 states generated, 56995 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 9.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 6).
+Finished in 15s at (2026-12-28 03:08:31)

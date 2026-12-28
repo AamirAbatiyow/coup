@@ -1,0 +1,847 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Running breadth-first search Model-Checking with fp 98 and seed 5503732888752799032 with 4 workers on 4 cores with 2731MB heap and 64MB offheap memory [pid: 3361] (Linux 6.12.120+ amd64, Ubuntu 21.0.13.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /agent/repos/coup/formal/tla-noninterference/NonInterferenceTour.tla
+Parsing file /agent/repos/coup/formal/tla-noninterference/NonInterference.tla
+Parsing file /tmp/tlc-624267880052178655/_JsonTrace.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file /tmp/tlc-624267880052178655/_TLCTrace.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /agent/repos/coup/formal/tla-noninterference/Projection.tla
+Parsing file /tmp/tlc-624267880052178655/Naturals.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-624267880052178655/Sequences.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-624267880052178655/FiniteSets.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-624267880052178655/TLC.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-624267880052178655/TLCExt.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-624267880052178655/Json.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file /tmp/tlc-624267880052178655/Integers.tla (jar:file:/agent/repos/coup/formal/tla-noninterference/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Projection
+Semantic processing of module NonInterference
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module _TLCTrace
+Semantic processing of module NonInterferenceTour
+Linting of module Projection
+Linting of module NonInterference
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module _TLCTrace
+Linting of module NonInterferenceTour
+Starting... (2026-12-28 03:08:32)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-28 03:08:32.
+Error: Invariant TourIncomplete is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ room = [ started |-> FALSE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> FALSE ]
+/\ g1 = [present |-> FALSE]
+/\ g2 = [present |-> FALSE]
+/\ step = 0
+/\ perm = "swapB_revDeck"
+/\ depth = 0
+
+State 2: <TourNext line 41, col 6 to line 45, col 34 of module NonInterferenceTour>
+/\ room = [ started |-> FALSE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [present |-> FALSE]
+/\ g2 = [present |-> FALSE]
+/\ step = 1
+/\ perm = "swapB_revDeck"
+/\ depth = 1
+
+State 3: <TourNext line 46, col 6 to line 53, col 22 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |-> [kind |-> "awaitAction", actor |-> "A"],
+  deck |->
+      << [id |-> "card-4", role |-> "contessa"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-1", role |-> "assassin"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-2", role |-> "captain"],
+                  [id |-> "card-3", role |-> "ambassador"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ g2 = [ phase |-> [kind |-> "awaitAction", actor |-> "A"],
+  deck |->
+      << [id |-> "card-5", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-1", role |-> "assassin"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-3", role |-> "ambassador"],
+                  [id |-> "card-2", role |-> "captain"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ step = 2
+/\ perm = "swapB_revDeck"
+/\ depth = 2
+
+State 4: <TourNext line 54, col 6 to line 55, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitActionChallenge",
+        actor |-> "A",
+        action |-> [kind |-> "tax"],
+        pending |-> <<"B">>,
+        claimedRole |-> "duke" ],
+  deck |->
+      << [id |-> "card-4", role |-> "contessa"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-1", role |-> "assassin"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-2", role |-> "captain"],
+                  [id |-> "card-3", role |-> "ambassador"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitActionChallenge",
+        actor |-> "A",
+        action |-> [kind |-> "tax"],
+        pending |-> <<"B">>,
+        claimedRole |-> "duke" ],
+  deck |->
+      << [id |-> "card-5", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-1", role |-> "assassin"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-3", role |-> "ambassador"],
+                  [id |-> "card-2", role |-> "captain"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ step = 3
+/\ perm = "swapB_revDeck"
+/\ depth = 3
+
+State 5: <TourNext line 56, col 6 to line 57, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitProve",
+        actor |-> "A",
+        action |-> [kind |-> "tax"],
+        claimedRole |-> "duke",
+        claimant |-> "A",
+        challenger |-> "B",
+        source |-> "action" ],
+  deck |->
+      << [id |-> "card-4", role |-> "contessa"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-1", role |-> "assassin"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-2", role |-> "captain"],
+                  [id |-> "card-3", role |-> "ambassador"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitProve",
+        actor |-> "A",
+        action |-> [kind |-> "tax"],
+        claimedRole |-> "duke",
+        claimant |-> "A",
+        challenger |-> "B",
+        source |-> "action" ],
+  deck |->
+      << [id |-> "card-5", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-1", role |-> "assassin"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-3", role |-> "ambassador"],
+                  [id |-> "card-2", role |-> "captain"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ step = 4
+/\ perm = "swapB_revDeck"
+/\ depth = 4
+
+State 6: <TourNext line 58, col 6 to line 59, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitLoseInfluence",
+        actor |-> "A",
+        then |->
+            [ kind |-> "openBlockOrResolve",
+              actor |-> "A",
+              action |-> [kind |-> "tax"] ],
+        player |-> "B" ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-2", role |-> "captain"],
+                  [id |-> "card-3", role |-> "ambassador"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitLoseInfluence",
+        actor |-> "A",
+        then |->
+            [ kind |-> "openBlockOrResolve",
+              actor |-> "A",
+              action |-> [kind |-> "tax"] ],
+        player |-> "B" ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 1,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |->
+               << [id |-> "card-3", role |-> "ambassador"],
+                  [id |-> "card-2", role |-> "captain"] >>,
+           revealed |-> <<>> ] >>,
+  treasury |-> 47,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 1 ]
+/\ step = 5
+/\ perm = "swapB_revDeck"
+/\ depth = 5
+
+State 7: <TourNext line 60, col 6 to line 61, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |-> [kind |-> "awaitAction", actor |-> "B"],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 2 ]
+/\ g2 = [ phase |-> [kind |-> "awaitAction", actor |-> "B"],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 2 ]
+/\ step = 6
+/\ perm = "swapB_revDeck"
+/\ depth = 6
+
+State 8: <TourNext line 62, col 6 to line 63, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitBlock",
+        actor |-> "B",
+        action |-> [kind |-> "foreignAid"],
+        pending |-> <<"A">> ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 2 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitBlock",
+        actor |-> "B",
+        action |-> [kind |-> "foreignAid"],
+        pending |-> <<"A">> ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 2 ]
+/\ step = 7
+/\ perm = "swapB_revDeck"
+/\ depth = 7
+
+State 9: <TourNext line 64, col 6 to line 65, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitBlockChallenge",
+        actor |-> "B",
+        action |-> [kind |-> "foreignAid"],
+        pending |-> <<"B">>,
+        claimedRole |-> "duke",
+        blocker |-> "A" ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 2 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitBlockChallenge",
+        actor |-> "B",
+        action |-> [kind |-> "foreignAid"],
+        pending |-> <<"B">>,
+        claimedRole |-> "duke",
+        blocker |-> "A" ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 2 ]
+/\ step = 8
+/\ perm = "swapB_revDeck"
+/\ depth = 8
+
+State 10: <TourNext line 66, col 6 to line 67, col 39 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |-> [kind |-> "awaitAction", actor |-> "A"],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ g2 = [ phase |-> [kind |-> "awaitAction", actor |-> "A"],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ step = 9
+/\ perm = "swapB_revDeck"
+/\ depth = 9
+
+State 11: <TourNext line 68, col 6 to line 69, col 40 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitActionChallenge",
+        actor |-> "A",
+        action |-> [kind |-> "exchange"],
+        pending |-> <<"B">>,
+        claimedRole |-> "ambassador" ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-4", role |-> "contessa"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitActionChallenge",
+        actor |-> "A",
+        action |-> [kind |-> "exchange"],
+        pending |-> <<"B">>,
+        claimedRole |-> "ambassador" ],
+  deck |->
+      << [id |-> "card-0", role |-> "duke"],
+         [id |-> "card-5", role |-> "duke"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ step = 10
+/\ perm = "swapB_revDeck"
+/\ depth = 10
+
+State 12: <TourNext line 70, col 6 to line 71, col 40 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> FALSE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitExchange",
+        actor |-> "A",
+        drawn |->
+            << [id |-> "card-0", role |-> "duke"],
+               [id |-> "card-4", role |-> "contessa"] >> ],
+  deck |-> <<>>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitExchange",
+        actor |-> "A",
+        drawn |->
+            << [id |-> "card-0", role |-> "duke"],
+               [id |-> "card-5", role |-> "duke"] >> ],
+  deck |-> <<>>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ step = 11
+/\ perm = "swapB_revDeck"
+/\ depth = 11
+
+State 13: <TourNext line 72, col 6 to line 76, col 34 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> TRUE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |->
+      [ kind |-> "awaitExchange",
+        actor |-> "A",
+        drawn |->
+            << [id |-> "card-0", role |-> "duke"],
+               [id |-> "card-4", role |-> "contessa"] >> ],
+  deck |-> <<>>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ g2 = [ phase |->
+      [ kind |-> "awaitExchange",
+        actor |-> "A",
+        drawn |->
+            << [id |-> "card-0", role |-> "duke"],
+               [id |-> "card-5", role |-> "duke"] >> ],
+  deck |-> <<>>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-1", role |-> "assassin"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "A",
+  turn |-> 3 ]
+/\ step = 12
+/\ perm = "swapB_revDeck"
+/\ depth = 12
+
+State 14: <TourNext line 77, col 6 to line 78, col 40 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> TRUE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> TRUE,
+  didDisconnect |-> FALSE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |-> [kind |-> "awaitAction", actor |-> "B"],
+  deck |->
+      << [id |-> "card-5", role |-> "duke"],
+         [id |-> "card-1", role |-> "assassin"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 4 ]
+/\ g2 = [ phase |-> [kind |-> "awaitAction", actor |-> "B"],
+  deck |->
+      << [id |-> "card-4", role |-> "contessa"],
+         [id |-> "card-1", role |-> "assassin"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 4 ]
+/\ step = 13
+/\ perm = "swapB_revDeck"
+/\ depth = 13
+
+State 15: <TourNext line 79, col 6 to line 87, col 34 of module NonInterferenceTour>
+/\ room = [ started |-> TRUE,
+  seats |->
+      << [id |-> "A", name |-> "Ada", connected |-> TRUE, bot |-> FALSE],
+         [id |-> "B", name |-> "Bea", connected |-> FALSE, bot |-> FALSE] >>,
+  spec |-> TRUE,
+  connS |-> TRUE,
+  didReconnect |-> TRUE,
+  didDisconnect |-> TRUE,
+  didSpectate |-> TRUE ]
+/\ g1 = [ phase |-> [kind |-> "awaitAction", actor |-> "B"],
+  deck |->
+      << [id |-> "card-5", role |-> "duke"],
+         [id |-> "card-1", role |-> "assassin"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-4", role |-> "contessa"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 4 ]
+/\ g2 = [ phase |-> [kind |-> "awaitAction", actor |-> "B"],
+  deck |->
+      << [id |-> "card-4", role |-> "contessa"],
+         [id |-> "card-1", role |-> "assassin"] >>,
+  players |->
+      << [ id |-> "A",
+           coins |-> 4,
+           influences |->
+               << [id |-> "card-0", role |-> "duke"],
+                  [id |-> "card-5", role |-> "duke"] >>,
+           revealed |-> <<>> ],
+         [ id |-> "B",
+           coins |-> 2,
+           influences |-> <<[id |-> "card-3", role |-> "ambassador"]>>,
+           revealed |-> <<[id |-> "card-2", role |-> "captain"]>> ] >>,
+  treasury |-> 44,
+  bank |-> 50,
+  actor |-> "B",
+  turn |-> 4 ]
+/\ step = 14
+/\ perm = "swapB_revDeck"
+/\ depth = 14
+
+"CounterExample written: traces/tour.json"
+15 states generated, 15 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+Finished in 01s at (2026-12-28 03:08:33)
+Trace exploration spec path: ./NonInterferenceTour_TTrace_1798427311.tla
