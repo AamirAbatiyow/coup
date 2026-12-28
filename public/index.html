@@ -4,138 +4,120 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Coup</title>
-    <link rel="icon" href="/art/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" href="/art/hanko.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to table</a>
-    <header class="court-header">
-      <img class="court-mark" src="/art/coup-mark.svg" alt="" width="72" height="72" />
-      <p class="eyebrow">A game of hidden influence</p>
-      <h1>Coup</h1>
-      <p class="tagline">Claim a title. Challenge a lie. Survive the court.</p>
-      <p id="status" class="status" role="status" aria-live="polite">Connecting…</p>
+    <div class="ink-wash" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="brand">
+        <img class="brand-seal" src="/art/hanko.svg" alt="" width="36" height="36" />
+        <div>
+          <p class="brand-kicker">Court of hidden influence</p>
+          <h1>Coup</h1>
+        </div>
+      </div>
+      <p id="status" class="status-pill" role="status" aria-live="polite">Connecting…</p>
     </header>
 
     <main id="main">
       <section id="home" class="panel home-panel">
-        <p class="kicker">Lobby entrance</p>
-        <h2>Take your seat at court</h2>
-        <p class="flavor">
-          Online Coup for 2–6 players. Income, foreign aid, and a coup are open
-          to all. Duke, Assassin, Captain, Ambassador, and Contessa act only
-          when claimed. Hidden cards stay hidden.
+        <p class="lede">
+          A quiet table for 2–6 players. Speak little. Watch the ink. Hidden
+          cards stay hidden.
         </p>
         <p class="note">
           Official 2-player rule: the starting player begins with 1 coin; the
           other player begins with 2. Everyone else starts with 2 coins.
         </p>
-        <div class="home-gate">
-          <label>
-            Display name
-            <input id="name" maxlength="20" autocomplete="nickname" placeholder="Your name at court" />
-          </label>
-          <div class="row">
-            <button id="create" class="btn-brass" type="button">Create room</button>
-          </div>
-          <label>
-            Room code
-            <input id="room" maxlength="8" autocomplete="off" placeholder="CODE" />
-          </label>
-          <div class="row">
-            <button id="join" type="button">Join room</button>
-          </div>
+        <label>
+          Display name
+          <input id="name" maxlength="20" autocomplete="nickname" placeholder="Your name" />
+        </label>
+        <div class="row">
+          <button id="create" class="btn btn-primary" type="button">Create room</button>
         </div>
-        <p id="home-error" class="error" hidden role="alert"></p>
+        <div class="rule" aria-hidden="true"></div>
+        <label>
+          Room code
+          <input id="room" maxlength="8" autocomplete="off" spellcheck="false" placeholder="Room code" />
+        </label>
+        <div class="row">
+          <button id="join" class="btn" type="button">Join room</button>
+        </div>
+        <p id="home-error" class="error" hidden></p>
       </section>
 
-      <section id="lobby" class="panel salon" hidden>
-        <p class="kicker">Before the coup</p>
-        <h2>The Salon <span id="lobby-code" class="room-code"></span></h2>
-        <div class="invite-letter">
-          <img class="invite-seal" src="/art/seal-intact.svg" alt="" width="56" height="56" />
+      <section id="lobby" class="panel lobby-panel" hidden>
+        <div class="lobby-head">
           <div>
-            <p class="kicker">Sealed invitation</p>
-            <p>
-              Invite:
-              <a id="invite" href="#"></a>
-              <button id="copy-invite" type="button">Copy link</button>
-            </p>
+            <p class="brand-kicker">Awaiting the court</p>
+            <h2>Lobby <span id="lobby-code" class="room-seal"></span></h2>
           </div>
         </div>
+        <p class="invite-row">
+          Invite:
+          <a id="invite" href="#"></a>
+          <button id="copy-invite" class="btn btn-quiet" type="button">Copy link</button>
+        </p>
         <p class="note" id="lobby-note"></p>
-        <p class="kicker">Court chairs · 2–6 seats</p>
         <ul id="seat-list" class="seat-list"></ul>
         <div class="row" id="lobby-actions"></div>
         <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
       </section>
 
-      <section id="game" hidden>
-        <div id="phase-banner" class="banner banner-turn">
-          <p class="kicker" id="phase-kicker">The table awaits</p>
+      <section id="game" class="table-shell" hidden>
+        <div id="phase-banner" class="phase-banner">
+          <p class="brand-kicker" id="phase-kicker">The table</p>
           <h2 id="phase-header">Game</h2>
-          <p id="meta"></p>
-        </div>
-
-        <div class="table" id="table">
-          <ul id="players" class="seats"></ul>
-          <div class="center-court" aria-label="Court and treasury">
-            <div class="court-pile">
-              <img src="/art/court-deck.svg" alt="" width="92" height="120" />
-              <p class="kicker">Court</p>
-              <p id="court-count">0</p>
-            </div>
-            <div class="treasury-pile">
-              <img src="/art/treasury-well.svg" alt="" width="110" height="80" />
-              <p class="kicker">Treasury</p>
-              <p id="treasury-count">0</p>
-            </div>
+          <p id="meta" class="meta"></p>
+          <div class="court-ledger" aria-label="Court and treasury">
+            <p><span>Court</span> <strong id="court-count">0</strong></p>
+            <p><span>Treasury</span> <strong id="treasury-count">0</strong></p>
+          </div>
+          <div class="row phase-actions">
+            <button id="rematch" class="btn btn-primary" type="button" hidden>
+              Rematch
+            </button>
           </div>
         </div>
 
-        <div class="play-dock">
-          <div class="hand-rail panel">
+        <div class="table-grid">
+          <section class="panel table-panel">
+            <h3>Players</h3>
+            <ul id="players" class="player-ring"></ul>
+          </section>
+
+          <section class="panel hand-panel">
             <h3>Your cards</h3>
             <div id="your-cards" class="hand"></div>
-          </div>
-
-          <div class="action-rail panel">
-            <h3>Actions</h3>
-            <p id="action-prompt" class="note"></p>
+            <h3 id="actions-heading">Actions</h3>
             <div id="choices" class="choices"></div>
-            <div class="row table-footer">
-              <button id="rematch" class="btn-brass" type="button" hidden>Rematch</button>
-              <button id="leave" type="button">Leave</button>
+            <div id="exchange" class="exchange" hidden>
+              <p>Choose cards to keep. Court draws are included.</p>
+              <p id="exchange-tally" class="note" aria-live="polite"></p>
+              <div id="exchange-pool" class="choices card-pool"></div>
+              <button id="exchange-confirm" class="btn btn-primary" type="button">
+                Confirm exchange
+              </button>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div id="exchange" class="exchange-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exchange-title">
-          <div class="exchange-chamber panel">
-            <p class="kicker">Private audience</p>
-            <h3 id="exchange-title">Exchange with the Court</h3>
-            <p>Choose cards to keep. Court draws are included.</p>
-            <p id="exchange-tally" class="note" aria-live="polite"></p>
-            <div id="exchange-pool" class="choices exchange-pool"></div>
-            <button id="exchange-confirm" class="btn-brass" type="button">Confirm exchange</button>
-          </div>
+          <section class="panel log-panel">
+            <h3>Event feed</h3>
+            <ol id="feed" class="feed"></ol>
+            <div class="row table-foot">
+              <button id="leave" class="btn btn-quiet" type="button">Leave</button>
+            </div>
+            <p class="help">
+              Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
+              confirm exchange.
+            </p>
+          </section>
         </div>
-
-        <div class="log-rail panel">
-          <h3>Court ledger</h3>
-          <ol id="feed"></ol>
-        </div>
-
-        <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
-        </p>
       </section>
     </main>
 

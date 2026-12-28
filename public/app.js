@@ -1,12 +1,5 @@
 const STORAGE_KEY = "coup.session";
-
-const CARD_SRC = {
-  Duke: "/cards/duke.svg",
-  Assassin: "/cards/assassin.svg",
-  Captain: "/cards/captain.svg",
-  Ambassador: "/cards/ambassador.svg",
-  Contessa: "/cards/contessa.svg",
-};
+const KINTSUGI = ["/art/kintsugi-a.svg", "/art/kintsugi-b.svg", "/art/kintsugi-c.svg"];
 
 const els = {
   status: document.getElementById("status"),
@@ -28,6 +21,7 @@ const els = {
   players: document.getElementById("players"),
   yourCards: document.getElementById("your-cards"),
   choices: document.getElementById("choices"),
+  actionsHeading: document.getElementById("actions-heading"),
   exchange: document.getElementById("exchange"),
   exchangePool: document.getElementById("exchange-pool"),
   exchangeConfirm: document.getElementById("exchange-confirm"),
@@ -36,7 +30,6 @@ const els = {
   rematch: document.getElementById("rematch"),
   courtCount: document.getElementById("court-count"),
   treasuryCount: document.getElementById("treasury-count"),
-  actionPrompt: document.getElementById("action-prompt"),
 };
 
 let ws;
@@ -159,40 +152,6 @@ function phaseText(game) {
   }
 }
 
-function phaseKicker(game) {
-  switch (game.phase.type) {
-    case "AwaitingAction":
-      return game.phase.playerId === game.youId ? "Your move" : "A courtier acts";
-    case "AwaitingActionResponse":
-      return game.phase.window === "challenge" ? "Challenge proclamation" : "Block proclamation";
-    case "AwaitingBlockResponse":
-      return "The block is claimed";
-    case "AwaitingInfluenceLoss":
-      return "Influence falls";
-    case "AwaitingExchangeSelection":
-      return "Ambassador audience";
-    case "GameOver":
-      return "The last influence stands";
-    default:
-      return "The table awaits";
-  }
-}
-
-function bannerClass(game) {
-  switch (game.phase.type) {
-    case "AwaitingActionResponse":
-      return game.phase.window === "challenge" ? "banner banner-challenge" : "banner banner-block";
-    case "AwaitingBlockResponse":
-      return "banner banner-block";
-    case "AwaitingInfluenceLoss":
-      return "banner banner-loss";
-    case "GameOver":
-      return "banner banner-win";
-    default:
-      return "banner banner-turn";
-  }
-}
-
 const ACTION_NAMES = {
   Income: "Income",
   ForeignAid: "Foreign Aid",
@@ -213,36 +172,87 @@ function describeAction(action) {
   return name;
 }
 
-function coinLabel(count) {
-  return `${count} coin${count === 1 ? "" : "s"}`;
+function phaseKicker(game) {
+  switch (game.phase.type) {
+    case "AwaitingAction":
+      return game.phase.playerId === game.youId ? "Your move" : "The table";
+    case "AwaitingActionResponse":
+      return game.phase.window === "challenge" ? "Challenge" : "Block";
+    case "AwaitingBlockResponse":
+      return "The block is claimed";
+    case "AwaitingInfluenceLoss":
+      return "Influence falls";
+    case "AwaitingExchangeSelection":
+      return "Exchange";
+    case "GameOver":
+      return "The last influence stands";
+    default:
+      return "The table";
+  }
 }
 
 function ledgerText(text) {
   return String(text).replaceAll("ForeignAid", "Foreign Aid");
 }
 
-function activePlayerId(game) {
+function actingPlayerId(game) {
   const phase = game.phase;
   if (phase.type === "AwaitingAction") return phase.playerId;
   if (phase.type === "AwaitingInfluenceLoss") return phase.playerId;
   if (phase.type === "AwaitingExchangeSelection") return phase.playerId;
   if (phase.type === "AwaitingBlockResponse") return phase.blockerId;
-  if (phase.type === "AwaitingActionResponse") return phase.actorId;
   return null;
 }
 
-function cardImage(character, className) {
+function emblemSrc(character) {
+  return `/art/${String(character).toLowerCase()}.svg`;
+}
+
+function kintsugiSrc(seed) {
+  return KINTSUGI[Math.abs(seed) % KINTSUGI.length];
+}
+
+function makeChip(text, extra) {
+  const span = document.createElement("span");
+  span.className = extra ? `chip ${extra}` : "chip";
+  span.textContent = text;
+  return span;
+}
+
+function makeFaceDownCard() {
+  const card = document.createElement("div");
+  card.className = "card card-back";
+  card.setAttribute("aria-label", "Face-down influence");
   const img = document.createElement("img");
-  img.className = className || "card";
-  if (character && CARD_SRC[character]) {
-    img.src = CARD_SRC[character];
-    img.alt = character;
-  } else {
-    img.src = "/cards/back.svg";
-    img.alt = "Face-down influence";
-    img.classList.add("back");
+  img.src = "/art/card-back.svg";
+  img.alt = "";
+  card.append(img);
+  return card;
+}
+
+function makeRoleCard(character, options = {}) {
+  const card = document.createElement(options.button ? "button" : "div");
+  if (options.button) card.type = "button";
+  card.className = `card${options.revealed ? " card-revealed" : ""}${
+    options.extraClass ? ` ${options.extraClass}` : ""
+  }`;
+  card.setAttribute("aria-label", options.revealed ? `${character}, revealed` : character);
+  if (options.revealed) {
+    const overlay = document.createElement("img");
+    overlay.className = "kintsugi";
+    overlay.src = kintsugiSrc(options.kintsugiSeed ?? character.length);
+    overlay.alt = "";
+    card.append(overlay);
   }
-  return img;
+  const img = document.createElement("img");
+  img.className = "emblem";
+  img.src = emblemSrc(character);
+  img.alt = "";
+  const role = document.createElement("span");
+  role.className = "role";
+  role.textContent = character;
+  card.append(img, role);
+  return card;
 }
 
 function render() {
@@ -251,8 +261,6 @@ function render() {
   els.home.hidden = inRoom;
   els.lobby.hidden = !inRoom || inGame;
   els.game.hidden = !inGame;
-  document.body.classList.toggle("in-lobby", inRoom && !inGame);
-  document.body.classList.toggle("in-game", inGame);
 
   if (!inRoom) {
     els.status.textContent = ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent;
@@ -276,25 +284,21 @@ function renderLobby() {
   els.seatList.replaceChildren(
     ...lobby.seats.map((seat) => {
       const li = document.createElement("li");
-      if (seat.id === lobby.youId) li.classList.add("you");
-      const name = document.createElement("p");
-      name.className = "seat-name";
+      const name = document.createElement("strong");
       name.textContent = seat.name;
-      li.append(name);
-      const tags = [];
-      if (seat.host) tags.push("host");
-      if (seat.bot) tags.push("bot");
-      if (!seat.connected && !seat.bot) tags.push("disconnected");
-      if (seat.id === lobby.youId) tags.push("you");
-      if (tags.length) {
-        const meta = document.createElement("p");
-        meta.className = "note";
-        meta.textContent = tags.join(" · ");
-        li.append(meta);
-      }
+      const meta = document.createElement("div");
+      meta.className = "seat-meta";
+      if (seat.host) meta.append(makeChip("host", "chip-host"));
+      if (seat.bot) meta.append(makeChip("bot"));
+      if (!seat.connected && !seat.bot) meta.append(makeChip("disconnected"));
+      if (seat.id === lobby.youId) meta.append(makeChip("you", "chip-you"));
+      const left = document.createElement("div");
+      left.append(name, meta);
+      li.append(left);
       if (seat.bot && lobby.youId === lobby.hostId) {
         const remove = document.createElement("button");
         remove.type = "button";
+        remove.className = "btn btn-quiet";
         remove.textContent = "Remove";
         remove.addEventListener("click", () =>
           send({ type: "removeBot", botId: seat.id }),
@@ -310,6 +314,7 @@ function renderLobby() {
     const addBot = document.createElement("button");
     addBot.type = "button";
     addBot.id = "add-bot";
+    addBot.className = "btn";
     addBot.textContent = "Add Bot";
     addBot.addEventListener("click", () => send({ type: "addBot" }));
     els.lobbyActions.append(addBot);
@@ -317,7 +322,7 @@ function renderLobby() {
     const start = document.createElement("button");
     start.type = "button";
     start.id = "start-game";
-    start.className = "btn-brass";
+    start.className = "btn btn-primary";
     start.textContent = "Start game";
     start.disabled = !lobby.canStart;
     start.addEventListener("click", () => send({ type: "start" }));
@@ -325,6 +330,7 @@ function renderLobby() {
   }
   const leave = document.createElement("button");
   leave.type = "button";
+  leave.className = "btn btn-quiet";
   leave.textContent = "Leave";
   leave.addEventListener("click", () => send({ type: "leave" }));
   els.lobbyActions.append(leave);
@@ -334,16 +340,14 @@ function renderLobby() {
 function renderGame() {
   const game = latestGame;
   const you = game.players.find((p) => p.id === game.youId);
-  const activeId = activePlayerId(game);
-  els.phaseBanner.className = bannerClass(game);
+  const acting = actingPlayerId(game);
   els.phaseKicker.textContent = phaseKicker(game);
   els.phaseHeader.textContent = phaseText(game);
-  els.actionPrompt.textContent = phaseText(game);
-  els.meta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
-    game.seed != null ? ` · Seed ${game.seed}` : ""
-  }${game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""}`;
   els.courtCount.textContent = String(game.deckCount);
   els.treasuryCount.textContent = String(game.treasury);
+  els.meta.textContent = `Turn ${game.turn}${
+    game.seed != null ? ` · Seed ${game.seed}` : ""
+  }${game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""}`;
 
   els.players.replaceChildren(
     ...game.players.map((p) => {
@@ -351,77 +355,44 @@ function renderGame() {
       li.className = "seat";
       if (p.id === game.youId) li.classList.add("you");
       if (!p.alive) li.classList.add("dead");
-      if (p.id === activeId) li.classList.add("active");
+      if (p.id === acting) li.classList.add("acting");
 
-      const name = document.createElement("p");
+      const top = document.createElement("div");
+      top.className = "seat-top";
+      const name = document.createElement("div");
       name.className = "seat-name";
       name.textContent = p.name;
-      if (p.id === game.youId) {
-        const tag = document.createElement("span");
-        tag.className = "seat-tag";
-        tag.textContent = "you";
-        name.append(tag);
-      }
-      if (!p.alive) {
-        const tag = document.createElement("span");
-        tag.className = "seat-tag";
-        tag.textContent = "eliminated";
-        name.append(tag);
-      }
-      li.append(name);
-
-      const coins = document.createElement("p");
-      coins.className = "seat-coins";
+      const coins = document.createElement("div");
+      coins.className = "coins";
       const coinIcon = document.createElement("img");
       coinIcon.src = "/art/coin.svg";
       coinIcon.alt = "";
-      coins.append(coinIcon, document.createTextNode(coinLabel(p.coins)));
-      li.append(coins);
+      const coinText = document.createElement("span");
+      coinText.textContent = `${p.coins} ${p.coins === 1 ? "coin" : "coins"}`;
+      coins.append(coinIcon, coinText);
+      top.append(name, coins);
 
-      const influence = document.createElement("div");
-      influence.className = "seat-influence";
-      influence.setAttribute(
-        "aria-label",
-        `${p.faceDownCount} face-down influence`,
-      );
+      const chips = document.createElement("div");
+      chips.className = "seat-meta";
+      if (p.id === game.youId) chips.append(makeChip("you", "chip-you"));
+      if (!p.alive) chips.append(makeChip("eliminated"));
+      else chips.append(makeChip(`${p.faceDownCount} hidden`));
+
+      const row = document.createElement("div");
+      row.className = "influence-row";
       for (let i = 0; i < p.faceDownCount; i += 1) {
-        const seal = document.createElement("img");
-        seal.className = "seal";
-        seal.src = "/art/seal-intact.svg";
-        seal.alt = "";
-        influence.append(seal);
+        row.append(makeFaceDownCard());
       }
-      if (p.faceDownCount === 0) {
-        const broken = document.createElement("img");
-        broken.className = "seal";
-        broken.src = "/art/seal-broken.svg";
-        broken.alt = "";
-        influence.append(broken);
-      }
-      li.append(influence);
+      p.revealed.forEach((character, index) => {
+        row.append(
+          makeRoleCard(character, {
+            revealed: true,
+            kintsugiSeed: p.name.length * 17 + index * 13 + character.length,
+          }),
+        );
+      });
 
-      if (p.id !== game.youId) {
-        const cards = document.createElement("div");
-        cards.className = "seat-cards";
-        for (let i = 0; i < p.faceDownCount; i += 1) {
-          cards.append(cardImage(null, "card back"));
-        }
-        li.append(cards);
-      }
-
-      const revealed = document.createElement("div");
-      revealed.className = "revealed-row";
-      if (p.revealed.length) {
-        p.revealed.forEach((character) => {
-          revealed.append(cardImage(character, "card mini"));
-        });
-      } else {
-        const none = document.createElement("p");
-        none.className = "note";
-        none.textContent = "revealed none";
-        revealed.append(none);
-      }
-      li.append(revealed);
+      li.append(top, chips, row);
       return li;
     }),
   );
@@ -429,37 +400,89 @@ function renderGame() {
   els.yourCards.replaceChildren();
   if (you?.influence?.length) {
     you.influence.forEach((character) => {
-      els.yourCards.append(cardImage(character, "card"));
+      els.yourCards.append(makeRoleCard(character));
     });
   } else {
     const empty = document.createElement("p");
-    empty.className = "waiting";
+    empty.className = "empty";
     empty.textContent = you?.alive
       ? "(none)"
       : "You are spectating. Hidden cards stay hidden.";
     els.yourCards.append(empty);
   }
+  if (you?.revealed?.length) {
+    you.revealed.forEach((character, index) => {
+      els.yourCards.append(
+        makeRoleCard(character, {
+          revealed: true,
+          kintsugiSeed: index + 3,
+        }),
+      );
+    });
+  }
 
   renderChoices(game);
+  const showActions =
+    game.legal.length > 0 ||
+    (game.phase.type === "AwaitingExchangeSelection" &&
+      game.phase.playerId === game.youId);
+  els.actionsHeading.hidden = !showActions && game.phase.type === "GameOver";
+  els.choices.hidden = !showActions && game.phase.type === "GameOver";
   els.feed.replaceChildren(
-    ...game.events.map((event) => {
+    ...game.events.map((event, index) => {
       const li = document.createElement("li");
-      li.textContent = ledgerText(event.text);
+      const n = document.createElement("span");
+      n.className = "n";
+      n.textContent = String(event.t ?? index + 1);
+      const text = document.createElement("span");
+      text.textContent = ledgerText(event.text);
+      li.append(n, text);
       return li;
     }),
   );
-  els.feed.scrollTop = els.feed.scrollHeight;
+  scrollFeedToEnd();
   els.rematch.hidden = game.phase.type !== "GameOver";
   els.status.textContent = "Connected";
 }
 
 function choiceClass(choice) {
-  if (choice.type === "Challenge") return "choice-challenge";
-  if (choice.type === "DeclareAction" && choice.action.type === "Coup") return "choice-coup";
-  if (choice.type === "Pass") return "choice-pass";
-  if (choice.type === "Block") return "choice-block";
-  return "";
+  if (choice.type === "Challenge") return "choice choice-challenge";
+  if (choice.type === "Pass") return "choice choice-pass";
+  if (choice.type === "Block") return "choice choice-block";
+  if (choice.type === "LoseInfluence") return "choice choice-challenge";
+  if (choice.type === "Exchange") return "choice choice-exchange";
+  if (choice.type === "DeclareAction") {
+    return `choice choice-${choice.action.type.toLowerCase()}`;
+  }
+  return "choice";
 }
+
+function choiceKicker(choice, index) {
+  if (choice.type === "DeclareAction") return `${index + 1} · ${choice.action.type}`;
+  if (choice.type === "LoseInfluence") return `${index + 1} · Reveal`;
+  if (choice.type === "ForeignAid") return `${index + 1} · Foreign Aid`;
+  return `${index + 1} · ${choice.type}`;
+}
+
+function scrollFeedToEnd() {
+  const feed = els.feed;
+  const items = [...feed.children];
+  if (!items.length) return;
+  const last = items[items.length - 1];
+  const maxH = feed.clientHeight;
+  const topOf = (el) => el.getBoundingClientRect().top - feed.getBoundingClientRect().top + feed.scrollTop;
+  let start = items.length - 1;
+  while (start > 0) {
+    const span = topOf(last) + last.offsetHeight - topOf(items[start - 1]);
+    if (span > maxH) break;
+    start -= 1;
+  }
+  feed.scrollTop = topOf(items[start]);
+}
+
+window.addEventListener("resize", () => {
+  if (latestGame) scrollFeedToEnd();
+});
 
 function renderChoices(game) {
   els.choices.replaceChildren();
@@ -477,18 +500,17 @@ function renderChoices(game) {
     els.exchangeConfirm.disabled = true;
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "exchange-card";
-        button.append(cardImage(character, "card"));
-        const caption = document.createElement("span");
-        caption.textContent = `${index + 1}. ${character}`;
-        button.append(caption);
+        const button = makeRoleCard(character, {
+          button: true,
+          extraClass: "choice",
+        });
+        button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
           if (exchangeKeep.has(index)) exchangeKeep.delete(index);
           else if (exchangeKeep.size < keepCount) exchangeKeep.add(index);
           syncExchangeButtons(keepCount);
         });
+        button.title = `${index + 1}. ${character}`;
         return button;
       }),
     );
@@ -499,37 +521,23 @@ function renderChoices(game) {
   game.legal.forEach((choice, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    const extra = choiceClass(choice);
-    if (extra) button.classList.add(extra);
-    const badge = document.createElement("span");
-    badge.className = "choice-index";
-    badge.textContent = String(index + 1);
-    button.append(badge, document.createTextNode(choice.label));
+    button.className = choiceClass(choice);
+    const kicker = document.createElement("span");
+    kicker.className = "choice-kicker";
+    kicker.textContent = choiceKicker(choice, index);
+    const label = document.createElement("span");
+    label.textContent = choice.label;
+    button.append(kicker, label);
     button.addEventListener("click", () => sendChoice(choice));
     els.choices.append(button);
   });
 
-  if (game.legal.length === 0) {
+  if (game.legal.length === 0 && game.phase.type !== "GameOver") {
     const wait = document.createElement("p");
     wait.className = "waiting";
-    wait.textContent =
-      game.phase.type === "GameOver"
-        ? `${playerName(game.phase.winnerId)} wins.`
-        : "Waiting for other players.";
+    wait.textContent = "Waiting for other players.";
     els.choices.append(wait);
   }
-}
-
-function syncExchangeButtons(keepCount) {
-  [...els.exchangePool.children].forEach((button, index) => {
-    const kept = exchangeKeep.has(index);
-    button.setAttribute("aria-pressed", kept ? "true" : "false");
-    const caption = button.querySelector("span");
-    const character = caption?.textContent?.replace(/^\d+\.\s*/, "") || "";
-    if (caption) caption.textContent = `${index + 1}. ${character}`;
-  });
-  els.exchangeTally.textContent = `Keep ${exchangeKeep.size} of ${keepCount}`;
-  els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
 }
 
 function sendChoice(choice) {
@@ -562,6 +570,17 @@ function sendChoice(choice) {
       command: { type: "Exchange", keepIndices: choice.keepIndices },
     });
   }
+}
+
+function syncExchangeButtons(keepCount) {
+  [...els.exchangePool.children].forEach((button, index) => {
+    button.setAttribute(
+      "aria-pressed",
+      exchangeKeep.has(index) ? "true" : "false",
+    );
+  });
+  els.exchangeTally.textContent = `Keep ${exchangeKeep.size} of ${keepCount}`;
+  els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
 }
 
 function confirmExchange() {
