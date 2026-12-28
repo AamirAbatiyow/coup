@@ -1,0 +1,5 @@
+target/
+**/*.rs.bk
+crates/coup-wasm/pkg/
+crates/coup-wasm/pkg-node/
+.DS_Store
