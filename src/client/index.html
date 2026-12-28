@@ -7,52 +7,103 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Create or join a room.</p>
+    <header class="topbar">
+      <div class="brand">
+        <strong>Coup</strong>
+        <span id="status">Ready</span>
+      </div>
+      <div class="topbar-meta">
+        <span id="room-chip" hidden></span>
+        <button id="leave" class="ghost" type="button" hidden data-testid="leave">Leave</button>
+      </div>
     </header>
+
     <main>
-      <section id="lobby">
-        <p>Text-first online Coup for 2 to 6 players. Hidden cards stay hidden.</p>
-        <label>Name <input id="name" maxlength="24" value="Player" /></label>
-        <div>
-          <button id="create" type="button">Create room</button>
+      <section id="home" class="home" data-testid="home">
+        <p class="eyebrow">2–6 players · hidden influence stays hidden</p>
+        <h1>Sit down and play</h1>
+        <p class="lede">
+          Play with friends in two clicks, or jump into a 4-player table against bots.
+        </p>
+        <label class="field">
+          Display name
+          <input id="name" data-testid="name-input" maxlength="24" value="Player" autocomplete="nickname" />
+        </label>
+        <div class="home-actions">
+          <button id="play-friends" type="button" data-testid="play-friends">Play with Friends</button>
+          <button id="solo-quick" class="secondary" type="button" data-testid="solo-quick">
+            Solo Quick-Play vs Bots
+          </button>
         </div>
-        <label>Room code <input id="code" maxlength="4" autocomplete="off" /></label>
-        <div>
-          <button id="join" type="button">Join</button>
-          <button id="spectate" type="button">Spectate</button>
+        <div id="join-panel" class="join-panel" hidden>
+          <p class="join-copy">Invite ready. Join this table:</p>
+          <p id="invite-code" class="room-code" data-testid="invite-code"></p>
+          <button id="join-room" type="button" data-testid="join-room">Join room</button>
         </div>
+        <details class="manual-join">
+          <summary>Have a room code?</summary>
+          <label class="field">
+            Room code
+            <input id="code" data-testid="room-code-input" maxlength="4" autocomplete="off" spellcheck="false" />
+          </label>
+          <button id="join-manual" class="secondary" type="button" data-testid="join-manual">Join</button>
+        </details>
+        <p id="error" class="error" data-testid="error"></p>
       </section>
-      <section id="table" hidden>
-        <p id="roomline"></p>
-        <p id="prompt"></p>
-        <p id="you"></p>
-        <h2>Players</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Coins</th>
-              <th>Cards</th>
-              <th>Revealed</th>
-              <th>State</th>
-            </tr>
-          </thead>
-          <tbody id="players"></tbody>
-        </table>
-        <h2>Actions</h2>
-        <div id="actions"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep.</p>
-          <div id="exchange-pool"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+
+      <section id="lobby" class="lobby" hidden data-testid="lobby">
+        <p class="eyebrow">Share this code</p>
+        <p id="lobby-code" class="room-code" data-testid="room-code-display"></p>
+        <p class="invite-line">
+          <a id="invite-link" data-testid="invite-link" href="#"></a>
+        </p>
+        <button id="copy-invite" type="button" data-testid="copy-invite">Copy Invite Link</button>
+        <p id="copy-status" class="note" hidden>Invite link copied.</p>
+        <ul id="seat-list" class="seat-list" data-testid="seat-list"></ul>
+        <div class="lobby-actions">
+          <button id="add-bot" class="secondary" type="button" data-testid="add-bot">Add Bot</button>
+          <button id="fill-bots" class="secondary" type="button" data-testid="fill-bots">Fill with bots</button>
+          <button id="start-game" type="button" data-testid="start-game">Start game</button>
         </div>
-        <h2>Log</h2>
-        <ol id="log"></ol>
+        <p class="note">Need 2–6 seats. Host can fill empty seats with bots.</p>
       </section>
-      <p id="error"></p>
+
+      <section id="table" class="table" hidden data-testid="table">
+        <div id="opponents" class="opponents" data-testid="opponents"></div>
+        <div class="felt">
+          <p id="prompt" class="prompt" data-testid="prompt"></p>
+          <p id="phase" class="phase" data-testid="phase"></p>
+          <div id="response-bar" class="response-bar" data-testid="response-bar"></div>
+        </div>
+        <div class="self-zone">
+          <div class="self-meta">
+            <strong id="self-name"></strong>
+            <span id="self-coins" data-testid="self-coins"></span>
+          </div>
+          <div id="hand" class="hand" data-testid="your-cards"></div>
+          <div id="exchange" class="exchange" hidden data-testid="exchange">
+            <p>Choose cards to keep.</p>
+            <div id="exchange-pool" class="exchange-pool"></div>
+            <button id="exchange-confirm" type="button" data-testid="exchange-confirm">Confirm exchange</button>
+          </div>
+          <div id="actions" class="actions" data-testid="actions"></div>
+        </div>
+        <details class="log-dock">
+          <summary>Move log</summary>
+          <ol id="log" data-testid="log"></ol>
+        </details>
+      </section>
     </main>
+
+    <div id="game-over" class="game-over" hidden data-testid="game-over">
+      <div class="game-over-card">
+        <p class="eyebrow">Bluff Recap</p>
+        <h2 id="winner-banner" data-testid="winner-banner"></h2>
+        <ol id="bluff-recap" data-testid="bluff-recap"></ol>
+        <button id="rematch" type="button" data-testid="rematch">Play Again</button>
+      </div>
+    </div>
+
     <script type="module" src="/app.js"></script>
   </body>
 </html>

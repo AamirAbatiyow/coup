@@ -1,50 +1,36 @@
 # Coup
 
-Text-first online multiplayer Coup for 2 to 6 players.
+Online multiplayer Coup for 2–6 players. Create a room, share a `?room=CODE` invite, or jump straight into a 4-player table against bots.
 
-The rules live in `packages/coup-engine`. The contract is `docs/COUP_RULES_SPEC.md`.
-
-## Run
+## Play locally
 
 ```bash
 npm install
 npm start
 ```
 
-Open `http://127.0.0.1:3456`. Create a room, share the 4-letter code or `/r/CODE` link, add a bot if you want a solo table, then start.
+Open `http://127.0.0.1:3456`. **Play with Friends** creates a room and shows a big code plus **Copy Invite Link**. Friends who open that link get the room prefilled. **Solo Quick-Play vs Bots** starts a 4-player table immediately. Refreshing mid-game restores your seat from `sessionStorage`.
 
 ## Deploy
 
-This is one Node process. It serves the browser UI, the HTTP room API, and the WebSocket table.
+One Node process serves the UI, HTTP room API, and WebSocket table.
 
 ```bash
-npm ci
-HOST=0.0.0.0 PORT=3456 npm start
+docker compose up --build
 ```
 
-Set `PORT` to the port your host provides. Optional settings:
+Fly.io: `fly deploy`. Render: use the included `render.yaml` blueprint. Set `PORT` if the host provides one. Rooms live in memory, so a restart drops live games.
 
-- `COUP_SEED` fixes the shuffle for a process.
-- `RESPONSE_TIMEOUT_MS` defaults to `90000`. A stalled human is auto-played after that wait.
-- `BOT_DELAY_MS` defaults to `350`.
-
-Rooms stay in memory. A restart drops live games.
+Optional settings: `COUP_SEED`, `RESPONSE_TIMEOUT_MS` (default `90000`), `BOT_DELAY_MS` (default `350`).
 
 ## Test
 
 ```bash
-npm run typecheck
 npm test
+npm run typecheck
 npm run harness
-npm run fuzz
+npx playwright install --with-deps chromium
+npm run test:e2e
 ```
 
-`npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, spoofing, duplicate commands, hidden-card leak scans, reconnects, host transfer, a bot game, and 2, 4, and 6 player games with rematch. `npm run fuzz` plays 100,000 games and checks invariants after every transition.
-
-## Table rules on the wire
-
-- Each room applies commands on one serialized queue.
-- Every payload is schema-checked. Actions bind to the session, not a client-supplied `playerId`.
-- Duplicate `commandId` values from the same seat are ignored.
-- Snapshots are player-scoped. Hidden hands, the court deck, and exchange draws never go to other seats or spectators.
-- Reconnect with the stored session token in every phase.
+`npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, reconnects, hidden-card leak scans, and rematch. `npm run test:e2e` covers solo play, friend invites, challenge/block/exchange, refresh reconnect, and desktop/mobile layout.

@@ -1,0 +1,9 @@
+services:
+  coup:
+    build: .
+    ports:
+      - "3456:3456"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3456"
+    restart: unless-stopped

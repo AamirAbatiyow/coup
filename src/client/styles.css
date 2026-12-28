@@ -1,49 +1,360 @@
 :root {
-  color: #111;
-  background: #fff;
-  font: 16px/1.4 ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+  --bg: #120e0c;
+  --felt: #1c2824;
+  --panel: #1b1612;
+  --ink: #f3eadb;
+  --muted: #cbbba4;
+  --brass: #d4b36a;
+  --line: #3d3328;
+  --danger: #d36b5e;
+  --card: #f4ead7;
+  --card-ink: #24180f;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.35;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
 body {
-  margin: 0 auto;
-  max-width: 52rem;
-  padding: 1rem;
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
 }
-h1, h2 {
-  font-size: 1.1rem;
-  margin: 0.6rem 0;
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
-label, button, input {
+
+button,
+input {
   font: inherit;
 }
-section, p, ol, table {
-  margin: 0 0 0.75rem;
-}
-button, input {
-  padding: 0.25rem 0.4rem;
-}
+
 button {
-  margin: 0.15rem 0.35rem 0.15rem 0;
+  cursor: pointer;
+  border: 1px solid #6a5430;
+  background: #3a2c1c;
+  color: var(--ink);
+  padding: 0.7rem 1rem;
+  border-radius: 0.55rem;
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
+
+button:hover:not(:disabled) {
+  border-color: var(--brass);
 }
-th, td {
-  border: 1px solid #ccc;
-  text-align: left;
-  padding: 0.25rem 0.4rem;
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
+
+button.secondary,
+button.ghost {
+  background: transparent;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: #16110e;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand span,
+.note,
+.lede,
+.eyebrow,
+.phase {
+  color: var(--muted);
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.home,
+.lobby {
+  width: min(36rem, calc(100% - 2rem));
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.home h1,
+.lobby h1,
+.game-over h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 1.8rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.8rem 0;
+}
+
+input {
+  padding: 0.65rem 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--line);
+  background: #100d0b;
+  color: var(--ink);
+}
+
+.home-actions,
+.lobby-actions,
+.actions,
+.response-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.home-actions button,
+.lobby-actions button {
+  flex: 1 1 12rem;
+}
+
+.room-code {
+  margin: 0.4rem 0;
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  letter-spacing: 0.28em;
+  font-weight: 700;
+  color: var(--brass);
+}
+
+.invite-line a {
+  color: var(--brass);
+  word-break: break-all;
+}
+
+.seat-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.seat-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.join-panel {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.manual-join {
+  margin-top: 1rem;
+}
+
+.error {
+  color: var(--danger);
+  min-height: 1.2rem;
+}
+
+.table {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(7rem, 1fr) auto auto;
+  gap: 0.6rem;
+  padding: 0.7rem;
+}
+
+.opponents {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.opponent,
+.self-zone,
+.felt {
+  background: var(--felt);
+  border: 1px solid #2c3c36;
+  border-radius: 0.8rem;
+  padding: 0.65rem;
+}
+
+.opponent {
+  min-width: 8.5rem;
+  text-align: center;
+}
+
+.opponent.you-wait,
+.opponent.active {
+  outline: 2px solid var(--brass);
+}
+
+.opponent.dead {
+  opacity: 0.55;
+}
+
+.opp-cards,
+.hand,
+.exchange-pool {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.felt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.prompt {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.self-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.self-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card {
+  width: 5.4rem;
+  min-height: 7.2rem;
+  border-radius: 0.55rem;
+  border: 1px solid #8a7340;
+  background: var(--card);
+  color: var(--card-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.4rem;
+  font-weight: 700;
+}
+
+.card.back {
+  background: #2a2118;
+  color: var(--brass);
+}
+
+.card.selectable {
+  cursor: pointer;
+}
+
+.card.kept {
+  outline: 3px solid #2f7d4a;
+}
+
+.log-dock {
+  background: #16110e;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.4rem 0.7rem;
+}
+
 #log {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9rem;
-  max-height: 18rem;
+  max-height: 8rem;
   overflow: auto;
-  border: 1px solid #ccc;
-  padding: 0.5rem 0.75rem 0.5rem 2rem;
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
 }
-#prompt {
-  font-weight: 600;
+
+.game-over {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 5, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 5;
 }
-#error {
-  color: #a00;
+
+.game-over-card {
+  width: min(32rem, 100%);
+  background: var(--panel);
+  border: 1px solid var(--brass);
+  border-radius: 1rem;
+  padding: 1.2rem;
+}
+
+#bluff-recap {
+  max-height: 12rem;
+  overflow: auto;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 720px) {
+  .table {
+    grid-template-rows: auto minmax(5.5rem, 1fr) auto auto;
+    padding: 0.45rem;
+  }
+
+  .card {
+    width: 4.3rem;
+    min-height: 5.8rem;
+    font-size: 0.85rem;
+  }
+
+  .opponent {
+    min-width: 6.6rem;
+    padding: 0.45rem;
+  }
+
+  .home,
+  .lobby {
+    margin: 0.8rem auto;
+  }
+
+  button {
+    padding: 0.65rem 0.75rem;
+  }
 }
