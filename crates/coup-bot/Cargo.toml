@@ -1,0 +1,9 @@
+[package]
+name = "coup-bot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Belief-tracking Coup bots with Casual, Tactical, and Shark IS-MCTS"
+
+[dependencies]
+coup-engine = { workspace = true }
