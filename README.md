@@ -1,6 +1,6 @@
 # Coup
 
-Online multiplayer Coup for 2–6 players. Authoritative server, deterministic seeded engine, and a tabletop UI.
+Online multiplayer Coup for 2–6 players. Sumi-e and kintsugi table UI, authoritative server, deterministic seeded engine.
 
 ## Rules implemented
 

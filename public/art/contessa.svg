@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <!-- ground wash -->
+  <path d="M18 54.4c7-.8 21-.8 28 0" stroke="#1a1612" stroke-width="1.3" stroke-linecap="round" opacity=".3"/>
+
+  <!-- fan leaf: rounded shoulders, loaded left, dry right -->
+  <path d="M31.9 48.4c-4.5-3.1-13.4-10-18-16.8-.8-1.3.4-2.7 2.5-3.5 6.3-2.2 11-8.3 15.4-11.5 4.6 3.4 9.3 9.7 15.8 12.1 2.1.8 3.2 2.3 2.3 3.7-4.7 6.8-13.4 13.2-18 16Z" fill="#1a1612"/>
+
+  <!-- flying-white -->
+  <path d="M23.8 28c3.4-4.7 6.8-8.5 9.8-10.5" stroke="#efe6d4" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>
+
+  <!-- ribs stop short of the rim so the guard edge stays solid at 32px -->
+  <path d="M32 45.6V22.8" stroke="#efe6d4" stroke-width="1.25" stroke-linecap="round" opacity=".32"/>
+  <path d="M30.9 45.2 23.4 25.6" stroke="#efe6d4" stroke-width="1.15" stroke-linecap="round" opacity=".28"/>
+  <path d="M33.1 45.2 40.6 25.6" stroke="#efe6d4" stroke-width="1.15" stroke-linecap="round" opacity=".28"/>
+  <path d="M29.9 44.8 17.8 29.4" stroke="#efe6d4" stroke-width="1.05" stroke-linecap="round" opacity=".24"/>
+  <path d="M34.1 44.8 46.2 29.4" stroke="#efe6d4" stroke-width="1.05" stroke-linecap="round" opacity=".24"/>
+
+  <!-- camellia reduced to three paper-cut petals on the leaf -->
+  <path d="M32 28.05c-1.85-1.55-1.7-3.55.05-4.55 1.75 1 1.9 3 .05 4.55Z" fill="#efe6d4" opacity=".52"/>
+  <path d="M29.7 30.05c-2.15-.55-3.35-2.15-2.75-3.55 1.7.05 3.25 1.45 2.75 3.55Z" fill="#efe6d4" opacity=".48"/>
+  <path d="M34.3 30.05c2.15-.55 3.35-2.15 2.75-3.55-1.7.05-3.25 1.45-2.75 3.55Z" fill="#efe6d4" opacity=".48"/>
+  <circle cx="32" cy="29.35" r="1.2" fill="#efe6d4" opacity=".58"/>
+
+  <!-- shield as ink arc, sitting just off the leaf -->
+  <path d="M12.6 29.2c5.6-11 12.1-17.1 19.4-18.6 7.3 1.5 13.8 7.6 19.4 18.6" stroke="#1a1612" stroke-width="2.7" stroke-linecap="round"/>
+
+  <!-- rivet and short handle -->
+  <circle cx="32" cy="49.1" r="2.15" fill="#1a1612"/>
+  <path d="M32 51.1v4.2" stroke="#1a1612" stroke-width="2.3" stroke-linecap="round"/>
+</svg>
