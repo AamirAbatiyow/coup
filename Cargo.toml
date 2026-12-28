@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/coup-verify"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/AamirAbatiyow/coup"
+
+[profile.release]
+lto = true
+codegen-units = 1

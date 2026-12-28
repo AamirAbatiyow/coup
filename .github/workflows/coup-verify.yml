@@ -1,0 +1,14 @@
+name: coup-verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  model-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test release model checker
+        run: cargo test --release -- --nocapture
