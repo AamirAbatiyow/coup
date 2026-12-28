@@ -1,0 +1,26 @@
+{
+  "name": "coup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online multiplayer Coup with a deterministic state machine, bots, and a text-first UI",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server/index.ts",
+    "start": "tsx src/server/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "simulate": "tsx src/domain/simulate-cli.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
+  }
+}
