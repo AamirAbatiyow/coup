@@ -283,7 +283,7 @@ button:disabled {
 .center-pot {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 56%;
   transform: translate(-50%, -50%);
   width: min(280px, 46%);
   text-align: center;
@@ -395,8 +395,8 @@ button:disabled {
   font-family: Cinzel, serif;
   font-weight: 700;
   color: #140f0a;
-  background: hsl(var(--hue, 40) 48% 52%);
-  color: #f7eed8;
+  background: hsl(var(--hue, 40) 55% 68%);
+  color: #1a1208;
   border: 2px solid rgba(244, 234, 215, 0.7);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
@@ -408,6 +408,10 @@ button:disabled {
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
+}
+
+.poker-table[data-seats="2"] {
+  height: min(440px, 50vh);
 }
 
 .poker-table[data-seats="6"] {
@@ -523,7 +527,6 @@ button:disabled {
 .seat.you .avatar { grid-area: avatar; margin: 0; }
 .seat.you .seat-name { grid-area: name; }
 .seat.you .chips { grid-area: chips; justify-content: flex-start; }
-.seat.you .influence-row { display: none; }
 
 .hand-fan {
   display: flex;
@@ -531,6 +534,24 @@ button:disabled {
   align-items: flex-end;
   min-height: 118px;
   perspective: 800px;
+}
+
+#your-cards[hidden] {
+  display: none;
+  min-height: 0;
+}
+
+.exchange-fan {
+  min-height: 140px;
+}
+
+.exchange-fan .play-card {
+  width: 92px;
+  height: 124px;
+}
+
+.exchange-fan .role-name {
+  font-size: 0.58rem;
 }
 
 .play-card {
@@ -676,7 +697,8 @@ button:disabled {
   margin: 0.1rem 0;
 }
 
-#game #meta {
+#game #meta,
+#game .scene-head {
   display: none;
 }
 
@@ -742,16 +764,8 @@ button:disabled {
     width: min(180px, 42%);
   }
 
-  .pot-meta {
-    display: none;
-  }
-
   .felt {
     inset: 22px 18px;
-  }
-
-  .seat {
-    width: 118px;
   }
 
   .avatar {
@@ -762,6 +776,20 @@ button:disabled {
   .play-card {
     width: 92px;
     height: 132px;
+  }
+
+  .poker-table[data-seats="5"] .seat,
+  .poker-table[data-seats="6"] .seat {
+    width: 72px;
+  }
+
+  .poker-table[data-seats="6"] {
+    width: min(92vw, 420px);
+    height: min(92vw, 400px);
+  }
+
+  #game .scene-head {
+    display: none;
   }
 
   .club-bar {

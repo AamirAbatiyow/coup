@@ -42,6 +42,8 @@ let session = loadSession();
 let latestLobby = null;
 let latestGame = null;
 let exchangeKeep = new Set();
+let exchangeRenderKey = null;
+let influenceSendLock = false;
 
 function loadSession() {
   try {
@@ -123,6 +125,7 @@ function onMessage(message) {
   if (message.type === "state") {
     latestLobby = message.lobby;
     latestGame = message.game;
+    influenceSendLock = false;
     render();
   }
 }
@@ -176,7 +179,18 @@ function initials(name) {
 function seatPoint(index, total) {
   const angle = Math.PI / 2 + (index * 2 * Math.PI) / total;
   const rx = total >= 6 ? 45 : 44;
-  const ry = index === 0 ? (total >= 6 ? 38 : 34) : total >= 6 ? 44 : 39;
+  const ry =
+    total === 2
+      ? index === 0
+        ? 34
+        : 42
+      : index === 0
+        ? total >= 6
+          ? 38
+          : 34
+        : total >= 6
+          ? 44
+          : 39;
   return {
     left: `${50 + rx * Math.cos(angle)}%`,
     top: `${50 + ry * Math.sin(angle)}%`,
@@ -427,16 +441,14 @@ function renderGame() {
       avatar.textContent = initials(p.name);
       const name = document.createElement("div");
       name.className = "seat-name";
-      name.textContent = p.name;
+      name.textContent = p.id === game.youId ? `${p.name} · you` : p.name;
       const influence = document.createElement("div");
       influence.className = "influence-row";
-      if (p.id !== game.youId) {
-        for (let i = 0; i < p.faceDownCount; i++) {
-          const pip = document.createElement("span");
-          pip.className = "pip";
-          pip.title = "Face-down influence";
-          influence.append(pip);
-        }
+      for (let i = 0; i < p.faceDownCount; i++) {
+        const pip = document.createElement("span");
+        pip.className = "pip";
+        pip.title = "Face-down influence";
+        influence.append(pip);
       }
       for (const role of p.revealed) {
         const mini = document.createElement("span");
@@ -444,7 +456,14 @@ function renderGame() {
         mini.textContent = role;
         influence.append(mini);
       }
-      card.append(avatar, name, influence, renderChipStacks(p.coins, true));
+      card.append(avatar, name);
+      if (!p.alive) {
+        const out = document.createElement("div");
+        out.className = "tag";
+        out.textContent = "out";
+        card.append(out);
+      }
+      card.append(influence, renderChipStacks(p.coins, true));
       li.append(card);
       return li;
     }),
@@ -466,6 +485,11 @@ function renderGame() {
 
 function renderHand(game, you) {
   els.yourCards.replaceChildren();
+  const exchanging =
+    game.phase.type === "AwaitingExchangeSelection" &&
+    game.phase.playerId === game.youId;
+  els.yourCards.hidden = exchanging;
+  if (exchanging) return;
   if (!you?.alive) {
     const note = document.createElement("p");
     note.textContent = "You are spectating. Hidden cards stay hidden.";
@@ -495,23 +519,57 @@ function renderHand(game, you) {
       selectable: Boolean(choice),
     });
     if (choice) {
-      card.addEventListener("click", () => sendChoice(choice));
+      card.setAttribute("aria-label", `${index + 1}. Reveal ${character}`);
+      const label = card.querySelector(".role-name");
+      if (label) label.textContent = `${index + 1}. ${character}`;
+      card.addEventListener("click", () => {
+        if (influenceSendLock) return;
+        influenceSendLock = true;
+        sendChoice(choice);
+      });
     }
     els.yourCards.append(card);
   });
 }
 
+function toggleExchangeKeep(index, keepCount) {
+  if (exchangeKeep.has(index)) exchangeKeep.delete(index);
+  else if (exchangeKeep.size < keepCount) exchangeKeep.add(index);
+  [...els.exchangePool.children].forEach((button, buttonIndex) => {
+    const kept = exchangeKeep.has(buttonIndex);
+    button.setAttribute("aria-pressed", kept ? "true" : "false");
+    const label = button.querySelector(".role-name");
+    const character = button.getAttribute("data-character") || "";
+    if (label) label.textContent = `${buttonIndex + 1}. ${character}${kept ? " · keep" : ""}`;
+  });
+}
+
 function renderChoices(game) {
   els.choices.replaceChildren();
-  els.exchange.hidden = true;
-  exchangeKeep = new Set();
-
-  if (
+  const exchanging =
     game.phase.type === "AwaitingExchangeSelection" &&
     game.phase.playerId === game.youId &&
-    game.phase.pool
-  ) {
+    game.phase.pool;
+  if (!exchanging) {
+    els.exchange.hidden = true;
+    exchangeKeep = new Set();
+    exchangeRenderKey = null;
+    els.exchangePool.replaceChildren();
+  }
+
+  els.yourCards.hidden = Boolean(exchanging);
+
+  if (exchanging) {
+    const key = `${game.turn}:${game.phase.pool.join(",")}:${game.phase.keepCount}`;
+    if (exchangeRenderKey !== key) {
+      exchangeKeep = new Set();
+      exchangeRenderKey = key;
+    }
     els.exchange.hidden = false;
+    const prompt = els.exchange.querySelector("p");
+    if (prompt) {
+      prompt.textContent = `Choose ${game.phase.keepCount} card(s) to keep. Court draws are included.`;
+    }
     const angles = fanAngles(game.phase.pool.length);
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
@@ -520,28 +578,35 @@ function renderChoices(game) {
           button: true,
           selectable: true,
         });
-        button.addEventListener("click", () => {
-          if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-          else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
-          button.setAttribute(
-            "aria-pressed",
-            exchangeKeep.has(index) ? "true" : "false",
-          );
-        });
+        button.setAttribute("data-character", character);
+        button.setAttribute("aria-pressed", exchangeKeep.has(index) ? "true" : "false");
+        button.setAttribute(
+          "aria-label",
+          `${index + 1}. ${character}${exchangeKeep.has(index) ? ", keep" : ""}`,
+        );
+        const label = button.querySelector(".role-name");
+        if (label) {
+          label.textContent = `${index + 1}. ${character}${exchangeKeep.has(index) ? " · keep" : ""}`;
+        }
+        button.addEventListener("click", () =>
+          toggleExchangeKeep(index, game.phase.keepCount ?? 0),
+        );
         return button;
       }),
     );
     return;
   }
 
+  if (
+    game.phase.type === "AwaitingInfluenceLoss" &&
+    game.phase.playerId === game.youId
+  ) {
+    const prompt = document.createElement("p");
+    prompt.textContent = "Click a card to lose influence.";
+    els.choices.append(prompt);
+  }
+
   game.legal.forEach((choice, index) => {
-    if (
-      choice.type === "LoseInfluence" &&
-      game.phase.type === "AwaitingInfluenceLoss" &&
-      game.phase.playerId === game.youId
-    ) {
-      return;
-    }
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = `${index + 1}. ${choice.label}`;
@@ -551,7 +616,10 @@ function renderChoices(game) {
 
   if (game.legal.length === 0 && game.phase.type !== "GameOver") {
     const wait = document.createElement("p");
-    wait.textContent = "Waiting for other players.";
+    const you = game.players.find((p) => p.id === game.youId);
+    wait.textContent = you && !you.alive
+      ? "You are spectating. Hidden cards stay hidden."
+      : "Waiting for other players.";
     els.choices.append(wait);
   }
 }
@@ -590,7 +658,9 @@ function sendChoice(choice) {
 
 function confirmExchange() {
   if (!latestGame || latestGame.phase.type !== "AwaitingExchangeSelection") return;
-  const keepCount = latestGame.phase.keepCount ?? 0;
+  if (latestGame.phase.playerId !== latestGame.youId) return;
+  const keepCount = latestGame.phase.keepCount;
+  if (keepCount == null) return;
   if (exchangeKeep.size !== keepCount) {
     showError(`Keep exactly ${keepCount} card(s)`);
     return;
@@ -620,6 +690,17 @@ document.addEventListener("keydown", (event) => {
   if (!latestGame) return;
   const key = event.key.toLowerCase();
   if (key >= "1" && key <= "9") {
+    if (
+      latestGame.phase.type === "AwaitingExchangeSelection" &&
+      latestGame.phase.playerId === latestGame.youId &&
+      latestGame.phase.pool
+    ) {
+      const index = Number(key) - 1;
+      if (index < latestGame.phase.pool.length) {
+        toggleExchangeKeep(index, latestGame.phase.keepCount ?? 0);
+      }
+      return;
+    }
     const choice = latestGame.legal[Number(key) - 1];
     if (choice) sendChoice(choice);
     return;
@@ -636,7 +717,10 @@ document.addEventListener("keydown", (event) => {
     const block = latestGame.legal.find((c) => c.type === "Block");
     if (block) sendChoice(block);
   }
-  if (key === "enter") confirmExchange();
+  if (key === "enter") {
+    if (event.target instanceof HTMLButtonElement) return;
+    confirmExchange();
+  }
 });
 
 const params = new URLSearchParams(location.search);
