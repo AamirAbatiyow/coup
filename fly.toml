@@ -1,0 +1,52 @@
+app = "coup"
+primary_region = "iad"
+
+[build]
+  dockerfile = "infra/Dockerfile"
+
+[env]
+  COUP_BIND = "0.0.0.0:8080"
+  COUP_SNAPSHOT_STORE = "sqlite"
+  COUP_SNAPSHOT_PATH = "/data/rooms.db"
+  COUP_DRAIN_TIMEOUT_SECS = "20"
+  COUP_LOG_FORMAT = "json"
+  RUST_LOG = "info"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 250
+    soft_limit = 200
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "15s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "2s"
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "15s"
+    method = "GET"
+    path = "/readyz"
+    timeout = "2s"
+
+[[mounts]]
+  source = "coup_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+kill_signal = "SIGTERM"
+kill_timeout = 30

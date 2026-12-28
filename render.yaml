@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: coup
+    runtime: docker
+    dockerfilePath: ./infra/Dockerfile
+    dockerContext: .
+    healthCheckPath: /readyz
+    envVars:
+      - key: COUP_BIND
+        value: 0.0.0.0:10000
+      - key: COUP_SNAPSHOT_STORE
+        value: sqlite
+      - key: COUP_SNAPSHOT_PATH
+        value: /data/rooms.db
+      - key: COUP_DRAIN_TIMEOUT_SECS
+        value: "20"
+      - key: COUP_LOG_FORMAT
+        value: json
+      - key: RUST_LOG
+        value: info
+    disk:
+      name: coup-data
+      mountPath: /data
+      sizeGB: 1
