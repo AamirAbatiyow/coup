@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/coup-events"]
+resolver = "2"
