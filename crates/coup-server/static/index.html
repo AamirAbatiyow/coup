@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Coup</h1>
+    <p id="status">Disconnected</p>
+    <section id="lobby-form">
+      <label>Name <input id="name" maxlength="24" value="Player"></label>
+      <button id="create">Create room</button>
+      <label>Code <input id="code" maxlength="4" placeholder="ABCD"></label>
+      <button id="join">Join</button>
+    </section>
+    <section id="table" hidden>
+      <p>Room <strong id="room-code"></strong> · <a id="invite" href="#">invite</a></p>
+      <p id="you"></p>
+      <div id="host-controls">
+        <button id="add-bot">Add bot</button>
+        <button id="start">Start</button>
+        <button id="rematch">Rematch</button>
+      </div>
+      <ul id="seats"></ul>
+      <div id="game"></div>
+      <div id="actions"></div>
+      <ol id="log"></ol>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

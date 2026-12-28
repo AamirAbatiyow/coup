@@ -1,0 +1,23 @@
+[package]
+name = "coup-server"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Tokio/Axum actor-per-room Coup WebSocket server"
+
+[dependencies]
+coup-engine = { workspace = true }
+axum = { version = "0.8", features = ["ws"] }
+dashmap = "6"
+futures-util = "0.3"
+rand = "0.8"
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.26"
+http = "1"

@@ -1,0 +1,8 @@
+:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+body { margin: 0; background: #16120e; color: #f3e6d4; }
+main { max-width: 720px; margin: 0 auto; padding: 24px; }
+button, input { font: inherit; padding: 8px 10px; margin: 4px; }
+button { background: #c9842a; color: #16120e; border: 0; cursor: pointer; }
+#seats, #log { padding-left: 20px; }
+.card { display: inline-block; border: 1px solid #c9842a; padding: 6px 10px; margin: 4px; }
+.dead { opacity: 0.5; }
