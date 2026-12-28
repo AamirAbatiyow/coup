@@ -1,6 +1,6 @@
 # Coup
 
-Text-first online multiplayer Coup for 2 to 6 players.
+Online multiplayer Coup for 2 to 6 players, with a first-person table, painted character portraits, and treasury card backs.
 
 The rules live in `packages/coup-engine`. The contract is `docs/COUP_RULES_SPEC.md`.
 
@@ -11,7 +11,7 @@ npm install
 npm start
 ```
 
-Open `http://127.0.0.1:3456`. Create a room, share the 4-letter code or `/r/CODE` link, add a bot if you want a solo table, then start.
+Open `http://127.0.0.1:3456`. Create a room, share the 4-letter code or `/r/CODE` link, add a bot if you want a solo table, then start. The match view is first-person: your influence sits in the foreground, opponents sit across the far arc, and pending claims resolve on the right-hand stack.
 
 ## Deploy
 

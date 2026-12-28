@@ -3,6 +3,7 @@ import {
   isPlayerId,
   legalMovesForPlayer,
   projectStateForPlayer,
+  type Action,
   type Command,
   type GameState,
   type PlayerId,
@@ -48,7 +49,16 @@ export type TableSnapshot = {
   exchangePlayerId: string | null;
   proveClaimantId: string | null;
   winnerId: string | null;
+  pending: {
+    actionKind: Action["kind"];
+    actorId: string;
+    targetId: string | null;
+    claimedRole: Role | null;
+    blockerId: string | null;
+    blockRole: Role | null;
+  } | null;
   treasury: number;
+  deckCount: number;
   turn: number;
   log: string[];
   legal: Command[];
@@ -82,6 +92,60 @@ function visibleCards(cards: readonly ProjectedCard[]): PublicCard[] {
     }
   }
   return visible;
+}
+
+function claimedRoleFor(action: Action): Role | null {
+  switch (action.kind) {
+    case "tax":
+      return "duke";
+    case "assassinate":
+      return "assassin";
+    case "steal":
+      return "captain";
+    case "exchange":
+      return "ambassador";
+    default:
+      return null;
+  }
+}
+
+function pendingResolution(game: GameState | null): TableSnapshot["pending"] {
+  if (!game) {
+    return null;
+  }
+  const phase = game.phase;
+  const fromAction = (action: Action, actorId: string) => ({
+    actionKind: action.kind,
+    actorId,
+    targetId: "target" in action ? action.target : null,
+    claimedRole: claimedRoleFor(action),
+    blockerId: null,
+    blockRole: null,
+  });
+  switch (phase.kind) {
+    case "awaitActionChallenge":
+      return {
+        ...fromAction(phase.action, phase.actor),
+        claimedRole: phase.claimedRole,
+      };
+    case "awaitBlock":
+      return fromAction(phase.action, phase.actor);
+    case "awaitBlockChallenge":
+      return {
+        ...fromAction(phase.action, phase.actor),
+        blockerId: phase.blocker,
+        blockRole: phase.claimedRole,
+      };
+    case "awaitProve":
+      return {
+        ...fromAction(phase.action, phase.actor),
+        claimedRole: phase.source === "action" ? phase.claimedRole : claimedRoleFor(phase.action),
+        blockerId: phase.source === "block" ? phase.claimant : null,
+        blockRole: phase.source === "block" ? phase.claimedRole : null,
+      };
+    default:
+      return null;
+  }
 }
 
 function waitingOn(game: GameState): string[] {
@@ -176,7 +240,9 @@ export function buildSnapshot(
     exchangePlayerId: game?.phase.kind === "awaitExchange" ? game.phase.actor : null,
     proveClaimantId: game?.phase.kind === "awaitProve" ? game.phase.claimant : null,
     winnerId: game?.phase.kind === "gameOver" ? game.phase.winner : null,
+    pending: pendingResolution(game),
     treasury: game?.treasury ?? 0,
+    deckCount: game?.deck.length ?? 0,
     turn: game?.turn ?? 0,
     log: room.log.length > 0 ? [...room.log] : ["Waiting in lobby."],
     legal:
