@@ -1,0 +1,24 @@
+[package]
+name = "coup"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+description = "Single-binary online Coup: Rust engine, Axum rooms, first-person tabletop"
+
+[lib]
+name = "coup"
+path = "src/lib.rs"
+
+[dependencies]
+axum = { version = "0.7", features = ["ws"] }
+futures-util = "0.3.34"
+rand = "0.8"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.53.5", features = ["full"] }
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+uuid = { version = "1.20.0", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.29.0"
