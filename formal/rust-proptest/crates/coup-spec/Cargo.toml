@@ -1,0 +1,10 @@
+[package]
+name = "coup-spec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Independent declarative reference specification of base Coup"
+
+[dependencies]
+coup-obs.workspace = true

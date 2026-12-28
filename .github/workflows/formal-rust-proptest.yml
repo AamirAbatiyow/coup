@@ -1,0 +1,28 @@
+name: formal-rust-proptest
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust-proptest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: formal/rust-proptest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.101.0
+          components: rustfmt, clippy
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+        continue-on-error: false
+      - name: Formal verification
+        run: |
+          chmod +x run.sh mutation_test.sh
+          ./run.sh
