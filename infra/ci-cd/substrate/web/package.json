@@ -1,0 +1,19 @@
+{
+  "name": "coup-ci-web-gate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CI substrate package so npm run typecheck and npm test have a real target until the web app lands.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/index.test.js",
+    "build": "tsc -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

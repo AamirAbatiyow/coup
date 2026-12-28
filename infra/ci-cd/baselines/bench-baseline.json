@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "max_regression_ratio": 2.5,
+  "metrics": {
+    "gate_mix": {
+      "ns_per_op": 609.83,
+      "unit": "ns_per_op",
+      "higher_is_worse": true
+    }
+  }
+}

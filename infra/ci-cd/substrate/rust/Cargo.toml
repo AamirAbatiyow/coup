@@ -1,0 +1,19 @@
+[package]
+name = "coup-ci-gate"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "CI substrate crate: fmt, clippy, test, static release, and bench gates have a real target until the game workspace lands."
+license = "MIT"
+
+[lib]
+name = "coup_ci_gate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "coup-ci-gate"
+path = "src/main.rs"
+
+[[bin]]
+name = "coup-bench"
+path = "src/bin/coup-bench.rs"
