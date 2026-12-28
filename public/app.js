@@ -39,6 +39,10 @@ let session = loadSession();
 let latestLobby = null;
 let latestGame = null;
 let exchangeKeep = new Set();
+let exchangeSignature = "";
+let reconnectTimer = null;
+let reconnecting = false;
+let lastError = "";
 
 function loadSession() {
   try {
@@ -55,27 +59,53 @@ function saveSession(next) {
 }
 
 function showError(message) {
+  lastError = message || "";
   els.homeError.hidden = !message;
   els.homeError.textContent = message || "";
   els.status.textContent = message || els.status.textContent;
 }
 
+function clearError() {
+  lastError = "";
+  els.homeError.hidden = true;
+  els.homeError.textContent = "";
+}
+
+function paintStatus(fallback) {
+  els.status.textContent = lastError || fallback;
+}
+
 function connect() {
+  if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+    return;
+  }
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
   const proto = location.protocol === "https:" ? "wss" : "ws";
-  ws = new WebSocket(`${proto}://${location.host}/ws`);
-  ws.addEventListener("open", () => {
-    els.status.textContent = "Connected";
+  const socket = new WebSocket(`${proto}://${location.host}/ws`);
+  ws = socket;
+  socket.addEventListener("open", () => {
+    if (ws !== socket) return;
+    paintStatus("Connected");
     if (session?.room && session?.token) {
+      reconnecting = true;
       send({ type: "reconnect", room: session.room, token: session.token });
     }
   });
-  ws.addEventListener("message", (event) => {
-    const message = JSON.parse(event.data);
-    onMessage(message);
+  socket.addEventListener("message", (event) => {
+    if (ws !== socket) return;
+    try {
+      onMessage(JSON.parse(event.data));
+    } catch {
+      showError("Invalid server message");
+    }
   });
-  ws.addEventListener("close", () => {
+  socket.addEventListener("close", () => {
+    if (ws !== socket) return;
     els.status.textContent = "Disconnected. Retrying…";
-    setTimeout(connect, 800);
+    reconnectTimer = setTimeout(connect, 800);
   });
 }
 
@@ -84,15 +114,29 @@ function send(payload) {
     showError("Not connected yet");
     return;
   }
+  clearError();
   ws.send(JSON.stringify(payload));
 }
 
 function onMessage(message) {
   if (message.type === "error") {
+    if (
+      reconnecting &&
+      (message.message === "Room not found" || message.message === "Session not found")
+    ) {
+      reconnecting = false;
+      saveSession(null);
+      latestLobby = null;
+      latestGame = null;
+      history.replaceState(null, "", "/");
+      render();
+    }
     showError(message.message);
     return;
   }
   if (message.type === "welcome") {
+    reconnecting = false;
+    clearError();
     saveSession({
       room: message.room,
       token: message.token,
@@ -107,17 +151,22 @@ function onMessage(message) {
     saveSession(null);
     latestLobby = null;
     latestGame = null;
+    exchangeKeep = new Set();
+    exchangeSignature = "";
+    clearError();
     history.replaceState(null, "", "/");
     render();
     return;
   }
   if (message.type === "lobby") {
+    reconnecting = false;
     latestLobby = message.lobby;
     latestGame = null;
     render();
     return;
   }
   if (message.type === "state") {
+    reconnecting = false;
     latestLobby = message.lobby;
     latestGame = message.game;
     render();
@@ -211,7 +260,7 @@ function render() {
   els.game.hidden = !inGame;
 
   if (!inRoom) {
-    els.status.textContent = ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent;
+    paintStatus(ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent);
     return;
   }
 
@@ -285,7 +334,7 @@ function renderLobby() {
   leave.textContent = "Leave";
   leave.addEventListener("click", () => send({ type: "leave" }));
   els.lobbyActions.append(leave);
-  els.status.textContent = "Connected";
+  paintStatus("Connected");
 }
 
 function renderGame() {
@@ -368,43 +417,74 @@ function renderGame() {
   );
   els.feed.scrollTop = els.feed.scrollHeight;
   els.rematch.hidden = game.phase.type !== "GameOver";
-  els.status.textContent = "Connected";
+  paintStatus("Connected");
 }
 
-function renderChoices(game) {
-  els.choices.replaceChildren();
-  els.exchange.hidden = true;
-  exchangeKeep = new Set();
-
+function exchangeSignatureFor(game) {
   if (
     game.phase.type === "AwaitingExchangeSelection" &&
     game.phase.playerId === game.youId &&
     game.phase.pool
   ) {
+    return `${game.turn}:${game.phase.keepCount}:${game.phase.pool.join("|")}`;
+  }
+  return "";
+}
+
+function paintExchangeButton(button, character, index) {
+  const kept = exchangeKeep.has(index);
+  button.setAttribute("aria-pressed", kept ? "true" : "false");
+  button.replaceChildren(
+    emblemImg(character),
+    document.createTextNode(`${index + 1}. ${character}${kept ? " [keep]" : ""}`),
+  );
+}
+
+function syncExchangeConfirm(game) {
+  const keepCount = game?.phase?.keepCount ?? 0;
+  els.exchangeConfirm.disabled =
+    !game ||
+    game.phase.type !== "AwaitingExchangeSelection" ||
+    game.phase.playerId !== game.youId ||
+    exchangeKeep.size !== keepCount;
+}
+
+function toggleExchangeIndex(index) {
+  if (!latestGame || latestGame.phase.type !== "AwaitingExchangeSelection") return;
+  if (latestGame.phase.playerId !== latestGame.youId || !latestGame.phase.pool) return;
+  if (index < 0 || index >= latestGame.phase.pool.length) return;
+  if (exchangeKeep.has(index)) exchangeKeep.delete(index);
+  else if (exchangeKeep.size < latestGame.phase.keepCount) exchangeKeep.add(index);
+  [...els.exchangePool.children].forEach((button, buttonIndex) => {
+    paintExchangeButton(button, latestGame.phase.pool[buttonIndex], buttonIndex);
+  });
+  syncExchangeConfirm(latestGame);
+}
+
+function renderChoices(game) {
+  const signature = exchangeSignatureFor(game);
+  if (signature !== exchangeSignature) {
+    exchangeKeep = new Set();
+    exchangeSignature = signature;
+  }
+
+  els.choices.replaceChildren();
+  els.exchange.hidden = true;
+  els.exchangePool.replaceChildren();
+  els.exchangeConfirm.disabled = true;
+
+  if (signature) {
     els.exchange.hidden = false;
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.setAttribute("aria-pressed", "false");
-        button.append(emblemImg(character), document.createTextNode(`${index + 1}. ${character}`));
-        button.addEventListener("click", () => {
-          if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-          else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
-          button.setAttribute(
-            "aria-pressed",
-            exchangeKeep.has(index) ? "true" : "false",
-          );
-          button.replaceChildren(
-            emblemImg(character),
-            document.createTextNode(
-              `${index + 1}. ${character}${exchangeKeep.has(index) ? " [keep]" : ""}`,
-            ),
-          );
-        });
+        paintExchangeButton(button, character, index);
+        button.addEventListener("click", () => toggleExchangeIndex(index));
         return button;
       }),
     );
+    syncExchangeConfirm(game);
     return;
   }
 
@@ -465,6 +545,7 @@ function sendChoice(choice) {
 
 function confirmExchange() {
   if (!latestGame || latestGame.phase.type !== "AwaitingExchangeSelection") return;
+  if (latestGame.phase.playerId !== latestGame.youId || !latestGame.phase.pool) return;
   const keepCount = latestGame.phase.keepCount ?? 0;
   if (exchangeKeep.size !== keepCount) {
     showError(`Keep exactly ${keepCount} card(s)`);
@@ -501,9 +582,25 @@ document.getElementById("join-form").addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing) return;
   if (!latestGame) return;
   const key = event.key.toLowerCase();
+  const exchanging =
+    latestGame.phase.type === "AwaitingExchangeSelection" &&
+    latestGame.phase.playerId === latestGame.youId &&
+    latestGame.phase.pool;
+  if (exchanging) {
+    if (key >= "1" && key <= "9") {
+      event.preventDefault();
+      toggleExchangeIndex(Number(key) - 1);
+      return;
+    }
+    if (key === "enter") {
+      event.preventDefault();
+      confirmExchange();
+    }
+    return;
+  }
   if (key >= "1" && key <= "9") {
     const choice = latestGame.legal[Number(key) - 1];
     if (choice) sendChoice(choice);
