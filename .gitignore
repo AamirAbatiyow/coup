@@ -6,3 +6,8 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/tla-concurrency/tla2tools.jar
+formal/tla-concurrency/states/
+formal/tla-concurrency/outputs/
+formal/tla-concurrency/CoupRoom_TTrace_*
+
