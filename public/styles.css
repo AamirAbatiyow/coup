@@ -218,6 +218,15 @@ button:hover,
   color: var(--ink);
 }
 
+.choice-income:hover,
+.choice-foreignaid:hover,
+.choice-tax:hover,
+.choice-exchange:hover,
+.choice-steal:hover {
+  background: #d4a800;
+  color: var(--ink);
+}
+
 .choice-challenge:hover,
 .choice-assassinate:hover,
 .choice-loseinfluence:hover {
@@ -336,6 +345,10 @@ button.btn-acid,
   background: var(--bone);
 }
 
+.choice-loseinfluence {
+  width: 100%;
+}
+
 .choice-challenge {
   min-width: 12rem;
   width: 100%;
@@ -368,12 +381,19 @@ button.btn-acid,
 }
 
 .kbd {
-  margin-left: auto;
   border: 3px solid currentColor;
   padding: 0.05rem 0.35rem;
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 700;
+}
+
+.choice > span:not(.kbd) + .kbd {
+  margin-left: auto;
+}
+
+.kbd + .kbd {
+  margin-left: 0.2rem;
 }
 
 .choices.choices-stack {
@@ -399,6 +419,9 @@ button.btn-acid,
 }
 
 .invite-line a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--ink);
   font-weight: 700;
   word-break: break-all;

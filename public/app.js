@@ -423,11 +423,13 @@ function choiceClass(choice) {
 }
 
 function choiceKicker(choice) {
-  if (choice.type === "Challenge") return "Slam";
-  if (choice.type === "Block") return "Wall";
-  if (choice.type === "Pass") return "Hold";
-  if (choice.type === "LoseInfluence") return "Expose";
-  if (choice.type === "DeclareAction") return choice.action.type;
+  if (choice.type === "Challenge") return "Challenge";
+  if (choice.type === "Block") return "Block";
+  if (choice.type === "Pass") return "Pass";
+  if (choice.type === "LoseInfluence") return "Reveal";
+  if (choice.type === "DeclareAction") {
+    return choice.action.type === "ForeignAid" ? "Foreign Aid" : choice.action.type;
+  }
   return choice.type;
 }
 
