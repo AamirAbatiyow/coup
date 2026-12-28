@@ -193,9 +193,32 @@ function bannerClass(game) {
   }
 }
 
+const ACTION_NAMES = {
+  Income: "Income",
+  ForeignAid: "Foreign Aid",
+  Coup: "Coup",
+  Tax: "Tax",
+  Assassinate: "Assassinate",
+  Steal: "Steal",
+  Exchange: "Exchange",
+};
+
+function actionName(type) {
+  return ACTION_NAMES[type] || type;
+}
+
 function describeAction(action) {
-  if (action.targetId) return `${action.type} → ${playerName(action.targetId)}`;
-  return action.type;
+  const name = actionName(action.type);
+  if (action.targetId) return `${name} → ${playerName(action.targetId)}`;
+  return name;
+}
+
+function coinLabel(count) {
+  return `${count} coin${count === 1 ? "" : "s"}`;
+}
+
+function ledgerText(text) {
+  return String(text).replaceAll("ForeignAid", "Foreign Aid");
 }
 
 function activePlayerId(game) {
@@ -352,7 +375,7 @@ function renderGame() {
       const coinIcon = document.createElement("img");
       coinIcon.src = "/art/coin.svg";
       coinIcon.alt = "";
-      coins.append(coinIcon, document.createTextNode(`${p.coins} coins`));
+      coins.append(coinIcon, document.createTextNode(coinLabel(p.coins)));
       li.append(coins);
 
       const influence = document.createElement("div");
@@ -421,7 +444,7 @@ function renderGame() {
   els.feed.replaceChildren(
     ...game.events.map((event) => {
       const li = document.createElement("li");
-      li.textContent = event.text;
+      li.textContent = ledgerText(event.text);
       return li;
     }),
   );
@@ -486,10 +509,13 @@ function renderChoices(game) {
     els.choices.append(button);
   });
 
-  if (game.legal.length === 0 && game.phase.type !== "GameOver") {
+  if (game.legal.length === 0) {
     const wait = document.createElement("p");
     wait.className = "waiting";
-    wait.textContent = "Waiting for other players.";
+    wait.textContent =
+      game.phase.type === "GameOver"
+        ? `${playerName(game.phase.winnerId)} wins.`
+        : "Waiting for other players.";
     els.choices.append(wait);
   }
 }
