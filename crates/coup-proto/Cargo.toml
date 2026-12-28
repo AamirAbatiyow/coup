@@ -1,0 +1,20 @@
+[package]
+name = "coup-proto"
+version = "0.1.0"
+edition = "2021"
+description = "Versioned binary WebSocket protocol and player-scoped delta patches for Coup"
+license = "MIT"
+publish = false
+
+[dependencies]
+postcard = { version = "=1.1.3", features = ["alloc"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[[bin]]
+name = "coup-proto-bench"
+path = "src/bin/bench_10k.rs"
