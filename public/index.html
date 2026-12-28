@@ -3,76 +3,164 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coup</title>
+    <title>Coup — Obsidian Court</title>
+    <link rel="icon" href="/art/court-seal.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Connecting…</p>
+    <div class="void" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="mast">
+      <div class="mast-brand">
+        <img class="mast-seal" src="/art/court-seal.svg" alt="" width="36" height="36" />
+        <div>
+          <h1>Coup</h1>
+          <p class="mast-sub">Obsidian Court</p>
+        </div>
+      </div>
+      <div class="mast-tools">
+        <p id="status">Connecting…</p>
+        <button id="leave" type="button" hidden>Leave table</button>
+      </div>
     </header>
 
     <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
-        <p class="note">
-          Official 2-player rule: the starting player begins with 1 coin; the
-          other player begins with 2. Everyone else starts with 2 coins.
-        </p>
-        <label>
-          Display name
-          <input id="name" maxlength="20" autocomplete="nickname" />
-        </label>
-        <div class="row">
-          <button id="create" type="button">Create room</button>
+      <section id="home" class="gate">
+        <div class="gate-panel">
+          <img class="gate-seal" src="/art/court-seal.svg" alt="" width="88" height="88" />
+          <h2>Sit the table</h2>
+          <p class="gate-lead">
+            Two influence. Hidden claims. Last seat with a card still face-down
+            holds the Court.
+          </p>
+          <div class="crest-row" aria-hidden="true" id="home-crests"></div>
+          <p class="note">
+            Official 2-player rule: the starting player begins with 1 coin; the
+            other player begins with 2. Everyone else starts with 2 coins.
+          </p>
+          <label>
+            Display name
+            <input id="name" maxlength="20" autocomplete="nickname" />
+          </label>
+          <div class="row">
+            <button id="create" type="button">Open a table</button>
+          </div>
+          <label>
+            Room code
+            <input id="room" maxlength="8" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="row">
+            <button id="join" type="button">Take a seat</button>
+          </div>
+          <p id="home-error" class="error" hidden></p>
         </div>
-        <label>
-          Room code
-          <input id="room" maxlength="8" autocomplete="off" />
-        </label>
-        <div class="row">
-          <button id="join" type="button">Join room</button>
-        </div>
-        <p id="home-error" class="error" hidden></p>
       </section>
 
-      <section id="lobby" hidden>
-        <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
-          Invite:
-          <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
-        </p>
-        <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
-        <div class="row" id="lobby-actions"></div>
-        <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
+      <section id="lobby" class="gate" hidden>
+        <div class="gate-panel lobby-panel">
+          <h2>Table <span id="lobby-code"></span></h2>
+          <p class="invite-line">
+            Invite
+            <a id="invite" href="#"></a>
+            <button id="copy-invite" type="button">Copy link</button>
+          </p>
+          <p class="note" id="lobby-note"></p>
+          <div class="crest-row" aria-hidden="true" id="lobby-crests"></div>
+          <ol id="seat-list" class="seat-ring"></ol>
+          <div class="row" id="lobby-actions"></div>
+          <p class="help">Host adds seats, then opens the duel. Two to six players.</p>
+        </div>
       </section>
 
       <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+        <div class="arena" id="arena">
+          <svg id="target-arcs" class="target-arcs" aria-hidden="true"></svg>
+
+          <div class="hud">
+            <p id="phase-header">Duel</p>
+            <p id="meta"></p>
+          </div>
+
+          <div class="far-field">
+            <div id="players" class="opponents"></div>
+          </div>
+
+          <div class="table-plane">
+            <div class="felt">
+              <svg class="playmat" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="22" y="18" width="956" height="384" fill="none" stroke="#6e5a2c" stroke-width="1.4" opacity="0.55"/>
+                <rect x="34" y="30" width="932" height="360" fill="none" stroke="#4a1814" stroke-width="1" opacity="0.7"/>
+                <rect class="playmat-zone" x="58" y="78" width="196" height="264" fill="none" stroke="#6e5a2c" stroke-width="1.1" opacity="0.5"/>
+                <rect class="playmat-zone" x="746" y="78" width="196" height="264" fill="none" stroke="#6e5a2c" stroke-width="1.1" opacity="0.5"/>
+                <circle cx="500" cy="210" r="108" fill="none" stroke="#9b1c1c" stroke-width="1.2" opacity="0.42"/>
+                <circle cx="500" cy="210" r="82" fill="none" stroke="#b8923a" stroke-width="0.9" opacity="0.38"/>
+                <path d="M268 210 H392 M608 210 H732" stroke="#6e5a2c" stroke-width="1.1" opacity="0.45"/>
+                <path d="M500 48 V92 M500 328 V372" stroke="#6e5a2c" stroke-width="1" opacity="0.4"/>
+                <path d="M46 42 h18 M46 42 v18 M954 42 h-18 M954 42 v18 M46 378 h18 M46 378 v-18 M954 378 h-18 M954 378 v-18" stroke="#d4b46a" stroke-width="1.2" opacity="0.55"/>
+              </svg>
+              <img class="felt-seal" src="/art/court-seal.svg" alt="" />
+              <div class="court-well">
+                <div class="pile pile-court" id="court-pile">
+                  <div class="stack stack-cards" aria-hidden="true">
+                    <svg viewBox="0 0 40 58"><rect x="1" y="1" width="38" height="56" fill="#140c0b" stroke="#6e5a2c" stroke-width="1.4"/><polygon points="20,10 32,29 20,48 8,29" fill="none" stroke="#9b1c1c" stroke-width="1.2"/><polygon points="20,16 27,29 20,42 13,29" fill="none" stroke="#b8923a" stroke-width="1"/></svg>
+                    <svg viewBox="0 0 40 58"><rect x="1" y="1" width="38" height="56" fill="#140c0b" stroke="#8a6a28" stroke-width="1.4"/><polygon points="20,10 32,29 20,48 8,29" fill="none" stroke="#9b1c1c" stroke-width="1.2"/><polygon points="20,16 27,29 20,42 13,29" fill="none" stroke="#b8923a" stroke-width="1"/></svg>
+                    <svg viewBox="0 0 40 58"><rect x="1" y="1" width="38" height="56" fill="#140c0b" stroke="#d4b46a" stroke-width="1.5"/><rect x="4" y="4" width="32" height="50" fill="none" stroke="#6e5a2c" stroke-width="0.8"/><polygon points="20,10 32,29 20,48 8,29" fill="none" stroke="#9b1c1c" stroke-width="1.2"/><polygon points="20,16 27,29 20,42 13,29" fill="none" stroke="#d4b46a" stroke-width="1"/><rect x="17.2" y="26.2" width="5.6" height="5.6" transform="rotate(45 20 29)" fill="#9b1c1c"/></svg>
+                  </div>
+                  <span class="pile-label">Court</span>
+                  <strong id="court-count">0</strong>
+                </div>
+                <div class="pile pile-treasury" id="treasury-pile">
+                  <div class="stack stack-coins" aria-hidden="true">
+                    <svg viewBox="0 0 28 28"><polygon points="14,2 26,14 14,26 2,14" fill="#1a100c" stroke="#6e5a2c" stroke-width="1.4"/><polygon points="14,7 21,14 14,21 7,14" fill="#5a1010"/></svg>
+                    <svg viewBox="0 0 28 28"><polygon points="14,2 26,14 14,26 2,14" fill="#1a100c" stroke="#8a6a28" stroke-width="1.4"/><polygon points="14,7 21,14 14,21 7,14" fill="#9b1c1c"/></svg>
+                    <svg viewBox="0 0 28 28"><polygon points="14,2 26,14 14,26 2,14" fill="#1a100c" stroke="#d4b46a" stroke-width="1.5"/><polygon points="14,7 21,14 14,21 7,14" fill="#c4332a"/></svg>
+                  </div>
+                  <span class="pile-label">Treasury</span>
+                  <strong id="treasury-count">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="right-rail">
+            <div id="chain-rail" class="chain-rail" hidden>
+              <p class="chain-kicker">Chain</p>
+              <ol id="chain-links" class="chain-links"></ol>
+              <p id="chain-caption" class="chain-caption"></p>
+            </div>
+            <div class="ledger">
+              <h3>Duel log</h3>
+              <ol id="feed"></ol>
+            </div>
+          </aside>
+
+          <div class="near-field">
+            <div class="self-plate">
+              <p id="self-name" class="self-name"></p>
+              <p id="self-coins" class="self-coins"></p>
+              <div id="self-revealed" class="revealed-row"></div>
+            </div>
+
+            <div id="choices" class="choices"></div>
+
+            <div id="exchange" class="exchange" hidden>
+              <p>Keep influence. Court draws sit in the fan with your cards.</p>
+              <button id="exchange-confirm" type="button">Confirm exchange</button>
+            </div>
+
+            <p id="your-cards" class="sr-only"></p>
+            <div id="hand" class="hand" aria-label="Your influence"></div>
+          </div>
+
+          <div class="row table-tools">
+            <button id="rematch" type="button" hidden>Rematch</button>
+          </div>
+          <p class="help keys sr-only">
+            Keys: 1-9 choose, C challenge, P pass, B first block, Enter confirm
+            exchange, Esc cancel targeting.
+          </p>
         </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
-        <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
-          <button id="leave" type="button">Leave</button>
-        </div>
-        <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
-        </p>
       </section>
     </main>
 
