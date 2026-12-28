@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coup</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Coup</h1>
+      <p id="status">Create or join a room.</p>
+    </header>
+    <main>
+      <section id="lobby">
+        <p>Text-first online Coup for 2 to 6 players. Hidden cards stay hidden.</p>
+        <label>Name <input id="name" maxlength="24" value="Player" /></label>
+        <div>
+          <button id="create" type="button">Create room</button>
+        </div>
+        <label>Room code <input id="code" maxlength="4" autocomplete="off" /></label>
+        <div>
+          <button id="join" type="button">Join</button>
+          <button id="spectate" type="button">Spectate</button>
+        </div>
+      </section>
+      <section id="table" hidden>
+        <p id="roomline"></p>
+        <p id="prompt"></p>
+        <p id="you"></p>
+        <h2>Players</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Coins</th>
+              <th>Cards</th>
+              <th>Revealed</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody id="players"></tbody>
+        </table>
+        <h2>Actions</h2>
+        <div id="actions"></div>
+        <div id="exchange" hidden>
+          <p>Choose cards to keep.</p>
+          <div id="exchange-pool"></div>
+          <button id="exchange-confirm" type="button">Confirm exchange</button>
+        </div>
+        <h2>Log</h2>
+        <ol id="log"></ol>
+      </section>
+      <p id="error"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
