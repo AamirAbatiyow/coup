@@ -6,3 +6,8 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/assassinate-edgecases/tools/
+formal/assassinate-edgecases/lean/.lake/
+formal/assassinate-edgecases/tla/states/
+formal/assassinate-edgecases/tla/*_TTrace_*
+
