@@ -1,0 +1,13 @@
+{
+  "name": "coup",
+  "private": true,
+  "description": "Online multiplayer Coup card game",
+  "workspaces": [
+    "packages/coup-engine"
+  ],
+  "scripts": {
+    "build": "npm run build -w @coup/engine",
+    "test": "npm test -w @coup/engine",
+    "fuzz": "npm run fuzz -w @coup/engine"
+  }
+}
