@@ -1,0 +1,60 @@
+# Production edge for Coup. Terminate TLS here and proxy to the app on loopback.
+# Replace coup.example.com before you reload Caddy.
+#
+#   caddy run --config infra/hardening/Caddyfile
+
+coup.example.com {
+	encode gzip zstd
+
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		X-Permitted-Cross-Domain-Policies "none"
+		-Server
+	}
+
+	@websocket {
+		header Connection *Upgrade*
+		header Upgrade websocket
+	}
+
+	# Long-lived table sockets. flush_interval -1 disables response buffering.
+	reverse_proxy @websocket 127.0.0.1:3456 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		flush_interval -1
+		transport http {
+			dial_timeout 5s
+			read_timeout 0
+			write_timeout 0
+			keepalive 30s
+		}
+	}
+
+	reverse_proxy 127.0.0.1:3456 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		transport http {
+			dial_timeout 5s
+			read_timeout 30s
+			write_timeout 30s
+			keepalive 30s
+		}
+	}
+}
+
+http://coup.example.com {
+	redir https://{host}{uri} 308
+}
