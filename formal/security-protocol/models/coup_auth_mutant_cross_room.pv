@@ -1,0 +1,86 @@
+(*
+  MUTANT: hello trusts a client-supplied room code instead of session.roomCode.
+  Models deleting the sessions lookup's room binding and applying commands
+  in an attacker-chosen room.
+*)
+
+type skey.
+type pkey.
+type token.
+type occupant.
+type room.
+type role.
+
+const player: role.
+const income: bitstring.
+const snapshot: bitstring.
+
+free net: channel.
+free skS: skey [private].
+
+fun pk(skey): pkey.
+fun enc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; dec(enc(m, pk(k)), k) = m.
+
+fun wrap(channel): bitstring.
+reduc forall c: channel; unwrap(wrap(c)) = c.
+
+free r1: room.
+free r2: room.
+free p1: occupant.
+free pR2: occupant.
+free tP1: token [private].
+free tR2: token [private].
+
+table sessions(token, room, occupant, role).
+
+event Issued(token, room, occupant, role).
+event Bound(token, room, occupant, role).
+event HonestAct(room, occupant).
+event PlayerAct(room, occupant).
+
+query t: token, rA: room, rB: room, o: occupant, ro: role;
+      event(Issued(t, rA, o, ro)) && event(Bound(t, rB, o, ro)) ==> rA = rB.
+query event(PlayerAct(r1, pR2)) ==> false.
+
+let ServerHello(sk: skey) =
+  in(net, blob: bitstring);
+  (* BUG: client chooses the room. *)
+  let (t: token, claimedRoom: room, wrapped: bitstring) = dec(blob, sk) in
+  get sessions(=t, r, o, ro) in
+  let reply: channel = unwrap(wrapped) in
+  event Bound(t, claimedRoom, o, ro);
+  out(reply, (o, claimedRoom, ro));
+  in(reply, (payload: bitstring));
+  if payload = income then (
+    event PlayerAct(claimedRoom, o);
+    out(net, (snapshot, claimedRoom, o))
+  ).
+
+let HonestClient(skpk: pkey, tok: token, rm: room) =
+  new reply: channel;
+  out(net, enc((tok, rm, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  event HonestAct(r, o);
+  out(reply, income).
+
+(* Attacker holds the room-2 token and asks to bind into room 1. *)
+let CrossRoomAttacker(skpk: pkey, tok: token) =
+  new reply: channel;
+  out(net, enc((tok, r1, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  out(reply, income).
+
+process
+  out(net, pk(skS));
+  out(net, (r1, r2, p1, pR2));
+  insert sessions(tP1, r1, p1, player);
+  event Issued(tP1, r1, p1, player);
+  insert sessions(tR2, r2, pR2, player);
+  event Issued(tR2, r2, pR2, player);
+  out(net, tR2);
+  (
+    (!ServerHello(skS))
+    | HonestClient(pk(skS), tP1, r1)
+    | CrossRoomAttacker(pk(skS), tR2)
+  )

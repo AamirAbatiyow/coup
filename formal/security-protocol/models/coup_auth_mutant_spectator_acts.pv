@@ -1,0 +1,70 @@
+(*
+  MUTANT: spectators are allowed to send game commands.
+  Models deleting `if (session.role !== "player")` in handleSocketMessage.
+*)
+
+type skey.
+type pkey.
+type token.
+type occupant.
+type room.
+type role.
+
+const player: role.
+const spectator: role.
+const income: bitstring.
+const snapshot: bitstring.
+
+free net: channel.
+free skS: skey [private].
+
+fun pk(skey): pkey.
+fun enc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; dec(enc(m, pk(k)), k) = m.
+
+fun wrap(channel): bitstring.
+reduc forall c: channel; unwrap(wrap(c)) = c.
+
+free tS1: token [private].
+
+table sessions(token, room, occupant, role).
+
+event Issued(token, room, occupant, role).
+event Bound(token, room, occupant, role).
+event HonestAct(room, occupant).
+event SpectatorAct(room, occupant).
+
+query r: room, o: occupant;
+      event(SpectatorAct(r, o)) ==> false.
+
+let ServerHello(sk: skey) =
+  in(net, blob: bitstring);
+  let (t: token, wrapped: bitstring) = dec(blob, sk) in
+  get sessions(=t, r, o, ro) in
+  let reply: channel = unwrap(wrapped) in
+  event Bound(t, r, o, ro);
+  out(reply, (o, r, ro));
+  in(reply, (payload: bitstring));
+  if payload = income then (
+    (* BUG: no role check. *)
+    event SpectatorAct(r, o);
+    out(net, (snapshot, r, o))
+  ).
+
+let SpectatorClient(skpk: pkey, tok: token) =
+  new reply: channel;
+  out(net, enc((tok, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  out(reply, income).
+
+process
+  new r1: room;
+  new s1: occupant;
+  out(net, pk(skS));
+  out(net, (r1, s1));
+  insert sessions(tS1, r1, s1, spectator);
+  event Issued(tS1, r1, s1, spectator);
+  (
+    (!ServerHello(skS))
+    | SpectatorClient(pk(skS), tS1)
+  )

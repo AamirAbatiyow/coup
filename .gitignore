@@ -6,3 +6,6 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/security-protocol/.tools/
+formal/security-protocol/results/
+formal/security-protocol/src/__pycache__/

@@ -1,0 +1,27 @@
+(*
+  MUTANT: room broadcasts include seat reconnect tokens.
+  Models putting Seat.token / Session.token into TableSnapshot.
+*)
+
+type token.
+type occupant.
+type room.
+
+const snapshot: bitstring.
+
+free net: channel.
+free tP1: token [private].
+free tP2: token [private].
+
+event Broadcast(room).
+
+query attacker(tP1).
+query attacker(tP2).
+
+process
+  new r1: room;
+  new p1: occupant;
+  new p2: occupant;
+  event Broadcast(r1);
+  (* BUG: broadcast leaks reconnect tokens. *)
+  out(net, (snapshot, r1, p1, tP1, p2, tP2))

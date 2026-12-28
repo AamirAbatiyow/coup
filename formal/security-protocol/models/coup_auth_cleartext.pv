@@ -1,0 +1,47 @@
+(*
+  Same application protocol as coup_auth.pv, but hello is sent in cleartext.
+  Used to show that token secrecy depends on HTTPS/WSS. Application-level
+  binding is unchanged; a network attacker who can read the wire learns tokens.
+*)
+
+type token.
+type occupant.
+type room.
+type role.
+
+const player: role.
+const income: bitstring.
+
+free net: channel.
+
+free tP1: token [private].
+
+table sessions(token, room, occupant, role).
+
+event Issued(token, room, occupant, role).
+event Bound(token, room, occupant, role).
+
+query attacker(tP1).
+
+let ServerHello() =
+  in(net, (t: token, reply: channel));
+  get sessions(=t, r, o, ro) in
+  event Bound(t, r, o, ro);
+  out(reply, (o, r, ro)).
+
+let HonestClient(tok: token) =
+  new reply: channel;
+  out(net, (tok, reply));
+  in(reply, (o: occupant, r: room, ro: role));
+  0.
+
+process
+  new r1: room;
+  new p1: occupant;
+  out(net, (r1, p1));
+  insert sessions(tP1, r1, p1, player);
+  event Issued(tP1, r1, p1, player);
+  (
+    (!ServerHello())
+    | HonestClient(tP1)
+  )

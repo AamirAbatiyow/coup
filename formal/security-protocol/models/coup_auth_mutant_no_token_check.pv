@@ -1,0 +1,77 @@
+(*
+  MUTANT: hello accepts any token and binds the client-supplied occupant id.
+  Models deleting sessions.get(sessionToken) and trusting hello.playerId.
+*)
+
+type skey.
+type pkey.
+type token.
+type occupant.
+type room.
+type role.
+
+const player: role.
+const income: bitstring.
+const snapshot: bitstring.
+
+free net: channel.
+free skS: skey [private].
+
+fun pk(skey): pkey.
+fun enc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; dec(enc(m, pk(k)), k) = m.
+
+fun wrap(channel): bitstring.
+reduc forall c: channel; unwrap(wrap(c)) = c.
+
+free tP1: token [private].
+
+table sessions(token, room, occupant, role).
+
+event Issued(token, room, occupant, role).
+event Bound(token, room, occupant, role).
+event HonestAct(room, occupant).
+event PlayerAct(room, occupant).
+
+query attacker(tP1).
+
+query t: token, r: room, o: occupant, ro: role;
+      event(Bound(t, r, o, ro)) ==> event(Issued(t, r, o, ro)).
+
+free p1: occupant.
+
+query r: room;
+      event(PlayerAct(r, p1)) ==> event(HonestAct(r, p1)).
+
+let ServerHello(sk: skey) =
+  in(net, blob: bitstring);
+  (* BUG: decrypt hello, then bind the attacker-chosen occupant with no table lookup. *)
+  let (t: token, claimed: occupant, wrapped: bitstring) = dec(blob, sk) in
+  in(net, r: room);
+  let reply: channel = unwrap(wrapped) in
+  event Bound(t, r, claimed, player);
+  out(reply, (claimed, r, player));
+  in(reply, (payload: bitstring));
+  if payload = income then (
+    event PlayerAct(r, claimed);
+    out(net, (snapshot, r, claimed))
+  ).
+
+let HonestClient(skpk: pkey, tok: token, expectedRoom: room, expectedOcc: occupant) =
+  new reply: channel;
+  out(net, enc((tok, expectedOcc, wrap(reply)), skpk));
+  out(net, expectedRoom);
+  in(reply, (o: occupant, r: room, ro: role));
+  event HonestAct(r, o);
+  out(reply, income).
+
+process
+  new r1: room;
+  out(net, pk(skS));
+  out(net, (r1, p1));
+  insert sessions(tP1, r1, p1, player);
+  event Issued(tP1, r1, p1, player);
+  (
+    (!ServerHello(skS))
+    | HonestClient(pk(skS), tP1, r1, p1)
+  )
