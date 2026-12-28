@@ -1,89 +1,760 @@
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("/fonts/libre-caslon-text-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("/fonts/libre-caslon-text-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("/fonts/libre-caslon-text-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("/fonts/libre-franklin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  line-height: 1.4;
+  --ink: #1b1612;
+  --ink-soft: #53483c;
+  --paper: #f2e8d4;
+  --paper-2: #e7d8bb;
+  --rule: #b89a6c;
+  --baize: #1b3a30;
+  --baize-deep: #12281f;
+  --walnut: #3a291c;
+  --walnut-dark: #22170f;
+  --oxblood: #8a2c27;
+  --brass: #b08a42;
+  --brass-dark: #6f5420;
+  --cream: #f7f1e4;
+  --duke: #2a3c66;
+  --assassin: #6c2330;
+  --captain: #1d5247;
+  --ambassador: #875820;
+  --contessa: #5a3353;
 }
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
 
 body {
-  margin: 0 auto;
-  max-width: 46rem;
-  padding: 1rem;
+  font-family: "Libre Franklin", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--walnut-dark);
 }
 
-h1,
-h2,
-h3 {
-  margin: 0.6rem 0;
+.table-rim {
+  min-height: 100vh;
+  padding: 0.9rem 1.1rem 1.1rem;
+  background:
+    linear-gradient(180deg, #4a3424 0%, var(--walnut) 28%, var(--walnut-dark) 100%);
 }
 
-label,
-button,
-input {
-  font: inherit;
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 1240px;
+  margin: 0 auto 0.75rem;
+  color: var(--cream);
+}
+
+.wordmark {
+  margin: 0;
+  font-family: "Libre Caslon Text", Palatino, serif;
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.mast-status {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d8c4a0;
+}
+
+.sheet {
+  max-width: 1120px;
+  margin: 4vh auto 0;
+  background: var(--paper);
+  border: 1px solid #a88858;
+}
+
+.home-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 20rem;
+  gap: 1.8rem 2.2rem;
+  padding: 2rem 2rem 1.8rem;
+  align-items: start;
+}
+
+.home-side {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  font-weight: 600;
+}
+
+h1, h2 {
+  font-family: "Libre Caslon Text", Palatino, serif;
+  font-weight: 700;
+  margin: 0 0 0.55rem;
+}
+
+h1 { font-size: 3.4rem; line-height: 0.92; }
+h2 { font-size: 1.85rem; }
+
+.lede, .note, .help, .role-key, #feed {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.lede {
+  font-size: 1.18rem;
+  max-width: 34rem;
+  margin: 0 0 0.8rem;
+}
+
+.note, .help { color: var(--ink-soft); }
+
+.role-key {
+  margin: 1.1rem 0 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.role-key div {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 0.6rem;
+  border-top: 1px solid var(--paper-2);
+  padding-top: 0.35rem;
+}
+
+.role-key dt {
+  font-family: "Libre Franklin", sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.role-key dd { margin: 0; color: var(--ink-soft); }
+
+.home-form {
+  display: grid;
+  gap: 0.55rem;
 }
 
 label {
   display: block;
-  margin: 0.6rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 input {
   display: block;
   width: 100%;
-  box-sizing: border-box;
-  padding: 0.5rem;
-  margin-top: 0.25rem;
+  margin-top: 0.28rem;
+  padding: 0.58rem 0.62rem;
+  border: 1px solid #8a734c;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
 }
 
-button {
-  padding: 0.55rem 0.75rem;
-  margin: 0.2rem 0.2rem 0.2rem 0;
+input:focus {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 1px;
 }
 
-.row,
-.choices {
+.row, .choices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.btn, button {
+  font: inherit;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #6b5738;
+  background: #efe3c8;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn:hover, button:hover { background: #e5d4b0; }
+.btn:active, button:active { transform: translateY(1px); }
+.btn:disabled, button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+.btn-ink, button.btn-ink {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.btn-ink:hover, button.btn-ink:hover { background: #2b241c; }
+
+.btn-small { padding: 0.28rem 0.5rem; font-size: 0.78rem; }
+
+.btn-on-wood {
+  background: #efe3c8;
+}
+
+.home-fan {
+  position: relative;
+  height: 11.4rem;
+  width: 13.6rem;
+}
+
+.home-fan .card {
+  width: 5.7rem;
+  height: 8rem;
+}
+
+.card {
+  width: 8.05rem;
+  height: 11.15rem;
+  background: var(--cream);
+  border: 1px solid #241c16;
+  position: relative;
+  color: var(--ink);
+}
+
+.card-back {
+  background: #6a2230;
+  border-color: #3a1218;
+}
+
+.card-back::before {
+  content: "";
+  position: absolute;
+  inset: 0.42rem;
+  border: 1px solid rgba(247, 241, 228, 0.7);
+}
+
+.card-back::after {
+  content: "COUP";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f3e6c8;
+  font-family: "Libre Caslon Text", Palatino, serif;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+}
+
+.fan-a {
+  position: absolute;
+  left: 0.15rem;
+  top: 1.15rem;
+  transform: rotate(-11deg);
+}
+.fan-b {
+  position: absolute;
+  left: 6.15rem;
+  top: 0.35rem;
+  transform: rotate(8deg);
+}
+
+.coin-stack {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #e6cb82, var(--brass) 58%, var(--brass-dark));
+  border: 1px solid #5a4318;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #3a2a10;
+}
+
+.home-fan .coin-stack {
+  position: absolute;
+  right: 0.1rem;
+  bottom: 0.4rem;
+}
+
+.lobby-sheet { padding: 1.6rem 1.7rem 1.4rem; }
+
+.lobby-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.room-code {
+  font-family: "Libre Franklin", sans-serif;
+  letter-spacing: 0.2em;
+}
+
+.invite-line { margin: 0; font-size: 0.9rem; }
+.invite-line a { color: var(--oxblood); word-break: break-all; }
+
+.seat-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.seat-list li {
+  min-height: 6.6rem;
+  padding: 0.8rem 0.85rem;
+  background: #eadcc0;
+  border: 1px solid var(--rule);
+  border-bottom-width: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.seat-list li.empty {
+  background: transparent;
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.seat-remove {
+  align-self: flex-start;
+}
+
+.seat-name {
+  font-family: "Libre Caslon Text", Palatino, serif;
+  font-size: 1.25rem;
+}
+
+.seat-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.error { color: var(--oxblood); font-weight: 700; }
+
+.game-board {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16.5rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.7rem 0.8rem;
+  min-height: calc(100vh - 5.2rem);
+}
+
+.game-top {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  color: var(--cream);
+}
+
+.game-top h2 { color: var(--cream); margin: 0; font-size: 1.55rem; }
+.game-top .kicker, #meta { color: #e0cba6; letter-spacing: 0.08em; }
+
+.felt {
+  background: var(--baize);
+  border: 12px solid #4a3322;
+  min-height: calc(100vh - 9.4rem);
+  padding: 0.85rem 0.95rem 0.95rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.7rem;
+}
+
+.player-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 0.85rem;
 }
 
-ul,
-ol {
-  padding-left: 1.2rem;
+.player-seat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.45rem 0.55rem;
+  align-items: center;
+  color: #f0e2c4;
+  min-width: 9.5rem;
 }
 
-.note,
-.help,
-#meta,
-#status {
-  color: #333;
+.player-seat.acting .seat-nameplate {
+  outline: 2px solid #e2c57a;
+  outline-offset: 2px;
 }
 
-.error {
-  color: #8b0000;
+.player-seat.dead { opacity: 0.5; }
+
+.seat-nameplate {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
 }
 
-.you {
+.player-seat h4 {
+  margin: 0;
+  font-family: "Libre Caslon Text", Palatino, serif;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
-.dead {
-  text-decoration: line-through;
+.mini-hand { display: flex; gap: 0.22rem; }
+
+.mini-card {
+  width: 1.85rem;
+  height: 2.55rem;
+  border: 1px solid #3a1218;
+  background: #6a2230;
+  position: relative;
 }
 
+.mini-card::after {
+  content: "";
+  position: absolute;
+  inset: 0.18rem;
+  border: 1px solid rgba(247, 241, 228, 0.55);
+}
+
+.mini-card.revealed {
+  background: var(--cream);
+  border-color: #241c16;
+  color: var(--ink);
+  font-size: 0.58rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.mini-card.revealed::after { display: none; }
+
+.coin-readout {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.court {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  color: #ead9b8;
+}
+
+.court-deck {
+  position: relative;
+  width: 8.3rem;
+  height: 11.45rem;
+}
+
+.court-card { position: absolute; inset: 0; width: 8.05rem; height: 11.15rem; }
+.court-card-2 { transform: translate(6px, -5px) rotate(4deg); }
+
+.court-label {
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.treasury {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #f0e2c4;
+  font-weight: 600;
+}
+
+.table-slip {
+  justify-self: center;
+  max-width: 28rem;
+  background: var(--paper);
+  border: 1px solid #2a221b;
+  padding: 0.7rem 0.9rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.near-edge {
+  display: grid;
+  grid-template-columns: auto minmax(14rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.near-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e0cba6;
+  font-weight: 700;
+}
+
+.near-label.ink { color: var(--oxblood); }
+
+.you-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.you-head .coin-readout { color: #f0e2c4; }
+
+.hand {
+  display: flex;
+  gap: 0.7rem;
+  min-height: 11.15rem;
+  align-items: flex-end;
+}
+
+.card-face {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.card-head {
+  padding: 0.38rem 0.4rem 0.32rem;
+  color: #f7f1e4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  font-family: "Libre Caslon Text", Palatino, serif;
+}
+
+.card-duke .card-head { background: var(--duke); }
+.card-assassin .card-head { background: var(--assassin); }
+.card-captain .card-head { background: var(--captain); }
+.card-ambassador .card-head { background: var(--ambassador); }
+.card-contessa .card-head { background: var(--contessa); }
+
+.card-body {
+  display: grid;
+  place-items: center;
+  padding: 0.3rem;
+}
+
+.card-monogram {
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-family: "Libre Caslon Text", Palatino, serif;
+  font-size: 1.7rem;
+}
+
+.card-duke .card-monogram { color: var(--duke); }
+.card-assassin .card-monogram { color: var(--assassin); }
+.card-captain .card-monogram { color: var(--captain); }
+.card-ambassador .card-monogram { color: var(--ambassador); }
+.card-contessa .card-monogram { color: var(--contessa); }
+
+.card-foot {
+  padding: 0.32rem 0.42rem 0.42rem;
+  border-top: 1px solid #d9cbb0;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  display: grid;
+  gap: 0.08rem;
+}
+
+.card-foot span:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.rail {
+  background: var(--paper);
+  border: 1px solid #a88858;
+  padding: 0.75rem 0.75rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 9.4rem);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.choices button, .exchange-pool button {
+  width: 100%;
+  text-align: left;
+  background: #efe4cc;
+}
+
+.choices button.choice-challenge,
+.choices button.choice-pass,
+.choices button.choice-block,
+.choices p,
+.choices button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+button.choice-challenge {
+  background: var(--oxblood);
+  border-color: #641e1a;
+  color: #f8ece8;
+}
+button.choice-challenge:hover { background: #74241f; }
+
+button.choice-block {
+  background: #2a3c66;
+  border-color: #1c2948;
+  color: #f4efe4;
+}
+
+button.choice-pass { background: #e4d6b8; }
+
 #feed {
-  max-height: 16rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   overflow: auto;
-  border: 1px solid #ccc;
-  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+  flex: 1;
+  font-size: 0.92rem;
+}
+
+#feed li {
+  padding: 0.28rem 0;
+  border-top: 1px solid var(--paper-2);
+}
+
+.exchange-pool {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.exchange-pool button {
+  padding: 0.25rem;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.exchange-pool button[aria-pressed="true"] {
+  outline: 2px solid #e2c57a;
+  background: rgba(226, 197, 122, 0.12);
+}
+
+.note-on-felt { color: #ead9b8; margin: 0 0 0.4rem; }
+
+#game[hidden], #lobby[hidden], #home[hidden], [hidden] { display: none !important; }
+
+@media (max-width: 980px) {
+  .home-sheet, .game-board, .near-edge { grid-template-columns: 1fr; }
+  .home-fan { display: none; }
+  .home-side { order: -1; }
+  .sheet { margin-top: 0.6rem; }
+  .game-board, .felt, .rail { min-height: 0; }
+  .felt { grid-template-rows: auto auto auto auto; }
+  .player-row { margin-bottom: 0.4rem; }
+  .court { margin: 0.4rem 0 0.6rem; }
+  h1 { font-size: 2.4rem; }
+  .seat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  button { min-height: 2.5rem; }
+  .choices { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
-  body {
-    padding: 0.75rem;
-  }
-
-  button {
-    min-height: 2.5rem;
-  }
+  .table-rim { padding: 0.7rem; }
+  .home-sheet, .lobby-sheet { padding: 1.1rem; }
+  .seat-list { grid-template-columns: 1fr; }
+  .role-key div { grid-template-columns: 1fr; gap: 0.1rem; }
+  .court .card, .court-card { width: 5.4rem; height: 7.55rem; }
+  .court-deck { width: 5.7rem; height: 7.9rem; }
+  .hand .card { width: 6.6rem; height: 9.2rem; }
+  .hand .card-foot { font-size: 0.62rem; }
+  .game-top h2 { font-size: 1.25rem; }
 }
