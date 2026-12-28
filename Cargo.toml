@@ -9,6 +9,10 @@ description = "Single-binary online Coup: Rust engine, Axum rooms, first-person 
 name = "coup"
 path = "src/lib.rs"
 
+[[bin]]
+name = "coup"
+path = "src/main.rs"
+
 [dependencies]
 axum = { version = "0.7", features = ["ws"] }
 futures-util = "0.3.34"

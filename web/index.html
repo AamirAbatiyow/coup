@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="gate" class="gate">
+        <div class="gate-panel">
+          <p class="eyebrow">A game of influence</p>
+          <h1>Coup</h1>
+          <p class="lede">Sit the court. Keep your cards close. Last influence standing holds the city.</p>
+          <label>
+            Your name
+            <input id="name" maxlength="20" autocomplete="nickname" />
+          </label>
+          <div class="gate-actions">
+            <button id="create" type="button">Open a table</button>
+            <div class="join-row">
+              <input id="code" maxlength="4" spellcheck="false" placeholder="CODE" />
+              <button id="join" type="button">Join</button>
+            </div>
+          </div>
+          <p id="gate-error" class="error" hidden></p>
+        </div>
+      </section>
+
+      <section id="ante" class="ante" hidden>
+        <header class="ante-head">
+          <div>
+            <p class="eyebrow">Table</p>
+            <h2 id="ante-code">----</h2>
+          </div>
+          <button id="copy" type="button">Copy invite</button>
+        </header>
+        <ol id="ante-seats" class="ante-seats"></ol>
+        <div class="ante-actions">
+          <button id="add-bot" type="button" hidden>Add bot</button>
+          <button id="start" type="button" hidden>Deal the court</button>
+        </div>
+        <p id="ante-note" class="note"></p>
+      </section>
+
+      <section id="table" class="table" hidden>
+        <div class="room">
+          <div id="opponents" class="opponents"></div>
+          <div class="mat">
+            <div class="center">
+              <div class="pile court">
+                <div class="deck"></div>
+                <span>Court</span>
+                <strong id="court-count">0</strong>
+              </div>
+              <div class="pile treasury">
+                <div class="coins" id="treasury-coins"></div>
+                <span>Treasury</span>
+                <strong id="treasury-count">0</strong>
+              </div>
+            </div>
+          </div>
+          <aside id="chain" class="chain" hidden></aside>
+          <div class="near">
+            <div class="you-meta">
+              <strong id="you-name"></strong>
+              <span id="you-coins"></span>
+              <span id="you-pips" class="pips"></span>
+            </div>
+            <div id="hand" class="hand"></div>
+            <div id="revealed" class="revealed"></div>
+            <div id="actions" class="actions"></div>
+          </div>
+        </div>
+        <aside class="chronicle">
+          <p class="eyebrow">Chronicle</p>
+          <ol id="log"></ol>
+        </aside>
+        <div id="end" class="end" hidden>
+          <p class="eyebrow">The court is settled</p>
+          <h2 id="winner"></h2>
+          <button id="rematch" type="button">Rematch</button>
+        </div>
+      </section>
+    </div>
+    <p id="toast" class="toast" hidden></p>
+    <script src="/app.js"></script>
+  </body>
+</html>
