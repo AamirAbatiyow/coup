@@ -1,5 +1,13 @@
 const STORAGE_KEY = "coup.session";
 
+const CHARACTER_FILE = {
+  Duke: "/emblems/duke.svg",
+  Assassin: "/emblems/assassin.svg",
+  Captain: "/emblems/captain.svg",
+  Ambassador: "/emblems/ambassador.svg",
+  Contessa: "/emblems/contessa.svg",
+};
+
 const els = {
   status: document.getElementById("status"),
   home: document.getElementById("home"),
@@ -150,6 +158,50 @@ function describeAction(action) {
   return action.type;
 }
 
+function emblemImg(character, className = "emblem") {
+  const img = document.createElement("img");
+  img.src = CHARACTER_FILE[character] || "/emblems/back.svg";
+  img.alt = "";
+  img.width = 40;
+  img.height = 40;
+  img.className = className;
+  return img;
+}
+
+function makeCard({ character, facedown, revealed, kicker }) {
+  const card = document.createElement("article");
+  card.className = "card";
+  if (facedown) card.classList.add("facedown");
+  if (revealed) card.classList.add("revealed");
+  const top = document.createElement("p");
+  top.className = "card-kicker";
+  top.textContent = kicker;
+  const img = document.createElement("img");
+  img.src = facedown ? "/emblems/back.svg" : CHARACTER_FILE[character] || "/emblems/back.svg";
+  img.alt = facedown ? "Face-down influence" : character;
+  img.width = 28;
+  img.height = 28;
+  const name = document.createElement("p");
+  name.className = "card-name";
+  name.textContent = facedown ? "Hidden" : character;
+  card.append(top, img, name);
+  return card;
+}
+
+function isDangerChoice(choice) {
+  if (choice.type !== "DeclareAction") return false;
+  return choice.action.type === "Coup" || choice.action.type === "Assassinate";
+}
+
+function activePlayerId(game) {
+  const phase = game.phase;
+  if (phase.type === "AwaitingAction") return phase.playerId;
+  if (phase.type === "AwaitingInfluenceLoss") return phase.playerId;
+  if (phase.type === "AwaitingExchangeSelection") return phase.playerId;
+  if (phase.type === "AwaitingBlockResponse") return phase.blockerId;
+  return null;
+}
+
 function render() {
   const inRoom = Boolean(latestLobby);
   const inGame = Boolean(latestGame);
@@ -177,22 +229,33 @@ function renderLobby() {
   els.invite.textContent = inviteUrl;
   els.lobbyNote.textContent = lobby.twoPlayerNote;
   els.seatList.replaceChildren(
-    ...lobby.seats.map((seat) => {
+    ...lobby.seats.map((seat, index) => {
       const li = document.createElement("li");
-      const bits = [seat.name];
+      const left = document.createElement("div");
+      const indexEl = document.createElement("span");
+      indexEl.className = "seat-index";
+      indexEl.textContent = String(index + 1).padStart(2, "0");
+      const name = document.createElement("strong");
+      name.textContent = ` ${seat.name}`;
+      left.append(indexEl, name);
+      const meta = document.createElement("span");
+      meta.className = "seat-meta";
+      const bits = [];
       if (seat.host) bits.push("host");
       if (seat.bot) bits.push("bot");
       if (!seat.connected && !seat.bot) bits.push("disconnected");
       if (seat.id === lobby.youId) bits.push("you");
-      li.textContent = bits.join(" · ");
+      meta.textContent = bits.join(" · ") || "seated";
+      li.append(left, meta);
       if (seat.bot && lobby.youId === lobby.hostId) {
         const remove = document.createElement("button");
         remove.type = "button";
+        remove.className = "ghost";
         remove.textContent = "Remove";
         remove.addEventListener("click", () =>
           send({ type: "removeBot", botId: seat.id }),
         );
-        li.append(" ", remove);
+        li.append(remove);
       }
       return li;
     }),
@@ -217,15 +280,17 @@ function renderLobby() {
   }
   const leave = document.createElement("button");
   leave.type = "button";
+  leave.className = "ghost";
   leave.textContent = "Leave";
   leave.addEventListener("click", () => send({ type: "leave" }));
   els.lobbyActions.append(leave);
-    els.status.textContent = "Connected";
+  els.status.textContent = "Connected";
 }
 
 function renderGame() {
   const game = latestGame;
   const you = game.players.find((p) => p.id === game.youId);
+  const activeId = activePlayerId(game);
   els.phaseHeader.textContent = phaseText(game);
   els.meta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
     game.seed != null ? ` · Seed ${game.seed}` : ""
@@ -234,27 +299,65 @@ function renderGame() {
   els.players.replaceChildren(
     ...game.players.map((p) => {
       const li = document.createElement("li");
+      li.className = "player-card";
       if (p.id === game.youId) li.classList.add("you");
       if (!p.alive) li.classList.add("dead");
-      const revealed = p.revealed.length ? p.revealed.join(", ") : "none";
-      li.textContent = `${p.name}: ${p.coins} coins · face-down ${p.faceDownCount} · revealed ${revealed}${
-        p.alive ? "" : " · eliminated/spectator"
-      }`;
+      if (p.id === activeId) li.classList.add("active");
+
+      const head = document.createElement("div");
+      head.className = "player-head";
+      const name = document.createElement("div");
+      name.className = "player-name";
+      name.textContent = p.id === game.youId ? `${p.name} · you` : p.name;
+      const coins = document.createElement("div");
+      coins.className = "coins";
+      coins.textContent = String(p.coins);
+      head.append(name, coins);
+
+      const meta = document.createElement("p");
+      meta.className = "seat-meta";
+      meta.textContent = p.alive
+        ? `${p.faceDownCount} influence`
+        : "eliminated / spectator";
+
+      const row = document.createElement("div");
+      row.className = "influence-row";
+      for (let i = 0; i < p.faceDownCount; i += 1) {
+        row.append(makeCard({ facedown: true, kicker: "Influence" }));
+      }
+      for (const character of p.revealed) {
+        row.append(makeCard({ character, revealed: true, kicker: "Revealed" }));
+      }
+
+      li.append(head, meta, row);
       return li;
     }),
   );
 
-  els.yourCards.textContent = you?.influence?.length
-    ? you.influence.join(", ")
-    : you?.alive
+  els.yourCards.replaceChildren();
+  if (you?.influence?.length) {
+    you.influence.forEach((character) => {
+      els.yourCards.append(makeCard({ character, kicker: "Yours" }));
+    });
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "note";
+    empty.textContent = you?.alive
       ? "(none)"
       : "You are spectating. Hidden cards stay hidden.";
+    els.yourCards.append(empty);
+  }
 
   renderChoices(game);
   els.feed.replaceChildren(
-    ...game.events.map((event) => {
+    ...game.events.map((event, index) => {
       const li = document.createElement("li");
-      li.textContent = event.text;
+      const n = document.createElement("span");
+      n.className = "feed-n";
+      n.textContent = String(index + 1).padStart(2, "0");
+      const text = document.createElement("span");
+      text.textContent = event.text;
+      li.append(n, text);
       return li;
     }),
   );
@@ -278,7 +381,7 @@ function renderChoices(game) {
       ...game.phase.pool.map((character, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = `${index + 1}. ${character}`;
+        button.append(emblemImg(character), document.createTextNode(`${index + 1}. ${character}`));
         button.addEventListener("click", () => {
           if (exchangeKeep.has(index)) exchangeKeep.delete(index);
           else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
@@ -286,9 +389,12 @@ function renderChoices(game) {
             "aria-pressed",
             exchangeKeep.has(index) ? "true" : "false",
           );
-          button.textContent = `${index + 1}. ${character}${
-            exchangeKeep.has(index) ? " [keep]" : ""
-          }`;
+          button.replaceChildren(
+            emblemImg(character),
+            document.createTextNode(
+              `${index + 1}. ${character}${exchangeKeep.has(index) ? " [keep]" : ""}`,
+            ),
+          );
         });
         return button;
       }),
@@ -299,13 +405,21 @@ function renderChoices(game) {
   game.legal.forEach((choice, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = `${index + 1}. ${choice.label}`;
+    if (isDangerChoice(choice)) button.classList.add("danger");
+    const idx = document.createElement("span");
+    idx.className = "choice-index";
+    idx.textContent = String(index + 1).padStart(2, "0");
+    const label = document.createElement("span");
+    label.className = "choice-label";
+    label.textContent = choice.label;
+    button.append(idx, label);
     button.addEventListener("click", () => sendChoice(choice));
     els.choices.append(button);
   });
 
   if (game.legal.length === 0 && game.phase.type !== "GameOver") {
     const wait = document.createElement("p");
+    wait.className = "note";
     wait.textContent = "Waiting for other players.";
     els.choices.append(wait);
   }
@@ -369,6 +483,15 @@ document.getElementById("copy-invite").addEventListener("click", async () => {
 document.getElementById("leave").addEventListener("click", () => send({ type: "leave" }));
 els.rematch.addEventListener("click", () => send({ type: "rematch" }));
 els.exchangeConfirm.addEventListener("click", confirmExchange);
+
+document.getElementById("create-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  send({ type: "create", name: els.name.value });
+});
+document.getElementById("join-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  send({ type: "join", room: els.room.value, name: els.name.value });
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
