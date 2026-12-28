@@ -4,78 +4,161 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Coup</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Connecting…</p>
-    </header>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">COUP</div>
+        <div class="top-meta" id="top-meta">
+          <span id="status" class="status-line">Connecting</span>
+        </div>
+        <div class="top-actions">
+          <button id="mute" type="button" class="ghost" title="Mute clicks (M)">
+            Sound on
+          </button>
+          <button id="leave-top" type="button" class="ghost" hidden>Leave</button>
+        </div>
+      </header>
 
-    <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
-        <p class="note">
-          Official 2-player rule: the starting player begins with 1 coin; the
-          other player begins with 2. Everyone else starts with 2 coins.
-        </p>
-        <label>
-          Display name
-          <input id="name" maxlength="20" autocomplete="nickname" />
-        </label>
-        <div class="row">
-          <button id="create" type="button">Create room</button>
+      <p id="banner" class="banner" hidden></p>
+
+      <section id="home" class="client-page">
+        <div class="home-card">
+          <h1>New game</h1>
+          <p class="note">
+            2–6 players. Official 2-player rule: starting player begins with 1
+            coin; the other player begins with 2.
+          </p>
+          <label>
+            Display name
+            <input id="name" maxlength="20" autocomplete="nickname" />
+          </label>
+          <div class="row">
+            <button id="create" type="button" class="primary">Create room</button>
+          </div>
+          <label>
+            Room code
+            <input id="room" maxlength="8" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="row">
+            <button id="join" type="button">Join room</button>
+          </div>
+          <p id="home-error" class="error" hidden></p>
         </div>
-        <label>
-          Room code
-          <input id="room" maxlength="8" autocomplete="off" />
-        </label>
-        <div class="row">
-          <button id="join" type="button">Join room</button>
-        </div>
-        <p id="home-error" class="error" hidden></p>
+        <aside class="role-ref" aria-label="Role reference">
+          <h2>Roles</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Action</th>
+                <th>Blocks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="role duke">Duke</td>
+                <td>Tax +3</td>
+                <td>Foreign Aid</td>
+              </tr>
+              <tr>
+                <td class="role assassin">Assassin</td>
+                <td>Assassinate, cost 3</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="role captain">Captain</td>
+                <td>Steal 2</td>
+                <td>Steal</td>
+              </tr>
+              <tr>
+                <td class="role ambassador">Ambassador</td>
+                <td>Exchange</td>
+                <td>Steal</td>
+              </tr>
+              <tr>
+                <td class="role contessa">Contessa</td>
+                <td>—</td>
+                <td>Assassinate</td>
+              </tr>
+            </tbody>
+          </table>
+          <dl class="plain-actions">
+            <div><dt>Income</dt><dd>+1, unblockable</dd></div>
+            <div><dt>Foreign Aid</dt><dd>+2, Duke blocks</dd></div>
+            <div><dt>Coup</dt><dd>Cost 7, unblockable. Forced at 10+.</dd></div>
+          </dl>
+        </aside>
       </section>
 
-      <section id="lobby" hidden>
-        <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
-          Invite:
-          <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
-        </p>
-        <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
-        <div class="row" id="lobby-actions"></div>
-        <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
+      <section id="lobby" class="client-page" hidden>
+        <div class="lobby-card">
+          <div class="lobby-head">
+            <h1>Room <span id="lobby-code" class="mono"></span></h1>
+            <p class="invite-row">
+              <a id="invite" href="#"></a>
+              <button id="copy-invite" type="button">Copy link</button>
+            </p>
+          </div>
+          <p class="note" id="lobby-note"></p>
+          <table class="seat-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Seat</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="seat-list"></tbody>
+          </table>
+          <div class="row" id="lobby-actions"></div>
+        </div>
       </section>
 
       <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+        <div class="game-shell">
+          <div class="board-col">
+            <p class="board-meta" id="meta" hidden></p>
+            <div id="opponents" class="opponents"></div>
+            <div class="court-strip" id="court-strip"></div>
+            <div id="you-panel" class="you-panel"></div>
+          </div>
+          <aside class="log-col">
+            <div class="log-head">
+              <h2>Log</h2>
+              <span id="phase-header" class="phase-chip"></span>
+            </div>
+            <ol id="feed"></ol>
+          </aside>
         </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
-        <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
-          <button id="leave" type="button">Leave</button>
+        <div class="dock">
+          <div id="prompt" class="prompt"></div>
+          <div id="choices" class="choices"></div>
+          <div id="exchange" hidden>
+            <p id="exchange-help">Select cards to keep.</p>
+            <div id="exchange-pool" class="exchange-pool"></div>
+            <button id="exchange-confirm" type="button" class="primary">
+              Confirm exchange
+            </button>
+          </div>
+          <div class="dock-foot">
+            <details class="keys">
+              <summary>Keys</summary>
+              <p class="help" id="keys-help">
+                I Income · F Foreign Aid · T Tax · X Exchange · U Coup · A
+                Assassinate · S Steal · C Challenge · P Pass · B Block · 1–9 · M
+                mute
+              </p>
+            </details>
+            <button id="rematch" type="button" class="primary" hidden>Rematch</button>
+            <button id="leave" type="button" hidden>Leave</button>
+          </div>
         </div>
-        <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
-        </p>
       </section>
-    </main>
-
+    </div>
     <script src="/app.js"></script>
   </body>
 </html>

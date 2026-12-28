@@ -24,7 +24,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo.
+Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo. The board UI uses role colors, one-click actions, and keyboard shortcuts (`I`/`F`/`T`/`X`/`U`/`A`/`S`, `C`/`P`/`B`, `1`–`9`, `M` mute).
 
 Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends.
 
