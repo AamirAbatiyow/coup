@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/coup-stats"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/AamirAbatiyow/coup"
+rust-version = "1.83"
