@@ -6,3 +6,4 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/lean-noninterference/.lake/
