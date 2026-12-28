@@ -44,7 +44,7 @@ export function expectReject(result: ApplyResult, code: string): void {
 }
 
 export function lobby(names: string[]): GameState {
-  let state = createLobby("game-1");
+  let state: GameState = createLobby("game-1");
   names.forEach((name, index) => {
     state = must(
       applyCommand(state, {
