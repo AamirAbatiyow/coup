@@ -287,6 +287,7 @@ button.btn-gold {
 .seat-card,
 .player-card {
   display: grid;
+  align-content: start;
   gap: 0.45rem;
   padding: 0.8rem 0.9rem;
   border-radius: 14px;
@@ -337,19 +338,23 @@ button.btn-gold {
 .badges {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.3rem;
 }
 
 .badge {
+  display: inline-flex;
+  align-items: center;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
+  padding: 0.18rem 0.5rem;
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 103, 0.4);
   color: var(--amber-2);
   white-space: nowrap;
-  line-height: 1.2;
+  line-height: 1;
+  height: auto;
 }
 
 .coins {
@@ -400,17 +405,18 @@ button.btn-gold {
 }
 
 .coup-card.back {
-  background: #1a1440;
+  background: #1a1440 url("/masks/card-back.svg") center / cover no-repeat;
 }
 
-.coup-card.back img.mask {
-  height: 100%;
-  padding: 0;
-  background: transparent;
-  object-fit: cover;
+.coup-card.back img.mask,
+.coup-card.back .card-title {
+  display: none;
 }
 
-.coup-card.back .card-title,
+.coup-card.mini.back {
+  min-height: 92px;
+}
+
 .coup-card.revealed .card-blurb {
   display: none;
 }
@@ -428,13 +434,14 @@ button.btn-gold {
 }
 
 .coup-card.mini.revealed .card-title {
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .coup-card.mini {
-  width: 62px;
-  min-height: 88px;
+  width: 78px;
+  min-height: 96px;
 }
 
 .coup-card.mini img.mask {
@@ -442,8 +449,10 @@ button.btn-gold {
 }
 
 .coup-card.mini .card-title {
-  font-size: 0.7rem;
-  padding: 0.2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  padding: 0.22rem 0.15rem;
+  text-align: center;
 }
 
 .coup-card.Duke { border-color: var(--duke); }
