@@ -1,0 +1,193 @@
+(*
+  Coup multiplayer WebSocket authentication protocol
+  Source of truth: src/server/index.ts, src/shared/protocol.ts, src/shared/snapshot.ts
+
+  Real protocol steps modeled here:
+    1. HTTP create/join/spectate issues a fresh session token bound to
+       (roomCode, occupantId, role) in the sessions map.
+    2. Client opens /ws and sends hello(sessionToken).
+    3. Server looks up sessions.get(token). Unknown tokens are rejected.
+    4. The socket is bound to that session. Later messages never take
+       identity or room from the client.
+    5. Commands run as session.occupantId. Optional claimed playerId must match.
+    6. Spectators cannot start, rematch, addBot, removeBot, or command.
+    7. Broadcast snapshots are built from RoomView, which omits tokens.
+
+  Transport assumption:
+    HTTPS/WSS is modeled by public-key encryption of hello and of the
+    private reply channel. Occupant ids and room codes are public, matching
+    snapshots. Honest session tokens are never placed on the public channel.
+
+  Dolev-Yao attacker:
+    Controls the public channel, holds its own seated tokens in both rooms,
+    can replay any ciphertext it sees, and knows every public occupant id.
+*)
+
+type skey.
+type pkey.
+type token.
+type occupant.
+type room.
+type role.
+
+const player: role.
+const spectator: role.
+const income: bitstring.
+const snapshot: bitstring.
+
+free net: channel.
+free skS: skey [private].
+
+fun pk(skey): pkey.
+fun enc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; dec(enc(m, pk(k)), k) = m.
+
+fun wrap(channel): bitstring.
+reduc forall c: channel; unwrap(wrap(c)) = c.
+
+(* Public occupant and room names, matching snapshot visibility. *)
+free r1: room.
+free r2: room.
+free p1: occupant.
+free p2: occupant.
+free s1: occupant.
+free pR2: occupant.
+free atk1: occupant.
+free atk2: occupant.
+
+(* Honest reconnect tokens. Private until/unless the protocol leaks them. *)
+free tP1: token [private].
+free tP2: token [private].
+free tS1: token [private].
+free tR2: token [private].
+(* Attacker-owned tokens: issued to the attacker as a normal participant. *)
+free tAtk1: token [private].
+free tAtk2: token [private].
+
+table sessions(token, room, occupant, role).
+
+event Issued(token, room, occupant, role).
+event Seated(room, occupant, role).
+event Bound(token, room, occupant, role).
+event HonestAct(room, occupant).
+event PlayerAct(room, occupant).
+event SpectatorAct(room, occupant).
+event SpectatorBlocked(room, occupant).
+event SpoofRejected(room, occupant, occupant).
+event Broadcast(room).
+
+(* P5: honest reconnect tokens never become attacker knowledge. *)
+query attacker(tP1).
+query attacker(tP2).
+query attacker(tS1).
+query attacker(tR2).
+
+(* Hello binds only to an issued session. *)
+query t: token, r: room, o: occupant, ro: role;
+      event(Bound(t, r, o, ro)) ==> event(Issued(t, r, o, ro)).
+
+(* P1: seat hijack / playerId impersonation of honest seats. *)
+query r: room; event(PlayerAct(r, p1)) ==> event(HonestAct(r, p1)).
+query r: room; event(PlayerAct(r, p2)) ==> event(HonestAct(r, p2)).
+query r: room; event(PlayerAct(r, pR2)) ==> event(HonestAct(r, pR2)).
+
+(* P3: a spectator session never produces a game action. *)
+query r: room, o: occupant;
+      event(SpectatorAct(r, o)) ==> false.
+
+(* P2: a token issued for room rA never binds a socket into a different room. *)
+query t: token, rA: room, rB: room, o: occupant, ro: role;
+      event(Issued(t, rA, o, ro)) && event(Bound(t, rB, o, ro)) ==> rA = rB.
+
+(* P4: an occupant seated in r2 cannot act in r1, and vice versa. *)
+query event(PlayerAct(r1, pR2)) ==> false.
+query event(PlayerAct(r2, p1)) ==> false.
+query event(PlayerAct(r2, p2)) ==> false.
+query r: room, o: occupant; event(PlayerAct(r, o)) ==> event(Seated(r, o, player)).
+
+let ServerHello(sk: skey) =
+  in(net, blob: bitstring);
+  let (t: token, wrapped: bitstring) = dec(blob, sk) in
+  get sessions(=t, r, o, ro) in
+  let reply: channel = unwrap(wrapped) in
+  event Bound(t, r, o, ro);
+  out(reply, (o, r, ro));
+  in(reply, (claimed: occupant, payload: bitstring));
+  if ro = spectator then (
+    event SpectatorBlocked(r, o);
+    (* Even if a spectator forges a command, it is not applied. *)
+    if payload = income then event SpectatorBlocked(r, claimed)
+  ) else (
+    if claimed = o then (
+      if payload = income then (
+        event PlayerAct(r, o);
+        event Broadcast(r);
+        (* Snapshot / room broadcast: public ids only, never tokens. *)
+        out(net, (snapshot, r, o, ro))
+      )
+    ) else (
+      event SpoofRejected(r, o, claimed)
+    )
+  ).
+
+let HonestClient(skpk: pkey, tok: token, expectedRoom: room, expectedOcc: occupant, expectedRole: role) =
+  new reply: channel;
+  out(net, enc((tok, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  if o = expectedOcc then (
+    if r = expectedRoom then (
+      if ro = expectedRole then (
+        if expectedRole = player then (
+          event HonestAct(r, o);
+          out(reply, (o, income))
+        ) else (
+          (* Spectator still attempts a command; the server must refuse it. *)
+          out(reply, (o, income))
+        )
+      )
+    )
+  ).
+
+(* Models reconnect: the same token is presented again on a fresh socket. *)
+let HonestReconnect(skpk: pkey, tok: token, expectedRoom: room, expectedOcc: occupant) =
+  new reply: channel;
+  out(net, enc((tok, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  if o = expectedOcc then (
+    if r = expectedRoom then (
+      event HonestAct(r, o);
+      out(reply, (o, income))
+    )
+  ).
+
+process
+  out(net, pk(skS));
+  out(net, (r1, r2, p1, p2, s1, pR2, atk1, atk2));
+  insert sessions(tP1, r1, p1, player);
+  event Issued(tP1, r1, p1, player);
+  event Seated(r1, p1, player);
+  insert sessions(tP2, r1, p2, player);
+  event Issued(tP2, r1, p2, player);
+  event Seated(r1, p2, player);
+  insert sessions(tS1, r1, s1, spectator);
+  event Issued(tS1, r1, s1, spectator);
+  event Seated(r1, s1, spectator);
+  insert sessions(tR2, r2, pR2, player);
+  event Issued(tR2, r2, pR2, player);
+  event Seated(r2, pR2, player);
+  insert sessions(tAtk1, r1, atk1, player);
+  event Issued(tAtk1, r1, atk1, player);
+  event Seated(r1, atk1, player);
+  insert sessions(tAtk2, r2, atk2, player);
+  event Issued(tAtk2, r2, atk2, player);
+  event Seated(r2, atk2, player);
+  (* Malicious participants receive their own tokens, never honest tokens. *)
+  out(net, (tAtk1, tAtk2));
+  (
+    (!ServerHello(skS))
+    | HonestClient(pk(skS), tP1, r1, p1, player)
+    | HonestClient(pk(skS), tP2, r1, p2, player)
+    | HonestClient(pk(skS), tS1, r1, s1, spectator)
+    | HonestClient(pk(skS), tR2, r2, pR2, player)
+    | HonestReconnect(pk(skS), tP1, r1, p1)
+  )

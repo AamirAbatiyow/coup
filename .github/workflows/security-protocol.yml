@@ -1,0 +1,22 @@
+name: security-protocol
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  formal-websocket-auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install OCaml, Z3, and curl
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ocaml ocaml-interp z3 python3-z3 curl
+      - run: npm ci
+      - name: Run formal security-protocol suite
+        run: bash formal/security-protocol/run.sh

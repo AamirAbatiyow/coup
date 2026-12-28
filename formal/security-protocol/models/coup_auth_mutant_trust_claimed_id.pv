@@ -1,0 +1,94 @@
+(*
+  MUTANT: the server trusts a client-supplied playerId instead of the
+  session occupant. This is the broken auth check the verifier must catch.
+  Corresponds to deleting the spoofed_player / session.occupantId binding
+  in handleSocketMessage and applySeatCommand.
+*)
+
+type skey.
+type pkey.
+type token.
+type occupant.
+type room.
+type role.
+
+const player: role.
+const spectator: role.
+const income: bitstring.
+const snapshot: bitstring.
+
+free net: channel.
+free skS: skey [private].
+
+fun pk(skey): pkey.
+fun enc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; dec(enc(m, pk(k)), k) = m.
+
+fun wrap(channel): bitstring.
+reduc forall c: channel; unwrap(wrap(c)) = c.
+
+free p1: occupant.
+free tP1: token [private].
+free tP2: token [private].
+free tAtk: token [private].
+
+table sessions(token, room, occupant, role).
+
+event Issued(token, room, occupant, role).
+event Bound(token, room, occupant, role).
+event HonestAct(room, occupant).
+event PlayerAct(room, occupant).
+
+query r: room;
+      event(PlayerAct(r, p1)) ==> event(HonestAct(r, p1)).
+
+let ServerHello(sk: skey) =
+  in(net, blob: bitstring);
+  let (t: token, wrapped: bitstring) = dec(blob, sk) in
+  get sessions(=t, r, o, ro) in
+  let reply: channel = unwrap(wrapped) in
+  event Bound(t, r, o, ro);
+  out(reply, (o, r, ro));
+  in(reply, (claimed: occupant, payload: bitstring));
+  if ro = player then (
+    if payload = income then (
+      (* BUG: apply as claimed id, not session occupant. *)
+      event PlayerAct(r, claimed);
+      out(net, (snapshot, r, claimed))
+    )
+  ).
+
+let HonestClient(skpk: pkey, tok: token, expectedOcc: occupant) =
+  new reply: channel;
+  out(net, enc((tok, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  event HonestAct(r, o);
+  out(reply, (o, income)).
+
+(* Attacker is a legitimate player in the same room and spoofs p1. *)
+let AttackerSpoof(skpk: pkey, tok: token, victim: occupant) =
+  new reply: channel;
+  out(net, enc((tok, wrap(reply)), skpk));
+  in(reply, (o: occupant, r: room, ro: role));
+  out(reply, (victim, income)).
+
+process
+  new r1: room;
+  new p2: occupant;
+  new atk: occupant;
+  out(net, pk(skS));
+  out(net, (r1, p1, p2, atk));
+  insert sessions(tP1, r1, p1, player);
+  event Issued(tP1, r1, p1, player);
+  insert sessions(tP2, r1, p2, player);
+  event Issued(tP2, r1, p2, player);
+  insert sessions(tAtk, r1, atk, player);
+  event Issued(tAtk, r1, atk, player);
+  (* Attacker token is issued to the attacker, matching a malicious seated player. *)
+  out(net, tAtk);
+  (
+    (!ServerHello(skS))
+    | HonestClient(pk(skS), tP1, p1)
+    | HonestClient(pk(skS), tP2, p2)
+    | AttackerSpoof(pk(skS), tAtk, p1)
+  )
