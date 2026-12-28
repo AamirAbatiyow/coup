@@ -23,6 +23,7 @@ describe("player-scoped projection", () => {
     ]);
     expect(viewB.players.find((p) => p.id === "a")?.influence).toBeUndefined();
     expect(viewA.seed).toBeNull();
+    expect(viewA.postGame).toBeNull();
     expect(JSON.stringify(viewA)).not.toContain("card-");
     expect(viewA.deckCount).toBe(state.deck.length);
   });

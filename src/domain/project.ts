@@ -1,5 +1,12 @@
+import { reconstructKeyBluffs } from "./bluffs.js";
 import { legalChoices } from "./legal.js";
-import { assertNever, type GameState, type ProjectedGame, type ProjectedPhase } from "./types.js";
+import {
+  assertNever,
+  type GameState,
+  type PostGameReveal,
+  type ProjectedGame,
+  type ProjectedPhase,
+} from "./types.js";
 
 function projectPhase(state: GameState, viewerId: string): ProjectedPhase {
   const phase = state.phase;
@@ -58,10 +65,32 @@ function projectPhase(state: GameState, viewerId: string): ProjectedPhase {
   }
 }
 
+function projectPostGame(state: GameState): PostGameReveal | null {
+  if (state.phase.type !== "GameOver") {
+    return null;
+  }
+  const winnerId = state.phase.winnerId;
+  const winner = state.players.find((p) => p.id === winnerId);
+  return {
+    winnerId,
+    winnerName: winner?.name ?? state.phase.winnerId,
+    seats: state.players.map((player) => ({
+      id: player.id,
+      name: player.name,
+      alive: player.alive,
+      coins: player.coins,
+      remaining: player.influence.map((card) => card.character),
+      lost: player.revealed.map((card) => card.character),
+    })),
+    bluffs: reconstructKeyBluffs(state),
+  };
+}
+
 export function projectGame(state: GameState, viewerId: string): ProjectedGame {
+  const gameOver = state.phase.type === "GameOver";
   return {
     youId: viewerId,
-    seed: state.phase.type === "GameOver" ? state.seed : null,
+    seed: gameOver ? state.seed : null,
     turn: state.turn,
     treasury: state.treasury,
     deckCount: state.deck.length,
@@ -75,7 +104,7 @@ export function projectGame(state: GameState, viewerId: string): ProjectedGame {
         faceDownCount: player.influence.length,
         revealed: player.revealed.map((c) => c.character),
       };
-      if (player.id === viewerId) {
+      if (gameOver || player.id === viewerId) {
         return {
           ...projected,
           influence: player.influence.map((c) => c.character),
@@ -86,6 +115,7 @@ export function projectGame(state: GameState, viewerId: string): ProjectedGame {
     events: state.events.map((e) => ({ ...e })),
     legal: legalChoices(state, viewerId),
     twoPlayerStartingCoinRule: state.players.length === 2,
+    postGame: projectPostGame(state),
   };
 }
 
