@@ -335,13 +335,28 @@ function renderHome(): void {
   leaveEl.hidden = true;
   roomChipEl.hidden = true;
   const invite = roomFromLocation();
+  const playFriends = document.querySelector("#play-friends") as HTMLButtonElement | null;
+  const soloQuick = document.querySelector("#solo-quick") as HTMLButtonElement | null;
+  const homeActions = document.querySelector("#home-actions") as HTMLElement | null;
+  const homeLede = document.querySelector("#home-lede") as HTMLElement | null;
   if (invite) {
     joinPanelEl.hidden = false;
     inviteCodeEl.textContent = invite;
     codeEl.value = invite;
+    if (playFriends) playFriends.hidden = true;
+    if (soloQuick) soloQuick.hidden = true;
+    if (homeActions) homeActions.hidden = true;
+    if (homeLede) homeLede.textContent = "Enter your name and join this table.";
     statusEl.textContent = `Join room ${invite}`;
   } else {
     joinPanelEl.hidden = true;
+    if (playFriends) playFriends.hidden = false;
+    if (soloQuick) soloQuick.hidden = false;
+    if (homeActions) homeActions.hidden = false;
+    if (homeLede) {
+      homeLede.textContent =
+        "Play with friends in two clicks, or jump into a 4-player table against bots.";
+    }
     statusEl.textContent = "Ready";
   }
 }
@@ -439,8 +454,10 @@ function renderTable(): void {
   roomChipEl.hidden = false;
   roomChipEl.textContent = `Room ${snapshot.roomCode}`;
   promptEl.textContent = snapshot.phaseLabel;
+  const youId = snapshot.you?.id ?? "";
+  const waitingOnYou = Boolean(youId && snapshot.waitingOn.includes(youId));
   phaseEl.textContent =
-    snapshot.waitingOn.length > 0
+    !waitingOnYou && snapshot.waitingOn.length > 0
       ? `Waiting on ${snapshot.waitingOn.map(playerName).join(", ")}`
       : "";
   const you = snapshot.you;

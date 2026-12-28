@@ -142,6 +142,11 @@ input {
   gap: 0.55rem;
 }
 
+.actions,
+.response-bar {
+  min-height: 2.8rem;
+}
+
 .home-actions button,
 .lobby-actions button {
   flex: 1 1 12rem;
@@ -215,7 +220,7 @@ input {
 }
 
 .opponent {
-  min-width: 8.5rem;
+  min-width: 13.6rem;
   text-align: center;
 }
 
@@ -265,8 +270,8 @@ input {
 }
 
 .card {
-  width: 5.4rem;
-  min-height: 7.2rem;
+  width: 6.4rem;
+  min-height: 7.4rem;
   border-radius: 0.55rem;
   border: 1px solid #8a7340;
   background: var(--card);
@@ -275,8 +280,12 @@ input {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0.4rem;
+  padding: 0.4rem 0.3rem;
   font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .card.back {
@@ -339,14 +348,54 @@ input {
   }
 
   .card {
-    width: 4.3rem;
-    min-height: 5.8rem;
-    font-size: 0.85rem;
+    width: 5.6rem;
+    min-height: 5.6rem;
+    font-size: 0.72rem;
+  }
+
+  .opponents {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
   }
 
   .opponent {
-    min-width: 6.6rem;
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 0.35rem;
+  }
+
+  .opponent .card {
+    width: 3.15rem;
+    min-height: 3.6rem;
+    font-size: 0.5rem;
+    padding: 0.15rem;
+  }
+
+  .topbar {
+    align-items: center;
+  }
+
+  .brand span {
+    max-width: 8.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .felt {
+    min-height: 5.2rem;
     padding: 0.45rem;
+  }
+
+  .self-zone {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  .table {
+    overflow: auto;
+    grid-template-rows: auto auto auto auto;
   }
 
   .home,
