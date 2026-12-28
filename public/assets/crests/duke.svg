@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="dukeCrestTitle dukeCrestDesc">
+  <title id="dukeCrestTitle">Duke</title>
+  <desc id="dukeCrestDesc">Heraldic crest of the Duke: a gold ducal coronet with strawberry leaves above a stack of three coins, engraved on deep emerald enamel.</desc>
+  <defs>
+    <linearGradient id="dkGoldFoil" x1="0.08" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#f6ebc4"/>
+      <stop offset="0.18" stop-color="#e8d5a3"/>
+      <stop offset="0.38" stop-color="#c6a15b"/>
+      <stop offset="0.55" stop-color="#f0deaa"/>
+      <stop offset="0.72" stop-color="#8a6a2f"/>
+      <stop offset="0.88" stop-color="#d4b56a"/>
+      <stop offset="1" stop-color="#6a4e22"/>
+    </linearGradient>
+    <linearGradient id="dkGoldRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6b8"/>
+      <stop offset="0.35" stop-color="#c6a15b"/>
+      <stop offset="0.7" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#e8d5a3"/>
+    </linearGradient>
+    <linearGradient id="dkGoldDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6a15b"/>
+      <stop offset="0.5" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#4a3514"/>
+    </linearGradient>
+    <linearGradient id="dkCoinFace" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#f7ecc8"/>
+      <stop offset="0.28" stop-color="#e8d5a3"/>
+      <stop offset="0.52" stop-color="#c6a15b"/>
+      <stop offset="0.78" stop-color="#9a7840"/>
+      <stop offset="1" stop-color="#6e5424"/>
+    </linearGradient>
+    <linearGradient id="dkCoinEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a88848"/>
+      <stop offset="0.45" stop-color="#6e5424"/>
+      <stop offset="1" stop-color="#3d2c10"/>
+    </linearGradient>
+    <radialGradient id="dkEmerald" cx="38%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#1a6b50"/>
+      <stop offset="0.38" stop-color="#0b3d2e"/>
+      <stop offset="0.72" stop-color="#06261c"/>
+      <stop offset="1" stop-color="#03140f"/>
+    </radialGradient>
+    <radialGradient id="dkEnamelWell" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#0e4a38" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#041610" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#020806" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="dkPearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#fff8e4"/>
+      <stop offset="0.45" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#8a6a2f"/>
+    </radialGradient>
+    <linearGradient id="dkLeaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4e6b4"/>
+      <stop offset="0.4" stop-color="#d4b56a"/>
+      <stop offset="1" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <pattern id="dkHatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="2.4" stroke="#5a4318" stroke-width="0.45" opacity="0.38"/>
+    </pattern>
+    <pattern id="dkFelt" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.4" r="0.35" fill="#1a6b50" opacity="0.18"/>
+      <circle cx="4.1" cy="3.6" r="0.28" fill="#03140f" opacity="0.28"/>
+      <circle cx="2.8" cy="5.1" r="0.22" fill="#c6a15b" opacity="0.05"/>
+    </pattern>
+    <clipPath id="dkShieldClip">
+      <path d="M18 14.5 H110 V56.5 C110 86.2 90.4 108.8 64 120.2 C37.6 108.8 18 86.2 18 56.5 Z"/>
+    </clipPath>
+    <clipPath id="dkCoronetClip">
+      <path d="M36.5 58.2 C36.5 54.4 91.5 54.4 91.5 58.2 L91.5 64.6 C91.5 68.8 36.5 68.8 36.5 64.6 Z"/>
+      <path d="M63.2 28.2 C66.4 28.2 68.6 31.6 67.4 35.2 C70.8 33.6 74.2 35.8 73.2 39.4 C72.4 42.2 69.2 43.4 66.6 42.2 C66.8 45.4 65.4 47.6 64 47.6 C62.6 47.6 61.2 45.4 61.4 42.2 C58.8 43.4 55.6 42.2 54.8 39.4 C53.8 35.8 57.2 33.6 60.6 35.2 C59.4 31.6 61.6 28.2 63.2 28.2 Z"/>
+    </clipPath>
+    <filter id="dkSoftShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.3" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="dkInnerGlow" x="-8%" y="-8%" width="116%" height="116%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+      <feOffset dy="0.8" result="o"/>
+      <feComposite in="o" in2="SourceAlpha" operator="out" result="s"/>
+      <feFlood flood-color="#000" flood-opacity="0.45"/>
+      <feComposite in2="s" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+    <g id="dkStrawberryLeaf">
+      <path d="M0 -11.4 C2.1 -9.2 3.2 -6.6 2.6 -4.2 C5.6 -5.4 8.2 -3.2 7.2 -0.2 C6.4 2.2 3.8 3.2 1.8 2.2 C2 4.8 1.1 6.6 0 6.6 C-1.1 6.6 -2 4.8 -1.8 2.2 C-3.8 3.2 -6.4 2.2 -7.2 -0.2 C-8.2 -3.2 -5.6 -5.4 -2.6 -4.2 C-3.2 -6.6 -2.1 -9.2 0 -11.4 Z" fill="url(#dkLeaf)" stroke="#6a4e22" stroke-width="0.55" stroke-linejoin="round"/>
+      <path d="M0 -9.2 C0.7 -7.4 0.9 -5.4 0.4 -3.6" fill="none" stroke="#f6ebc4" stroke-width="0.45" opacity="0.7" stroke-linecap="round"/>
+      <path d="M-3.6 -1.4 C-2.2 -2.6 -0.8 -2.8 0 -2.2 C0.8 -2.8 2.2 -2.6 3.6 -1.4" fill="none" stroke="#6a4e22" stroke-width="0.4" opacity="0.55"/>
+      <path d="M0 -2.2 V5.4" fill="none" stroke="#6a4e22" stroke-width="0.4" opacity="0.5"/>
+    </g>
+  </defs>
+
+  <!-- Plaque ground: near-black velvet so the shield reads on felt or enamel -->
+  <rect width="128" height="128" fill="#07080a"/>
+  <rect width="128" height="128" fill="url(#dkFelt)" opacity="0.35"/>
+
+  <g filter="url(#dkSoftShadow)">
+    <!-- Outer gold rim -->
+    <path d="M14.2 10.6 H113.8 V56.2 C113.8 88.4 92.6 113.2 64 125.4 C35.4 113.2 14.2 88.4 14.2 56.2 Z" fill="url(#dkGoldRim)" stroke="#4a3514" stroke-width="0.7"/>
+    <!-- Inner black bevel -->
+    <path d="M17.4 13.6 H110.6 V56.4 C110.6 86.6 90.6 109.6 64 121.2 C37.4 109.6 17.4 86.6 17.4 56.4 Z" fill="#101218"/>
+    <!-- Emerald enamel field -->
+    <path d="M19.2 15.4 H108.8 V56.6 C108.8 85.4 89.4 107.4 64 118.4 C38.6 107.4 19.2 85.4 19.2 56.6 Z" fill="url(#dkEmerald)"/>
+  </g>
+
+  <g clip-path="url(#dkShieldClip)">
+    <path d="M18 14.5 H110 V56.5 C110 86.2 90.4 108.8 64 120.2 C37.6 108.8 18 86.2 18 56.5 Z" fill="url(#dkFelt)"/>
+    <path d="M18 14.5 H110 V56.5 C110 86.2 90.4 108.8 64 120.2 C37.6 108.8 18 86.2 18 56.5 Z" fill="url(#dkEnamelWell)"/>
+
+    <!-- Engraved inner orle -->
+    <path d="M24.5 21.2 H103.5 V56.2 C103.5 81.4 86.6 100.6 64 110.4 C41.4 100.6 24.5 81.4 24.5 56.2 Z" fill="none" stroke="#c6a15b" stroke-width="0.55" opacity="0.38"/>
+    <path d="M26.4 23 H101.6 V56.2 C101.6 80.2 85.4 98.6 64 108 C42.6 98.6 26.4 80.2 26.4 56.2 Z" fill="none" stroke="#e8d5a3" stroke-width="0.28" opacity="0.22"/>
+
+    <!-- Corner rivets -->
+    <g fill="url(#dkPearl)" stroke="#6a4e22" stroke-width="0.35">
+      <circle cx="28.5" cy="24.2" r="1.55"/>
+      <circle cx="99.5" cy="24.2" r="1.55"/>
+    </g>
+
+    <!-- ===== DUCAL CORONET (strawberry leaves, no royal arches) ===== -->
+    <g transform="translate(64 0)">
+      <!-- Rear circlet -->
+      <ellipse cx="0" cy="56.4" rx="28.4" ry="5.2" fill="url(#dkGoldDeep)" stroke="#4a3514" stroke-width="0.5"/>
+      <ellipse cx="0" cy="55.6" rx="26.6" ry="3.6" fill="#0b3d2e" opacity="0.55"/>
+
+      <!-- Leaves: five visible strawberry leaves of a ducal coronet -->
+      <g transform="translate(-24.2 50.6) rotate(-28) scale(0.92)">
+        <use href="#dkStrawberryLeaf"/>
+      </g>
+      <g transform="translate(-12.4 46.2) rotate(-12) scale(1.02)">
+        <use href="#dkStrawberryLeaf"/>
+      </g>
+      <g transform="translate(0 43.4) scale(1.12)">
+        <use href="#dkStrawberryLeaf"/>
+      </g>
+      <g transform="translate(12.4 46.2) rotate(12) scale(1.02)">
+        <use href="#dkStrawberryLeaf"/>
+      </g>
+      <g transform="translate(24.2 50.6) rotate(28) scale(0.92)">
+        <use href="#dkStrawberryLeaf"/>
+      </g>
+
+      <!-- Front circlet band -->
+      <path d="M-28.8 57.2 C-28.8 53.6 28.8 53.6 28.8 57.2 L28.8 63.4 C28.8 67.6 -28.8 67.6 -28.8 63.4 Z" fill="url(#dkGoldFoil)" stroke="#5a4318" stroke-width="0.6"/>
+      <path d="M-28.8 57.2 C-28.8 53.6 28.8 53.6 28.8 57.2 L28.8 63.4 C28.8 67.6 -28.8 67.6 -28.8 63.4 Z" fill="url(#dkHatch)"/>
+      <!-- Band highlight and lower lip -->
+      <path d="M-26.4 56.4 C-18 54.6 18 54.6 26.4 56.4" fill="none" stroke="#f6ebc4" stroke-width="0.7" opacity="0.75" stroke-linecap="round"/>
+      <path d="M-27.2 64.6 C-18 66.6 18 66.6 27.2 64.6" fill="none" stroke="#4a3514" stroke-width="0.55" opacity="0.7"/>
+      <!-- Engraved band rules -->
+      <path d="M-26.8 59.1 H26.8" fill="none" stroke="#6a4e22" stroke-width="0.35" opacity="0.55"/>
+      <path d="M-26.8 61.6 H26.8" fill="none" stroke="#f0deaa" stroke-width="0.28" opacity="0.4"/>
+
+      <!-- Pearls seated on the circlet -->
+      <g fill="url(#dkPearl)" stroke="#6a4e22" stroke-width="0.35">
+        <circle cx="-20.6" cy="57.6" r="1.85"/>
+        <circle cx="-6.8" cy="56.6" r="1.95"/>
+        <circle cx="6.8" cy="56.6" r="1.95"/>
+        <circle cx="20.6" cy="57.6" r="1.85"/>
+      </g>
+      <g fill="#fff8e4" opacity="0.55">
+        <circle cx="-21.1" cy="57.1" r="0.45"/>
+        <circle cx="-7.3" cy="56.1" r="0.48"/>
+        <circle cx="6.3" cy="56.1" r="0.48"/>
+        <circle cx="20.1" cy="57.1" r="0.45"/>
+      </g>
+    </g>
+
+    <!-- Hairline scepter of office, behind the coins: crown authority -->
+    <g opacity="0.9">
+      <rect x="62.55" y="68.4" width="2.9" height="18.5" rx="0.6" fill="url(#dkGoldDeep)" stroke="#4a3514" stroke-width="0.35"/>
+      <rect x="62.9" y="68.8" width="0.7" height="17.6" fill="#f0deaa" opacity="0.35"/>
+    </g>
+
+    <!-- ===== STACK OF THREE COINS: tax / treasury ===== -->
+    <g transform="translate(64 0)">
+      <!-- Bottom coin -->
+      <g transform="translate(0 96.2)">
+        <ellipse cx="0" cy="3.4" rx="22.4" ry="7.1" fill="url(#dkCoinEdge)"/>
+        <path d="M-22.4 0 A22.4 7.1 0 0 0 22.4 0 L22.4 3.4 A22.4 7.1 0 0 1 -22.4 3.4 Z" fill="url(#dkCoinEdge)"/>
+        <ellipse cx="0" cy="0" rx="22.4" ry="7.1" fill="url(#dkCoinFace)" stroke="#5a4318" stroke-width="0.5"/>
+        <ellipse cx="0" cy="0" rx="22.4" ry="7.1" fill="url(#dkHatch)" opacity="0.55"/>
+        <!-- milled edge ticks -->
+        <g stroke="#6a4e22" stroke-width="0.45" opacity="0.55">
+          <line x1="-21.2" y1="1.6" x2="-21.2" y2="3.6"/>
+          <line x1="-16.4" y1="3.4" x2="-16.4" y2="5.6"/>
+          <line x1="-10.2" y1="4.6" x2="-10.2" y2="6.8"/>
+          <line x1="-3.4" y1="5.2" x2="-3.4" y2="7.4"/>
+          <line x1="3.4" y1="5.2" x2="3.4" y2="7.4"/>
+          <line x1="10.2" y1="4.6" x2="10.2" y2="6.8"/>
+          <line x1="16.4" y1="3.4" x2="16.4" y2="5.6"/>
+          <line x1="21.2" y1="1.6" x2="21.2" y2="3.6"/>
+        </g>
+      </g>
+
+      <!-- Middle coin -->
+      <g transform="translate(0 89.4)">
+        <ellipse cx="0" cy="3.4" rx="22.4" ry="7.1" fill="url(#dkCoinEdge)"/>
+        <path d="M-22.4 0 A22.4 7.1 0 0 0 22.4 0 L22.4 3.4 A22.4 7.1 0 0 1 -22.4 3.4 Z" fill="url(#dkCoinEdge)"/>
+        <ellipse cx="0" cy="0" rx="22.4" ry="7.1" fill="url(#dkCoinFace)" stroke="#5a4318" stroke-width="0.5"/>
+        <ellipse cx="0" cy="0" rx="22.4" ry="7.1" fill="url(#dkHatch)" opacity="0.5"/>
+        <g stroke="#6a4e22" stroke-width="0.45" opacity="0.55">
+          <line x1="-21.2" y1="1.6" x2="-21.2" y2="3.6"/>
+          <line x1="-16.4" y1="3.4" x2="-16.4" y2="5.6"/>
+          <line x1="-10.2" y1="4.6" x2="-10.2" y2="6.8"/>
+          <line x1="-3.4" y1="5.2" x2="-3.4" y2="7.4"/>
+          <line x1="3.4" y1="5.2" x2="3.4" y2="7.4"/>
+          <line x1="10.2" y1="4.6" x2="10.2" y2="6.8"/>
+          <line x1="16.4" y1="3.4" x2="16.4" y2="5.6"/>
+          <line x1="21.2" y1="1.6" x2="21.2" y2="3.6"/>
+        </g>
+      </g>
+
+      <!-- Top coin: face with engraved ducal mark -->
+      <g transform="translate(0 82.6)">
+        <ellipse cx="0" cy="3.4" rx="22.4" ry="7.1" fill="url(#dkCoinEdge)"/>
+        <path d="M-22.4 0 A22.4 7.1 0 0 0 22.4 0 L22.4 3.4 A22.4 7.1 0 0 1 -22.4 3.4 Z" fill="url(#dkCoinEdge)"/>
+        <ellipse cx="0" cy="0" rx="22.4" ry="7.1" fill="url(#dkCoinFace)" stroke="#5a4318" stroke-width="0.55"/>
+        <ellipse cx="0" cy="0" rx="22.4" ry="7.1" fill="url(#dkHatch)" opacity="0.42"/>
+        <ellipse cx="0" cy="0" rx="17.6" ry="5.4" fill="none" stroke="#6a4e22" stroke-width="0.55" opacity="0.7"/>
+        <ellipse cx="0" cy="0" rx="15.8" ry="4.7" fill="none" stroke="#f0deaa" stroke-width="0.35" opacity="0.45"/>
+        <!-- tiny engraved coronet on the coin face -->
+        <g transform="translate(0 -0.2) scale(0.28)" fill="none" stroke="#5a4318" stroke-width="2.2" stroke-linejoin="round" opacity="0.85">
+          <path d="M-22 8 H22 V12 C22 14.4 -22 14.4 -22 12 Z"/>
+          <path d="M-18 8 L-14 -2 L-10 8"/>
+          <path d="M-8 8 L-4 -6 L0 8"/>
+          <path d="M0 8 L4 -6 L8 8"/>
+          <path d="M10 8 L14 -2 L18 8"/>
+        </g>
+        <ellipse cx="-6.5" cy="-2.2" rx="7.2" ry="1.6" fill="#f7ecc8" opacity="0.28"/>
+        <g stroke="#6a4e22" stroke-width="0.45" opacity="0.55">
+          <line x1="-21.2" y1="1.6" x2="-21.2" y2="3.6"/>
+          <line x1="-16.4" y1="3.4" x2="-16.4" y2="5.6"/>
+          <line x1="-10.2" y1="4.6" x2="-10.2" y2="6.8"/>
+          <line x1="-3.4" y1="5.2" x2="-3.4" y2="7.4"/>
+          <line x1="3.4" y1="5.2" x2="3.4" y2="7.4"/>
+          <line x1="10.2" y1="4.6" x2="10.2" y2="6.8"/>
+          <line x1="16.4" y1="3.4" x2="16.4" y2="5.6"/>
+          <line x1="21.2" y1="1.6" x2="21.2" y2="3.6"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Shield inner gold lip -->
+  <path d="M19.2 15.4 H108.8 V56.6 C108.8 85.4 89.4 107.4 64 118.4 C38.6 107.4 19.2 85.4 19.2 56.6 Z" fill="none" stroke="url(#dkGoldRim)" stroke-width="1.15"/>
+  <path d="M21.4 17.4 H106.6 V56.6 C106.6 83.8 88.2 104.8 64 115.2 C39.8 104.8 21.4 83.8 21.4 56.6 Z" fill="none" stroke="#f6ebc4" stroke-width="0.35" opacity="0.35"/>
+</svg>

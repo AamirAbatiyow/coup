@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Coup</title>
+  <desc id="desc">Gold C crest on emerald felt</desc>
+  <defs>
+    <radialGradient id="felt" cx="38%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#145c45"/>
+      <stop offset="55%" stop-color="#0b3d2e"/>
+      <stop offset="100%" stop-color="#06261c"/>
+    </radialGradient>
+    <linearGradient id="foil" x1="18%" y1="8%" x2="86%" y2="94%">
+      <stop offset="0%" stop-color="#f3e6bc"/>
+      <stop offset="38%" stop-color="#e8d5a3"/>
+      <stop offset="62%" stop-color="#c6a15b"/>
+      <stop offset="100%" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d5a3"/>
+      <stop offset="50%" stop-color="#c6a15b"/>
+      <stop offset="100%" stop-color="#8a6a2f"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed emerald so the mark survives 16px tabs and iOS masks -->
+  <rect width="64" height="64" fill="url(#felt)"/>
+  <!-- Velvet well -->
+  <circle cx="32" cy="32" r="27.5" fill="#07080a" opacity="0.28"/>
+  <!-- Crest ring: ~1.25px at 16px -->
+  <circle cx="32" cy="32" r="26.2" fill="none" stroke="url(#rim)" stroke-width="3.4"/>
+  <circle cx="32" cy="32" r="23.6" fill="none" stroke="#8a6a2f" stroke-width="0.9" opacity="0.85"/>
+  <!-- Bold C, optically shifted right so the open counter sits on center -->
+  <path fill="url(#foil)" d="M 47.06 21.55 A 18.60 18.60 0 1 0 47.06 44.45 L 40.60 39.40 A 10.40 10.40 0 1 1 40.60 26.60 Z"/>
+</svg>

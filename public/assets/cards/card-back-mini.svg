@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="90" viewBox="0 0 64 90" role="img" aria-labelledby="cbm-title cbm-desc">
+  <title id="cbm-title">Face-down Coup card</title>
+  <desc id="cbm-desc">Miniature generic court card back for opponent seats: emerald field, gold lattice, and C monogram. No character identity.</desc>
+  <defs>
+    <linearGradient id="cbm-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6a2f"/>
+      <stop offset="0.28" stop-color="#e8d5a3"/>
+      <stop offset="0.52" stop-color="#f4e7c2"/>
+      <stop offset="0.76" stop-color="#c6a15b"/>
+      <stop offset="1" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <linearGradient id="cbm-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4e7c2"/>
+      <stop offset="0.35" stop-color="#c6a15b"/>
+      <stop offset="0.7" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#e8d5a3"/>
+    </linearGradient>
+    <radialGradient id="cbm-field" cx="50%" cy="40%" r="74%">
+      <stop offset="0" stop-color="#146048"/>
+      <stop offset="0.5" stop-color="#0b3d2e"/>
+      <stop offset="1" stop-color="#06261c"/>
+    </radialGradient>
+    <radialGradient id="cbm-medal" cx="40%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#145c44"/>
+      <stop offset="1" stop-color="#041910"/>
+    </radialGradient>
+    <linearGradient id="cbm-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#f4e7c2" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="cbm-lattice" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M4 0.55 L7.45 4 L4 7.45 L0.55 4 Z" fill="none" stroke="#e8d5a3" stroke-width="0.7" opacity="0.78"/>
+      <circle cx="4" cy="0.55" r="0.45" fill="#f4e7c2" opacity="0.8"/>
+    </pattern>
+    <clipPath id="cbm-card-clip">
+      <rect x="0.6" y="0.6" width="62.8" height="88.8" rx="4.2" ry="4.2"/>
+    </clipPath>
+    <clipPath id="cbm-field-clip">
+      <rect x="5.2" y="5.2" width="53.6" height="79.6" rx="2.2" ry="2.2"/>
+    </clipPath>
+    <g id="cbm-glyph-c">
+      <path d="M815 -20Q478 -20 289.0 159.0Q100 338 100 655Q100 999 280.5 1177.5Q461 1356 814 1356Q1047 1356 1297 1289L1303 967H1213L1185 1161Q1053 1251 878 1251Q646 1251 539.0 1106.5Q432 962 432 658Q432 377 544.0 230.0Q656 83 870 83Q983 83 1067.5 113.0Q1152 143 1200 184L1232 404H1323L1317 64Q1227 29 1083.0 4.5Q939 -20 815 -20Z"/>
+    </g>
+  </defs>
+
+  <rect x="0.7" y="0.7" width="62.6" height="88.6" rx="4.4" fill="#07080a" stroke="url(#cbm-rim)" stroke-width="1.4"/>
+
+  <g clip-path="url(#cbm-card-clip)">
+    <rect x="2.1" y="2.1" width="59.8" height="85.8" rx="3.4" fill="url(#cbm-foil)"/>
+    <rect x="3.5" y="3.5" width="57" height="83" rx="2.8" fill="url(#cbm-field)"/>
+
+    <g clip-path="url(#cbm-field-clip)">
+      <rect x="5.2" y="5.2" width="53.6" height="79.6" fill="url(#cbm-lattice)"/>
+    </g>
+
+    <rect x="5.3" y="5.3" width="53.4" height="79.4" rx="2.2" fill="none" stroke="url(#cbm-foil)" stroke-width="1.15"/>
+    <rect x="7.1" y="7.1" width="49.8" height="75.8" rx="1.6" fill="none" stroke="#e8d5a3" stroke-width="0.45" opacity="0.8"/>
+
+    <g fill="url(#cbm-foil)">
+      <path d="M8.4 8.4 H12.2 V9.3 H9.3 V12.2 H8.4 Z"/>
+      <path d="M55.6 8.4 H51.8 V9.3 H54.7 V12.2 H55.6 Z"/>
+      <path d="M8.4 81.6 H12.2 V80.7 H9.3 V77.8 H8.4 Z"/>
+      <path d="M55.6 81.6 H51.8 V80.7 H54.7 V77.8 H55.6 Z"/>
+    </g>
+
+    <circle cx="32" cy="45" r="16.6" fill="#041910"/>
+    <circle cx="32" cy="45" r="15.5" fill="url(#cbm-medal)" stroke="url(#cbm-foil)" stroke-width="1.55"/>
+    <circle cx="32" cy="45" r="13.15" fill="none" stroke="#e8d5a3" stroke-width="0.55" opacity="0.9"/>
+
+    <use href="#cbm-glyph-c" fill="#041910" transform="translate(32.45 45.55) scale(0.0176 -0.0176) translate(-711.5 -668)"/>
+    <use href="#cbm-glyph-c" fill="url(#cbm-foil)" transform="translate(32 45) scale(0.0176 -0.0176) translate(-711.5 -668)"/>
+
+    <rect x="3.5" y="3.5" width="57" height="83" rx="2.8" fill="url(#cbm-sheen)"/>
+  </g>
+</svg>
