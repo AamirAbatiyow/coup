@@ -1,0 +1,27 @@
+name: tla-concurrency
+
+on:
+  push:
+    paths:
+      - "formal/tla-concurrency/**"
+      - "src/server/index.ts"
+      - "src/shared/protocol.ts"
+      - ".github/workflows/tla-concurrency.yml"
+  pull_request:
+    paths:
+      - "formal/tla-concurrency/**"
+      - "src/server/index.ts"
+      - "src/shared/protocol.ts"
+      - ".github/workflows/tla-concurrency.yml"
+
+jobs:
+  tlc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Run TLA+ / TLC concurrency suite
+        run: bash formal/tla-concurrency/run.sh

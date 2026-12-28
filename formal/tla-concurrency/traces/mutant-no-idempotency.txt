@@ -1,0 +1,1553 @@
+Error: Invariant CommandIdempotency is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 0 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = {}
+/\ copies = ( <<"A", <<"A", 1>>>> :> 0 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = {}
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "init"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 1
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 1, B |-> 1, C |-> 1]
+
+State 2: <ClientSend("A","income") line 329, col 5 to line 354, col 107 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 0 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 2
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 1, C |-> 1]
+
+State 3: <Next line 615, col 8 to line 615, col 38 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 0 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 3
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 1, C |-> 1]
+
+State 4: <Next line 619, col 8 to line 619, col 32 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 0 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 1,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 2, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 1 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 3
+/\ inbox = << [ kind |-> "income",
+     type |-> "cmd",
+     player |-> "A",
+     obsWindow |-> 1,
+     msgId |-> 1,
+     commandId |-> <<"A", 1>>,
+     token |-> "A" ] >>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 1, C |-> 1]
+
+State 5: <HandleSerialized line 453, col 5 to line 485, col 102 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 2,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 2 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 2,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 2 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 3
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 1, C |-> 1]
+
+State 6: <ClientSend("B","income") line 329, col 5 to line 354, col 107 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 2,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 2 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 2,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 2 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 4
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 1]
+
+State 7: <Next line 619, col 8 to line 619, col 32 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 0 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 2,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 2 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 2,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 2, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 2 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 4
+/\ inbox = << [ kind |-> "income",
+     type |-> "cmd",
+     player |-> "B",
+     obsWindow |-> 2,
+     msgId |-> 3,
+     commandId |-> <<"B", 1>>,
+     token |-> "B" ] >>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 1]
+
+State 8: <HandleSerialized line 453, col 5 to line 485, col 102 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 4
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 1]
+
+State 9: <ClientSend("C","income") line 329, col 5 to line 354, col 107 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "C",
+    obsWindow |-> 3,
+    msgId |-> 4,
+    commandId |-> <<"C", 1>>,
+    token |-> "C" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "C",
+    obsWindow |-> 3,
+    msgId |-> 4,
+    commandId |-> <<"C", 1>>,
+    token |-> "C" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 5
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 2]
+
+State 10: <Next line 619, col 8 to line 619, col 32 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "C",
+    obsWindow |-> 3,
+    msgId |-> 4,
+    commandId |-> <<"C", 1>>,
+    token |-> "C" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 2,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ] }
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 5
+/\ inbox = << [ kind |-> "income",
+     type |-> "cmd",
+     player |-> "C",
+     obsWindow |-> 3,
+     msgId |-> 4,
+     commandId |-> <<"C", 1>>,
+     token |-> "C" ] >>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 2]
+
+State 11: <Next line 619, col 8 to line 619, col 32 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 0 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "C",
+    obsWindow |-> 3,
+    msgId |-> 4,
+    commandId |-> <<"C", 1>>,
+    token |-> "C" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = {}
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 3,
+  actor |-> "C",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 2],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 3 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 5
+/\ inbox = << [ kind |-> "income",
+     type |-> "cmd",
+     player |-> "C",
+     obsWindow |-> 3,
+     msgId |-> 4,
+     commandId |-> <<"C", 1>>,
+     token |-> "C" ],
+   [ kind |-> "income",
+     type |-> "cmd",
+     player |-> "A",
+     obsWindow |-> 1,
+     msgId |-> 2,
+     commandId |-> <<"A", 1>>,
+     token |-> "A" ] >>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 2]
+
+State 12: <HandleSerialized line 453, col 5 to line 485, col 102 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 1 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 4,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 3],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 4 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "C",
+    obsWindow |-> 3,
+    msgId |-> 4,
+    commandId |-> <<"C", 1>>,
+    token |-> "C" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = {}
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 4,
+  actor |-> "A",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 3, B |-> 3, C |-> 3],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 4 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = FALSE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 5
+/\ inbox = << [ kind |-> "income",
+     type |-> "cmd",
+     player |-> "A",
+     obsWindow |-> 1,
+     msgId |-> 2,
+     commandId |-> <<"A", 1>>,
+     token |-> "A" ] >>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 2]
+
+State 13: <HandleSerialized line 453, col 5 to line 485, col 102 of module CoupRoom>
+/\ dropUsed = 0
+/\ ready = {}
+/\ applyCount = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ game = [ phase |-> "awaitAction",
+  window |-> 5,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 4, B |-> 3, C |-> 3],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 5 ]
+/\ conn = [A |-> TRUE, B |-> TRUE, C |-> TRUE]
+/\ timeoutUsed = <<FALSE, FALSE, FALSE, FALSE>>
+/\ issued = { [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "A",
+    obsWindow |-> 1,
+    msgId |-> 1,
+    commandId |-> <<"A", 1>>,
+    token |-> "A" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "B",
+    obsWindow |-> 2,
+    msgId |-> 3,
+    commandId |-> <<"B", 1>>,
+    token |-> "B" ],
+  [ kind |-> "income",
+    type |-> "cmd",
+    player |-> "C",
+    obsWindow |-> 3,
+    msgId |-> 4,
+    commandId |-> <<"C", 1>>,
+    token |-> "C" ] }
+/\ copies = ( <<"A", <<"A", 1>>>> :> 2 @@
+  <<"A", <<"A", 2>>>> :> 0 @@
+  <<"B", <<"B", 1>>>> :> 1 @@
+  <<"B", <<"B", 2>>>> :> 0 @@
+  <<"C", <<"C", 1>>>> :> 1 @@
+  <<"C", <<"C", 2>>>> :> 0 )
+/\ net = {}
+/\ ghost = [ phase |-> "awaitAction",
+  window |-> 5,
+  actor |-> "B",
+  pending |-> {},
+  action |-> "none",
+  coins |-> [A |-> 4, B |-> 3, C |-> 3],
+  challenger |-> "none",
+  blocker |-> "none",
+  turn |-> 5 ]
+/\ processed = {}
+/\ windowWinners = <<{}, {}, {}, {}>>
+/\ lastEvent = "event"
+/\ strictStale = TRUE
+/\ worker = << [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ],
+   [ pc |-> "idle",
+     msg |-> "none",
+     snap |->
+         [ phase |-> "awaitAction",
+           window |-> 1,
+           actor |-> "A",
+           pending |-> {},
+           action |-> "none",
+           coins |-> [A |-> 2, B |-> 2, C |-> 2],
+           challenger |-> "none",
+           blocker |-> "none",
+           turn |-> 1 ],
+     cache |-> {},
+     result |->
+         [ game |->
+               [ phase |-> "awaitAction",
+                 window |-> 1,
+                 actor |-> "A",
+                 pending |-> {},
+                 action |-> "none",
+                 coins |-> [A |-> 2, B |-> 2, C |-> 2],
+                 challenger |-> "none",
+                 blocker |-> "none",
+                 turn |-> 1 ],
+           ok |-> FALSE,
+           winner |-> "none" ] ] >>
+/\ nextMsg = 5
+/\ inbox = <<>>
+/\ staleMutated = FALSE
+/\ nextCid = [A |-> 2, B |-> 2, C |-> 2]
+
+695 states generated, 436 distinct states found, 132 states left on queue.
+The depth of the complete state graph search is 15.
