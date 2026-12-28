@@ -3,18 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coup</title>
+    <title>Coup · Midnight Poker Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
+    <div class="room-glow" aria-hidden="true"></div>
+    <header class="club-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♠</span>
+        <div>
+          <h1>Coup</h1>
+          <p class="brand-sub">Midnight Poker Club</p>
+        </div>
+      </div>
       <p id="status">Connecting…</p>
     </header>
 
     <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
+      <section id="home" class="panel home-panel">
+        <p class="eyebrow">Private table · 2–6 players</p>
+        <h2>Take a seat</h2>
+        <p>
+          Hidden cards stay hidden. Bluff the table, call a challenge, and keep
+          your last influence.
+        </p>
         <p class="note">
           Official 2-player rule: the starting player begins with 1 coin; the
           other player begins with 2. Everyone else starts with 2 coins.
@@ -24,7 +42,7 @@
           <input id="name" maxlength="20" autocomplete="nickname" />
         </label>
         <div class="row">
-          <button id="create" type="button">Create room</button>
+          <button id="create" type="button" class="btn-gold">Create room</button>
         </div>
         <label>
           Room code
@@ -36,37 +54,79 @@
         <p id="home-error" class="error" hidden></p>
       </section>
 
-      <section id="lobby" hidden>
-        <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
-          Invite:
-          <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
-        </p>
-        <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
+      <section id="lobby" class="table-scene" hidden>
+        <div class="scene-head">
+          <h2>Lobby <span id="lobby-code"></span></h2>
+          <p>
+            Invite:
+            <a id="invite" href="#"></a>
+            <button id="copy-invite" type="button">Copy link</button>
+          </p>
+          <p class="note" id="lobby-note"></p>
+        </div>
+        <div class="table-stage">
+          <div class="poker-table lobby-table">
+            <div class="rail"></div>
+            <div class="felt">
+              <div class="center-pot">
+                <p class="pot-kicker">Waiting for the deal</p>
+                <p class="pot-title">Seats fill around the felt</p>
+              </div>
+            </div>
+            <ul id="seat-list" class="seat-ring"></ul>
+          </div>
+        </div>
         <div class="row" id="lobby-actions"></div>
         <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
       </section>
 
-      <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+      <section id="game" class="table-scene" hidden>
+        <div class="scene-head">
+          <h2 id="phase-header">Game</h2>
+          <p id="meta"></p>
         </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
-        <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
+        <div class="game-board">
+          <div>
+            <div class="table-stage">
+              <div class="poker-table" id="poker-table">
+                <div class="rail"></div>
+                <div class="felt">
+                  <div class="center-pot" id="center-pot">
+                    <p class="pot-kicker" id="pot-kicker">The pot</p>
+                    <p class="pot-title" id="pot-title">—</p>
+                    <div class="pot-chips" id="pot-chips" aria-hidden="true"></div>
+                    <p class="pot-meta" id="pot-meta"></p>
+                  </div>
+                </div>
+                <ul id="players" class="seat-ring"></ul>
+              </div>
+            </div>
+
+            <div class="hero-dock">
+              <h3 class="sr-only">Your cards</h3>
+              <div id="your-cards" class="hand-fan" aria-live="polite"></div>
+              <h3 class="sr-only">Actions</h3>
+              <div id="choices" class="choices"></div>
+              <div id="exchange" hidden>
+                <p>Choose cards to keep. Court draws are included.</p>
+                <div id="exchange-pool" class="choices hand-fan exchange-fan"></div>
+                <button id="exchange-confirm" type="button" class="btn-gold">
+                  Confirm exchange
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ledger">
+            <h3>Event feed</h3>
+            <ol id="feed"></ol>
+          </aside>
+        </div>
+
+        <div class="row table-footer">
+          <button id="rematch" type="button" class="btn-gold" hidden>
+            Rematch
+          </button>
           <button id="leave" type="button">Leave</button>
         </div>
         <p class="help">
