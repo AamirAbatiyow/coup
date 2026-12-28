@@ -10,7 +10,7 @@ export const CHARACTERS = {
     title: "#efe6d6",
     paper: "#efe4cc",
     accent: "#c4a15a",
-    type: "Influence — Duke",
+    type: "Duke",
     rules: "Tax: take 3 coins.\nBlocks Foreign Aid.",
   },
   Assassin: {
@@ -19,7 +19,7 @@ export const CHARACTERS = {
     title: "#efe6d6",
     paper: "#efe4cc",
     accent: "#a33a32",
-    type: "Influence — Assassin",
+    type: "Assassin",
     rules: "Pay 3. Target loses\nan influence.",
   },
   Captain: {
@@ -28,7 +28,7 @@ export const CHARACTERS = {
     title: "#efe6d6",
     paper: "#efe4cc",
     accent: "#c4a15a",
-    type: "Influence — Captain",
+    type: "Captain",
     rules: "Steal 2 coins.\nBlocks Steal.",
   },
   Ambassador: {
@@ -37,7 +37,7 @@ export const CHARACTERS = {
     title: "#efe6d6",
     paper: "#efe4cc",
     accent: "#c4a15a",
-    type: "Influence — Ambassador",
+    type: "Ambassador",
     rules: "Exchange with Court.\nBlocks Steal.",
   },
   Contessa: {
@@ -46,7 +46,7 @@ export const CHARACTERS = {
     title: "#efe6d6",
     paper: "#efe4cc",
     accent: "#c4a15a",
-    type: "Influence — Contessa",
+    type: "Contessa",
     rules: "Blocks Assassination.",
   },
 };
@@ -141,7 +141,7 @@ export function cardFaceSvg(character) {
       <rect x="20" y="62" width="210" height="148" fill="#0c0c0c"/>
       ${portrait(character)}
       <rect x="20" y="214" width="210" height="22" fill="${spec.frame}"/>
-      <text x="28" y="229" class="card-type" fill="${spec.title}">${esc(spec.type)}</text>
+      <text x="28" y="229" class="card-type" fill="${spec.title}">Influence · ${esc(spec.type)}</text>
       <rect x="20" y="240" width="210" height="78" fill="${spec.paper}"/>
       ${rulesLines(spec.rules)}
       <text x="28" y="332" class="card-foot" fill="${spec.accent}">COUP · INFLUENCE</text>

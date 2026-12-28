@@ -729,11 +729,7 @@ function renderChoices(game) {
     game.phase.type !== "GameOver" &&
     game.phase.type !== "AwaitingExchangeSelection"
   ) {
-    els.actionTray.hidden = false;
-    const wait = document.createElement("p");
-    wait.className = "wait";
-    wait.textContent = "Waiting for other players.";
-    els.actionTray.append(wait);
+    els.actionTray.hidden = true;
   }
 }
 

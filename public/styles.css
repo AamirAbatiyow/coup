@@ -358,6 +358,10 @@ input {
   --card-w: 5.1rem;
 }
 
+.opponent .revealed-row .card {
+  --card-w: 2.8rem;
+}
+
 .card {
   position: relative;
   padding: 0;
@@ -401,8 +405,8 @@ input {
 .card-foot,
 .card-back-word {
   font-family: "Source Sans 3", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 10px;
+  letter-spacing: 0.02em;
 }
 
 .card-back-word {
@@ -446,18 +450,25 @@ input {
   pointer-events: none;
 }
 
-.pile-stack .card:hover,
 .opp-cards .card:hover,
 .revealed-row .card:hover {
-  transform: none;
   filter: none;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.48);
+}
+
+.opp-cards .card:hover {
+  transform: none;
+}
+
+.revealed-row .card.revealed-loss:hover {
+  transform: rotate(8deg);
 }
 
 .pile-stack .card:nth-child(1) { transform: translate(0, 0); }
-.pile-stack .card:nth-child(2) { transform: translate(2px, -2px); }
-.pile-stack .card:nth-child(3) { transform: translate(4px, -4px); }
-.pile-stack .card:nth-child(4) { transform: translate(6px, -6px); }
-.pile-stack .card:nth-child(5) { transform: translate(8px, -8px); }
+.pile-stack .card:nth-child(2) { transform: translate(3px, -3px); }
+.pile-stack .card:nth-child(3) { transform: translate(6px, -6px); }
+.pile-stack .card:nth-child(4) { transform: translate(9px, -9px); }
+.pile-stack .card:nth-child(5) { transform: translate(12px, -12px); }
 
 .pile-label {
   margin-top: 0.4rem;
@@ -490,19 +501,21 @@ input {
 .self-zone {
   position: absolute;
   left: 50%;
-  bottom: 4.4rem;
+  bottom: 4.6rem;
   transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 0.9rem;
   z-index: 4;
 }
 
 .self-identity {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.3rem;
+  margin-bottom: 1.4rem;
 }
 
 .self-identity .avatar {
@@ -514,7 +527,7 @@ input {
 }
 
 .hand .card {
-  --card-w: 10.6rem;
+  --card-w: 9.8rem;
 }
 
 .hand .card:nth-child(1) { transform: rotate(-5deg) translateY(6px); }
@@ -536,21 +549,22 @@ input {
 .action-tray {
   position: absolute;
   left: 50%;
-  bottom: 20.6rem;
+  bottom: 20.8rem;
   transform: translateX(-50%);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.35rem;
   z-index: 5;
-  width: min(42rem, 70vw);
+  width: min(46rem, 74vw);
 }
 
 .action-tray button {
   text-align: center;
   background: #1b1814;
   border-left: 3px solid #8a7340;
-  min-width: 8.4rem;
+  min-width: 7.6rem;
+  padding: 0.42rem 0.7rem;
 }
 
 .action-tray .wait {
