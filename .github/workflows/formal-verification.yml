@@ -1,0 +1,24 @@
+name: formal-verification
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - cursor/unified-online-coup-ea3c
+
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: ./scripts/verify-formal.sh
