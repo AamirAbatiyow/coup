@@ -42,6 +42,7 @@ let session = loadSession();
 let latestLobby = null;
 let latestGame = null;
 let exchangeKeep = new Set();
+let exchangeKey = "";
 
 function loadSession() {
   try {
@@ -214,10 +215,15 @@ function revealedRow(revealed) {
     return wrap;
   }
   revealed.forEach((character) => {
+    const figure = document.createElement("figure");
+    figure.className = "revealed-card";
     const img = document.createElement("img");
     img.src = roleSrc(character);
     img.alt = `${character}, revealed`;
-    wrap.append(img);
+    const caption = document.createElement("figcaption");
+    caption.textContent = character;
+    figure.append(img, caption);
+    wrap.append(figure);
   });
   return wrap;
 }
@@ -407,7 +413,6 @@ function renderChoices(game) {
   els.challengeBar.hidden = true;
   els.actionDock.hidden = false;
   els.exchange.hidden = true;
-  exchangeKeep = new Set();
   els.exchangeConfirm.disabled = true;
 
   if (
@@ -415,33 +420,37 @@ function renderChoices(game) {
     game.phase.playerId === game.youId &&
     game.phase.pool
   ) {
-    els.exchange.hidden = false;
     const keepCount = game.phase.keepCount ?? 0;
+    const nextKey = `${game.turn}:${game.phase.pool.join(",")}:${keepCount}`;
+    if (exchangeKey !== nextKey) {
+      exchangeKeep = new Set();
+      exchangeKey = nextKey;
+    }
+    els.exchange.hidden = false;
     els.exchangeHelp.textContent = `Keep exactly ${keepCount} card${keepCount === 1 ? "" : "s"}. Court draws are included.`;
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "exchange-card";
-        button.setAttribute("aria-pressed", "false");
+        const kept = exchangeKeep.has(index);
+        button.setAttribute("aria-pressed", kept ? "true" : "false");
+        button.classList.toggle("keep", kept);
         const img = document.createElement("img");
         img.className = "role-card";
         img.src = roleSrc(character);
         img.alt = `${index + 1}. ${character}`;
         button.append(img);
-        button.addEventListener("click", () => {
-          if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-          else if (exchangeKeep.size < keepCount) exchangeKeep.add(index);
-          const kept = exchangeKeep.has(index);
-          button.setAttribute("aria-pressed", kept ? "true" : "false");
-          button.classList.toggle("keep", kept);
-          els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
-        });
+        button.addEventListener("click", () => toggleExchangeKeep(index, keepCount));
         return button;
       }),
     );
+    els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
     return;
   }
+
+  exchangeKeep = new Set();
+  exchangeKey = "";
 
   if (isResponsePhase(game) && game.legal.length) {
     els.challengeBar.hidden = false;
@@ -497,8 +506,28 @@ function sendChoice(choice) {
   }
 }
 
+function isLocalExchange(game) {
+  return (
+    game?.phase.type === "AwaitingExchangeSelection" &&
+    game.phase.playerId === game.youId &&
+    Array.isArray(game.phase.pool)
+  );
+}
+
+function toggleExchangeKeep(index, keepCount) {
+  if (exchangeKeep.has(index)) exchangeKeep.delete(index);
+  else if (exchangeKeep.size < keepCount) exchangeKeep.add(index);
+  const buttons = [...els.exchangePool.querySelectorAll(".exchange-card")];
+  buttons.forEach((button, buttonIndex) => {
+    const kept = exchangeKeep.has(buttonIndex);
+    button.setAttribute("aria-pressed", kept ? "true" : "false");
+    button.classList.toggle("keep", kept);
+  });
+  els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
+}
+
 function confirmExchange() {
-  if (!latestGame || latestGame.phase.type !== "AwaitingExchangeSelection") return;
+  if (!isLocalExchange(latestGame)) return;
   const keepCount = latestGame.phase.keepCount ?? 0;
   if (exchangeKeep.size !== keepCount) {
     showError(`Keep exactly ${keepCount} card(s)`);
@@ -526,8 +555,24 @@ els.exchangeConfirm.addEventListener("click", confirmExchange);
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
   if (!latestGame) return;
   const key = event.key.toLowerCase();
+  if (isLocalExchange(latestGame)) {
+    if (key >= "1" && key <= "9") {
+      const index = Number(key) - 1;
+      if (index < latestGame.phase.pool.length) {
+        toggleExchangeKeep(index, latestGame.phase.keepCount ?? 0);
+      }
+      event.preventDefault();
+      return;
+    }
+    if (key === "enter") {
+      event.preventDefault();
+      confirmExchange();
+    }
+    return;
+  }
   if (key >= "1" && key <= "9") {
     const choice = latestGame.legal[Number(key) - 1];
     if (choice) sendChoice(choice);

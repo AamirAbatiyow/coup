@@ -485,10 +485,25 @@ button.challenge {
   aspect-ratio: 240 / 336;
 }
 
-.revealed-row img {
-  width: 2.4rem;
-  height: 3.35rem;
+.revealed-card {
+  margin: 0;
+  width: 3.4rem;
+}
+
+.revealed-row img,
+.revealed-card img {
+  width: 3.4rem;
+  height: 4.75rem;
   border: 1px solid var(--line);
+}
+
+.revealed-card figcaption {
+  margin-top: 0.2rem;
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
 }
 
 .hand-block {
