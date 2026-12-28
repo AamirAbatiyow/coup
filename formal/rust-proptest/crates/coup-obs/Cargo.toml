@@ -1,0 +1,9 @@
+[package]
+name = "coup-obs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Shared observational types, court-shuffle oracle, and canonical encoding for Coup FV"
+
+[dependencies]

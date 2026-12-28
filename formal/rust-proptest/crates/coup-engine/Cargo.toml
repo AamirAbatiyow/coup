@@ -1,0 +1,18 @@
+[package]
+name = "coup-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Fast Rust Coup state machine mirroring packages/coup-engine"
+
+[dependencies]
+coup-obs.workspace = true
+
+[features]
+default = []
+mutant-card-leak = []
+mutant-coin-underflow = []
+mutant-skip-must-coup = []
+mutant-contessa-refund = []
+mutant-wrong-turn = []

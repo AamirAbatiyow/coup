@@ -1,0 +1,26 @@
+[package]
+name = "coup-verify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Proptest stateful differential verification of the Rust Coup engine against the reference spec"
+
+[dependencies]
+coup-obs.workspace = true
+coup-spec.workspace = true
+coup-engine.workspace = true
+proptest.workspace = true
+proptest-state-machine.workspace = true
+
+[[bin]]
+name = "verify"
+path = "src/main.rs"
+
+[features]
+default = []
+mutant-card-leak = ["coup-engine/mutant-card-leak"]
+mutant-coin-underflow = ["coup-engine/mutant-coin-underflow"]
+mutant-skip-must-coup = ["coup-engine/mutant-skip-must-coup"]
+mutant-contessa-refund = ["coup-engine/mutant-contessa-refund"]
+mutant-wrong-turn = ["coup-engine/mutant-wrong-turn"]
