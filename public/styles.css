@@ -268,7 +268,7 @@ button.btn-acid,
 
 .btn-small {
   padding: 0.4rem 0.6rem;
-  min-height: 2.3rem;
+  min-height: 2.75rem;
   font-size: 0.78rem;
   box-shadow: var(--shadow-sm);
 }
@@ -534,6 +534,8 @@ button.btn-acid,
   background: var(--bone);
   box-shadow: var(--shadow-sm);
   padding: 0.7rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .player-card.you {
@@ -554,6 +556,7 @@ button.btn-acid,
 .player-top {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
   align-items: baseline;
 }
@@ -562,6 +565,8 @@ button.btn-acid,
   font-family: var(--black);
   text-transform: uppercase;
   font-size: 1.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .coin-chip {
@@ -608,9 +613,9 @@ button.btn-acid,
 
 .stamp-card .exposed {
   position: absolute;
-  left: -0.55rem;
-  top: 1.15rem;
-  width: 7.1rem;
+  left: 0.1rem;
+  top: 1.35rem;
+  width: 5.4rem;
   pointer-events: none;
 }
 
@@ -706,7 +711,7 @@ button.btn-acid,
 :focus-visible {
   outline: 4px solid var(--ink);
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px var(--gold);
+  box-shadow: 0 0 0 7px var(--bone-2);
 }
 
 @media (max-width: 720px) {
@@ -723,10 +728,20 @@ button.btn-acid,
   .choice {
     width: 100%;
     margin-right: 0;
+    min-width: 0;
   }
 
   .role-chip {
     width: 5.4rem;
+  }
+
+  .player-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-name,
+  .invite-line a {
+    overflow-wrap: anywhere;
   }
 }
 

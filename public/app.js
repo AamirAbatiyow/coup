@@ -391,14 +391,22 @@ function renderGame() {
 
 function classifyEvent(text) {
   const lower = text.toLowerCase();
-  if (lower.includes("challenge")) return "event-challenge";
-  if (lower.includes("block")) return "event-block";
-  if (lower.includes("coup")) return "event-coup";
-  if (lower.includes("assassin")) return "event-assassinate";
-  if (lower.includes("reveal") || lower.includes("loses") || lower.includes("influence")) {
+  if (lower.includes(" wins")) return "event-win";
+  if (
+    lower.includes(" reveals ") ||
+    lower.includes(" proves ") ||
+    lower.includes("must lose") ||
+    lower.includes("loses an influence") ||
+    lower.includes("loses influence")
+  ) {
     return "event-reveal";
   }
-  if (lower.includes("wins")) return "event-win";
+  if (lower.includes(" challenges ")) return "event-challenge";
+  if (lower.includes(" blocks ") || lower.includes("waiting for blocks")) {
+    return "event-block";
+  }
+  if (lower.includes("coup")) return "event-coup";
+  if (lower.includes("assassinat")) return "event-assassinate";
   return "";
 }
 
