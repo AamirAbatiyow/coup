@@ -1,0 +1,12 @@
+[package]
+name = "coup-bot-pro"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Information-set Monte Carlo Coup bot with hidden-card belief tracking"
+
+[dependencies]
+coup-table = { path = "../coup-table" }
+
+[dev-dependencies]
+coup-table = { path = "../coup-table" }

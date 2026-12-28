@@ -1,0 +1,8 @@
+[package]
+name = "coup-table"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic Coup table used to simulate belief-tracking bots"
+
+[dependencies]
