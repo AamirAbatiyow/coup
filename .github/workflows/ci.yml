@@ -1,0 +1,137 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install validators
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          curl -sSL -o /tmp/actionlint.tgz https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          tar -xzf /tmp/actionlint.tgz -C /tmp
+          sudo install -m 0755 /tmp/actionlint /usr/local/bin/actionlint
+          python3 -c "import yaml" || sudo apt-get install -y -qq python3-yaml
+      - name: Validate YAML, scripts, and CI contract
+        run: bash infra/ci-cd/scripts/validate-pipeline.sh
+
+  rust:
+    name: rust gate
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            infra/ci-cd/substrate/rust -> target
+      - name: cargo fmt, clippy, test --release
+        run: bash infra/ci-cd/scripts/rust-gate.sh
+
+  web:
+    name: web gate
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+      - name: npm run typecheck && npm test
+        run: bash infra/ci-cd/scripts/web-gate.sh
+
+  release-binary:
+    name: static release binary
+    runs-on: ubuntu-latest
+    needs: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            infra/ci-cd/substrate/rust -> target
+      - name: Install musl tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq musl-tools
+      - name: Build and verify static binary
+        run: bash infra/ci-cd/scripts/release-static.sh
+      - name: Upload static binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-release-binaries
+          path: dist/release/
+          if-no-files-found: error
+
+  bench:
+    name: benchmark regression
+    runs-on: ubuntu-latest
+    needs: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            infra/ci-cd/substrate/rust -> target
+      - name: Run benchmark regression gate
+        run: bash infra/ci-cd/scripts/bench-regression.sh --self-test
+      - name: Upload bench report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-report
+          path: dist/bench-report.json
+          if-no-files-found: warn
+
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-latest
+    needs: [validate, rust, web, release-binary, bench]
+    if: always()
+    steps:
+      - name: Require every gate
+        run: |
+          set -euo pipefail
+          results=(
+            "${{ needs.validate.result }}"
+            "${{ needs.rust.result }}"
+            "${{ needs.web.result }}"
+            "${{ needs.release-binary.result }}"
+            "${{ needs.bench.result }}"
+          )
+          for result in "${results[@]}"; do
+            if [[ "$result" != "success" ]]; then
+              echo "gate result: $result"
+              exit 1
+            fi
+          done
+          echo "all gates succeeded"

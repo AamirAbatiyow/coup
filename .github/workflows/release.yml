@@ -1,0 +1,51 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: release static binary
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            infra/ci-cd/substrate/rust -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install musl tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq musl-tools
+      - name: Rust gate
+        run: bash infra/ci-cd/scripts/rust-gate.sh
+      - name: Web gate
+        run: bash infra/ci-cd/scripts/web-gate.sh
+      - name: Static release binary
+        run: bash infra/ci-cd/scripts/release-static.sh
+      - name: Benchmark regression gate
+        run: bash infra/ci-cd/scripts/bench-regression.sh
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          gh release create "$tag" dist/release/* dist/bench-report.json \
+            --title "$tag" \
+            --generate-notes

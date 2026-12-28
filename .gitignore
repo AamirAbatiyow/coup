@@ -1,0 +1,10 @@
+/target
+**/target
+**/node_modules
+**/dist
+/dist
+infra/ci-cd/substrate/web/dist
+*.swp
+.DS_Store
+__pycache__/
+*.pyc
