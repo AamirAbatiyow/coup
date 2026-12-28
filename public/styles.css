@@ -435,9 +435,19 @@ input:focus-visible {
   min-width: 8.5rem;
 }
 
+.choices button img {
+  width: 28px;
+  height: 28px;
+}
+
 .choices button:hover:not(:disabled) {
   background: var(--ink);
   color: var(--paper);
+}
+
+.choices button:hover:not(:disabled) img,
+.choices button[aria-pressed="true"] img {
+  filter: invert(1);
 }
 
 .choices button.danger {
