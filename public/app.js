@@ -20,7 +20,9 @@ const els = {
   yourCards: document.getElementById("your-cards"),
   choices: document.getElementById("choices"),
   exchange: document.getElementById("exchange"),
+  exchangeNote: document.getElementById("exchange-note"),
   exchangePool: document.getElementById("exchange-pool"),
+  exchangeError: document.getElementById("exchange-error"),
   exchangeConfirm: document.getElementById("exchange-confirm"),
   feed: document.getElementById("feed"),
   rematch: document.getElementById("rematch"),
@@ -31,6 +33,7 @@ let session = loadSession();
 let latestLobby = null;
 let latestGame = null;
 let exchangeKeep = new Set();
+let exchangePoolKey = "";
 
 function loadSession() {
   try {
@@ -463,42 +466,92 @@ function choiceHotkeys(choice, index, game) {
   return keys;
 }
 
+function exchangeIsLocal(game) {
+  return (
+    game?.phase.type === "AwaitingExchangeSelection" &&
+    game.phase.playerId === game.youId &&
+    Array.isArray(game.phase.pool)
+  );
+}
+
+function setExchangeError(message) {
+  els.exchangeError.hidden = !message;
+  els.exchangeError.textContent = message || "";
+  if (!message && ws?.readyState === WebSocket.OPEN) {
+    els.status.textContent = "Connected";
+  }
+}
+
+function updateExchangeNote(game) {
+  const keepCount = game.phase.keepCount ?? 0;
+  els.exchangeNote.textContent = `Keep ${keepCount} card${keepCount === 1 ? "" : "s"}. Court draws are included. Kept ${exchangeKeep.size} of ${keepCount}.`;
+}
+
+function paintExchangeStamp(button, character, index) {
+  const kept = exchangeKeep.has(index);
+  button.setAttribute("aria-pressed", kept ? "true" : "false");
+  const label = button.querySelector("span");
+  if (label) label.textContent = `${index + 1}. ${character}${kept ? " [keep]" : ""}`;
+}
+
+function toggleExchangeCard(index) {
+  const game = latestGame;
+  if (!exchangeIsLocal(game)) return;
+  const pool = game.phase.pool;
+  if (index < 0 || index >= pool.length) return;
+  const keepCount = game.phase.keepCount ?? 0;
+  if (exchangeKeep.has(index)) {
+    exchangeKeep.delete(index);
+    setExchangeError("");
+  } else if (exchangeKeep.size < keepCount) {
+    exchangeKeep.add(index);
+    setExchangeError("");
+  } else {
+    setExchangeError("Unkeep a card to choose another.");
+    return;
+  }
+  const button = els.exchangePool.children[index];
+  if (button) paintExchangeStamp(button, pool[index], index);
+  updateExchangeNote(game);
+}
+
 function renderChoices(game) {
   els.choices.replaceChildren();
-  els.exchange.hidden = true;
-  exchangeKeep = new Set();
   els.choices.classList.remove("choices-stack");
 
-  if (
-    game.phase.type === "AwaitingExchangeSelection" &&
-    game.phase.playerId === game.youId &&
-    game.phase.pool
-  ) {
+  if (exchangeIsLocal(game)) {
+    const nextKey = `${game.phase.keepCount}:${game.phase.pool.join("|")}`;
+    if (nextKey !== exchangePoolKey) {
+      exchangeKeep = new Set();
+      exchangePoolKey = nextKey;
+      setExchangeError("");
+    }
+    const focusedIndex = [...els.exchangePool.children].indexOf(document.activeElement);
     els.exchange.hidden = false;
+    updateExchangeNote(game);
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "stamp-pick";
-        button.setAttribute("aria-pressed", "false");
         const img = document.createElement("img");
         img.src = stampSrc(character);
         img.alt = "";
         const label = document.createElement("span");
-        label.textContent = `${index + 1}. ${character}`;
         button.append(img, label);
-        button.addEventListener("click", () => {
-          if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-          else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
-          const kept = exchangeKeep.has(index);
-          button.setAttribute("aria-pressed", kept ? "true" : "false");
-          label.textContent = `${index + 1}. ${character}${kept ? " [keep]" : ""}`;
-        });
+        paintExchangeStamp(button, character, index);
+        button.addEventListener("click", () => toggleExchangeCard(index));
         return button;
       }),
     );
+    if (focusedIndex >= 0) els.exchangePool.children[focusedIndex]?.focus();
     return;
   }
+
+  els.exchange.hidden = true;
+  exchangeKeep = new Set();
+  exchangePoolKey = "";
+  setExchangeError("");
 
   const responseOnly =
     game.legal.length > 0 &&
@@ -585,9 +638,10 @@ function confirmExchange() {
   if (latestGame.phase.playerId !== latestGame.youId) return;
   const keepCount = latestGame.phase.keepCount ?? 0;
   if (exchangeKeep.size !== keepCount) {
-    showError(`Keep exactly ${keepCount} card(s)`);
+    setExchangeError(`Keep exactly ${keepCount} card(s)`);
     return;
   }
+  setExchangeError("");
   send({
     type: "command",
     command: { type: "Exchange", keepIndices: [...exchangeKeep].sort((a, b) => a - b) },
@@ -612,6 +666,18 @@ document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
   if (!latestGame) return;
   const key = event.key.toLowerCase();
+  if (exchangeIsLocal(latestGame) && !els.exchange.hidden) {
+    if (key >= "1" && key <= "9") {
+      event.preventDefault();
+      toggleExchangeCard(Number(key) - 1);
+      return;
+    }
+    if (key === "enter") {
+      event.preventDefault();
+      confirmExchange();
+      return;
+    }
+  }
   if (key >= "1" && key <= "9") {
     const choice = latestGame.legal[Number(key) - 1];
     if (choice) sendChoice(choice);

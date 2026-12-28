@@ -94,8 +94,9 @@
         <h3 class="section-label">Actions</h3>
         <div id="choices" class="choices"></div>
         <div id="exchange" class="exchange-panel" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
+          <p id="exchange-note">Choose cards to keep. Court draws are included.</p>
           <div id="exchange-pool" class="choices stamp-choices"></div>
+          <p id="exchange-error" class="error" hidden></p>
           <button id="exchange-confirm" class="btn btn-acid" type="button">Confirm exchange</button>
         </div>
 
@@ -106,8 +107,8 @@
           <button id="leave" class="btn" type="button">Leave</button>
         </div>
         <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
+          Keyboard: 1-9 choose or toggle exchange cards, C challenge, P pass, B
+          first block, Enter confirm exchange.
         </p>
       </section>
     </main>
