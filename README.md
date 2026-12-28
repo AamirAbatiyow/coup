@@ -1,39 +1,50 @@
 # Coup
 
-Online multiplayer Coup for 2–6 players. First-person battlefield UI, authoritative server, deterministic seeded engine.
+Text-first online multiplayer Coup for 2 to 6 players.
 
-## Rules implemented
+The rules live in `packages/coup-engine`. The contract is `docs/COUP_RULES_SPEC.md`.
 
-- 15 cards: 3 each of Duke, Assassin, Captain, Ambassador, Contessa
-- 2 face-down influence and 2 coins each
-- **Official 2-player starting-coin rule:** the starting player begins with **1 coin**; the other player begins with **2**. This is the standard rulebook adjustment, not the optional 2-player draft variant.
-- Actions: Income, Foreign Aid, Coup, Tax (Duke), Assassinate (Assassin), Steal (Captain), Exchange (Ambassador)
-- Mandatory Coup at 10+ coins
-- Challenges resolve before blocks
-- Only the target blocks Steal or Assassinate; any living player may block Foreign Aid or challenge a character claim
-- Successful challenge of an action refunds Assassination coins; a Contessa/Captain/Ambassador/Duke block does **not** refund
-- Failed Contessa defense, or a lost challenge against a real Assassin, can cost two influence in one turn
-- Ambassador Exchange draws 2, keeps the same number of face-down cards, and returns 2
-- Eliminated players become spectators; last player with influence wins
-- Rematch: previous winner starts
-
-## Play
+## Run
 
 ```bash
 npm install
 npm start
 ```
 
-Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo. The table is a first-person view: your influence sits in the foreground with the printed character portraits, opponents sit across the far arc, and pending claims resolve on the right-hand stack. Face-down cards and the Court deck use the treasury back.
+Open `http://127.0.0.1:3456`. Create a room, share the 4-letter code or `/r/CODE` link, add a bot if you want a solo table, then start.
 
-Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends.
+## Deploy
 
-## Verify
+This is one Node process. It serves the browser UI, the HTTP room API, and the WebSocket table.
 
 ```bash
-npm test
-npm run typecheck
-npm run simulate -- 1000
+npm ci
+HOST=0.0.0.0 PORT=3456 npm start
 ```
 
-Any finished game can be replayed from its seed plus command log (`replayGame` in `src/domain/engine.ts`).
+Set `PORT` to the port your host provides. Optional settings:
+
+- `COUP_SEED` fixes the shuffle for a process.
+- `RESPONSE_TIMEOUT_MS` defaults to `90000`. A stalled human is auto-played after that wait.
+- `BOT_DELAY_MS` defaults to `350`.
+
+Rooms stay in memory. A restart drops live games.
+
+## Test
+
+```bash
+npm run typecheck
+npm test
+npm run harness
+npm run fuzz
+```
+
+`npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, spoofing, duplicate commands, hidden-card leak scans, reconnects, host transfer, a bot game, and 2, 4, and 6 player games with rematch. `npm run fuzz` plays 100,000 games and checks invariants after every transition.
+
+## Table rules on the wire
+
+- Each room applies commands on one serialized queue.
+- Every payload is schema-checked. Actions bind to the session, not a client-supplied `playerId`.
+- Duplicate `commandId` values from the same seat are ignored.
+- Snapshots are player-scoped. Hidden hands, the court deck, and exchange draws never go to other seats or spectators.
+- Reconnect with the stored session token in every phase.
