@@ -6,3 +6,6 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/lean-determinism/.lake/
+formal/lean-determinism/differential/out/
+

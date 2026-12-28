@@ -1,5 +1,18 @@
 export { apply, currentActor } from "./apply.js";
 export { createGame, createGameFromSetup } from "./createGame.js";
+export {
+  applyCommand,
+  encodeReducer,
+  replayFromSeed,
+  replayLog,
+  seed,
+} from "./eventReducer.js";
+export type {
+  Envelope,
+  Outcome,
+  ReducerState,
+  SeedConfig,
+} from "./eventReducer.js";
 export { assertInvariants, checkInvariants } from "./invariants.js";
 export {
   hasLegalMove,
@@ -7,7 +20,7 @@ export {
   legalMovesForPlayer,
 } from "./legalMoves.js";
 export { projectStateForPlayer, hiddenCardIdsForViewer } from "./project.js";
-export { createRng, shuffle } from "./rng.js";
+export { createRng, createStatefulRng, shuffle } from "./rng.js";
 export { collectAllCards, livingIds, livingPlayers } from "./query.js";
 export {
   ASSASSINATE_COST,
