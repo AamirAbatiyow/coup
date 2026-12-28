@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="coinTitle">
+  <title id="coinTitle">Antique bronze coin</title>
+  <defs>
+    <radialGradient id="coinFace" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#e6c98a"/>
+      <stop offset="45%" stop-color="#b08d4a"/>
+      <stop offset="100%" stop-color="#7a5a28"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#5a3e1c"/>
+  <circle cx="32" cy="32" r="27.5" fill="url(#coinFace)" stroke="#3b2414" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#5a3e1c" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <circle cx="32" cy="32" r="16" fill="none" stroke="#3b2414" stroke-width="1.3"/>
+  <path d="M32 20l3.2 7.2H43l-6 4.6 2.2 7.2L32 34.8 24.8 39l2.2-7.2-6-4.6h7.8z" fill="#3b2414" fill-opacity=".55"/>
+</svg>
