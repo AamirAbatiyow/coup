@@ -1,0 +1,261 @@
+Mutation: applyReveal / Reveal drops the lost card instead of moving it to revealed.
+Expected: TLC finds a CardConservation counterexample.
+
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Running breadth-first search Model-Checking with fp 50 and seed 7865500598147219991 with 4 workers on 4 cores with 1820MB heap and 64MB offheap memory [pid: 2509] (Linux 6.12.120+ amd64, Ubuntu 21.0.13.0.3 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /agent/repos/coup/formal/tla-core/scratch/Coup.tla
+Parsing file /tmp/tlc-5800332599889907402/Naturals.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-5800332599889907402/Sequences.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-5800332599889907402/FiniteSets.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-5800332599889907402/TLC.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-5800332599889907402/_TLCTrace.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-5800332599889907402/TLCExt.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-5800332599889907402/Integers.tla (jar:file:/agent/repos/coup/formal/tla-core/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Coup
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Coup
+Starting... (2026-12-28 03:30:43)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-28 03:30:43.
+Error: Invariant CardConservation is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "awaitAction"
+/\ deck = [duke |-> 2, assassin |-> 2, captain |-> 2, ambassador |-> 3, contessa |-> 2]
+/\ continuation = [actor |-> "none", kind |-> "none", action |-> "none", target |-> "none"]
+/\ blocker = "none"
+/\ pendingAction = "none"
+/\ treasury = 7
+/\ actor = "p1"
+/\ claimant = "none"
+/\ challenger = "none"
+/\ pendingTarget = "none"
+/\ revealed = [ p1 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ] ]
+/\ pending = {}
+/\ coins = [p1 |-> 1, p2 |-> 2]
+/\ challengeSource = "none"
+/\ winner = "none"
+/\ lastDeclared = "none"
+/\ losePlayer = "none"
+/\ drawn = [duke |-> 0, assassin |-> 0, captain |-> 0, ambassador |-> 0, contessa |-> 0]
+/\ claimedRole = "none"
+/\ influences = [ p1 |->
+      [ duke |-> 1,
+        assassin |-> 1,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 1,
+        ambassador |-> 0,
+        contessa |-> 1 ] ]
+/\ coinsAtDeclare = 0
+
+State 2: <Tax line 440, col 3 to line 443, col 76 of module Coup>
+/\ phase = "awaitActionChallenge"
+/\ deck = [duke |-> 2, assassin |-> 2, captain |-> 2, ambassador |-> 3, contessa |-> 2]
+/\ continuation = [actor |-> "none", kind |-> "none", action |-> "none", target |-> "none"]
+/\ blocker = "none"
+/\ pendingAction = "tax"
+/\ treasury = 7
+/\ actor = "p1"
+/\ claimant = "none"
+/\ challenger = "none"
+/\ pendingTarget = "none"
+/\ revealed = [ p1 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ] ]
+/\ pending = {"p2"}
+/\ coins = [p1 |-> 1, p2 |-> 2]
+/\ challengeSource = "none"
+/\ winner = "none"
+/\ lastDeclared = "tax"
+/\ losePlayer = "none"
+/\ drawn = [duke |-> 0, assassin |-> 0, captain |-> 0, ambassador |-> 0, contessa |-> 0]
+/\ claimedRole = "duke"
+/\ influences = [ p1 |->
+      [ duke |-> 1,
+        assassin |-> 1,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 1,
+        ambassador |-> 0,
+        contessa |-> 1 ] ]
+/\ coinsAtDeclare = 1
+
+State 3: <Challenge("p2") line 499, col 3 to line 517, col 55 of module Coup>
+/\ phase = "awaitProve"
+/\ deck = [duke |-> 2, assassin |-> 2, captain |-> 2, ambassador |-> 3, contessa |-> 2]
+/\ continuation = [actor |-> "none", kind |-> "none", action |-> "none", target |-> "none"]
+/\ blocker = "none"
+/\ pendingAction = "tax"
+/\ treasury = 7
+/\ actor = "p1"
+/\ claimant = "p1"
+/\ challenger = "p2"
+/\ pendingTarget = "none"
+/\ revealed = [ p1 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ] ]
+/\ pending = {}
+/\ coins = [p1 |-> 1, p2 |-> 2]
+/\ challengeSource = "action"
+/\ winner = "none"
+/\ lastDeclared = "tax"
+/\ losePlayer = "none"
+/\ drawn = [duke |-> 0, assassin |-> 0, captain |-> 0, ambassador |-> 0, contessa |-> 0]
+/\ claimedRole = "duke"
+/\ influences = [ p1 |->
+      [ duke |-> 1,
+        assassin |-> 1,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 1,
+        ambassador |-> 0,
+        contessa |-> 1 ] ]
+/\ coinsAtDeclare = 1
+
+State 4: <Prove("duke") line 534, col 3 to line 556, col 50 of module Coup>
+/\ phase = "awaitLoseInfluence"
+/\ deck = [duke |-> 2, assassin |-> 2, captain |-> 2, ambassador |-> 3, contessa |-> 2]
+/\ continuation = [ actor |-> "p1",
+  kind |-> "openBlockOrResolve",
+  action |-> "tax",
+  target |-> "none" ]
+/\ blocker = "none"
+/\ pendingAction = "tax"
+/\ treasury = 7
+/\ actor = "p1"
+/\ claimant = "none"
+/\ challenger = "none"
+/\ pendingTarget = "none"
+/\ revealed = [ p1 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ] ]
+/\ pending = {}
+/\ coins = [p1 |-> 1, p2 |-> 2]
+/\ challengeSource = "none"
+/\ winner = "none"
+/\ lastDeclared = "tax"
+/\ losePlayer = "p2"
+/\ drawn = [duke |-> 0, assassin |-> 0, captain |-> 0, ambassador |-> 0, contessa |-> 0]
+/\ claimedRole = "none"
+/\ influences = [ p1 |->
+      [ duke |-> 1,
+        assassin |-> 1,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 1,
+        ambassador |-> 0,
+        contessa |-> 1 ] ]
+/\ coinsAtDeclare = 1
+
+State 5: <Reveal("captain") line 575, col 3 to line 589, col 51 of module Coup>
+/\ phase = "awaitAction"
+/\ deck = [duke |-> 2, assassin |-> 2, captain |-> 2, ambassador |-> 3, contessa |-> 2]
+/\ continuation = [actor |-> "none", kind |-> "none", action |-> "none", target |-> "none"]
+/\ blocker = "none"
+/\ pendingAction = "none"
+/\ treasury = 4
+/\ actor = "p2"
+/\ claimant = "none"
+/\ challenger = "none"
+/\ pendingTarget = "none"
+/\ revealed = [ p1 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ] ]
+/\ pending = {}
+/\ coins = [p1 |-> 4, p2 |-> 2]
+/\ challengeSource = "none"
+/\ winner = "none"
+/\ lastDeclared = "tax"
+/\ losePlayer = "none"
+/\ drawn = [duke |-> 0, assassin |-> 0, captain |-> 0, ambassador |-> 0, contessa |-> 0]
+/\ claimedRole = "none"
+/\ influences = [ p1 |->
+      [ duke |-> 1,
+        assassin |-> 1,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 0 ],
+  p2 |->
+      [ duke |-> 0,
+        assassin |-> 0,
+        captain |-> 0,
+        ambassador |-> 0,
+        contessa |-> 1 ] ]
+/\ coinsAtDeclare = 1
+
+637 states generated, 356 distinct states found, 248 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 00s at (2026-12-28 03:30:43)
+Trace exploration spec path: ./Coup_TTrace_1798428642.tla
