@@ -10,25 +10,28 @@
   "scripts": {
     "build": "npm run build -w @coup/engine && node scripts/build.mjs",
     "start": "npm run build && tsx src/server/index.ts",
+    "serve": "tsx src/server/index.ts",
     "dev": "npm run start",
     "typecheck": "npm run build -w @coup/engine && tsc --noEmit",
     "test": "npm test -w @coup/engine",
     "harness": "npm run build -w @coup/engine && tsx test/harness.ts",
-    "fuzz": "npm run fuzz -w @coup/engine"
+    "fuzz": "npm run fuzz -w @coup/engine",
+    "test:e2e": "npm run build && playwright test"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
     "@coup/engine": "0.1.0",
+    "tsx": "^4.19.2",
     "ws": "^8.18.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@types/node": "^22.10.2",
     "@types/ws": "^8.18.1",
     "esbuild": "^0.25.0",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
 }

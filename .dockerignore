@@ -1,0 +1,12 @@
+.git
+node_modules
+packages/coup-engine/dist
+packages/coup-engine/node_modules
+public
+dist
+coverage
+*.log
+.DS_Store
+tests
+playwright-report
+test-results

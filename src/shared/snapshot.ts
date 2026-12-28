@@ -150,7 +150,7 @@ export function buildSnapshot(
 
   return {
     roomCode: room.code,
-    joinPath: `/r/${room.code}`,
+    joinPath: `/?room=${room.code}`,
     hostId: room.hostId,
     started: room.started,
     phaseKind: game ? game.phase.kind : "lobby",
