@@ -1,11 +1,19 @@
 const STORAGE_KEY = "coup.session";
 
+const ROLE_MARKS = {
+  Duke: "D",
+  Assassin: "As",
+  Captain: "Cp",
+  Ambassador: "Am",
+  Contessa: "Ct",
+};
+
 const ROLE_ICONS = {
-  Duke: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M8 40h48v6H8zm4-4 6-16 8 10 6-18 6 18 8-10 6 16z"/><circle cx="32" cy="14" r="3" fill="#f0d9a0"/></svg>`,
-  Assassin: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M30 6h4l4 28-6 6-6-6zm-8 34 10 4 10-4 6 16H16z"/><path fill="#f0d9a0" d="M31 8h2v22h-2z"/></svg>`,
-  Captain: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M32 8v28M18 22h28"/><path fill="none" stroke="#d4b06a" stroke-width="3" d="M32 10v26M20 22h24"/><path fill="#d4b06a" d="M14 40c6 10 30 10 36 0l-4 12H18z"/><circle cx="32" cy="22" r="3" fill="#f0d9a0"/></svg>`,
-  Ambassador: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="12" width="32" height="40" rx="2" fill="#d4b06a"/><path fill="#1a1208" d="M22 22h20v2H22zm0 8h20v2H22zm0 8h14v2H22z"/><circle cx="44" cy="44" r="7" fill="#8b2433"/><path fill="#f0d9a0" d="M44 40v8M40 44h8"/></svg>`,
-  Contessa: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M32 10c8 8 14 10 18 10-2 14-8 24-18 32C22 44 16 34 14 20c4 0 10-2 18-10z"/><circle cx="32" cy="28" r="5" fill="#1a1208"/><path fill="#f0d9a0" d="M20 18c4 2 8 2 12 0 4 2 8 2 12 0-2 4-6 6-12 6s-10-2-12-6z"/></svg>`,
+  Duke: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#5b3488" d="M11 43 15 21l8 12 9-20 9 20 8-12 4 22z"/><rect x="10" y="42" width="44" height="9" rx="1.5" fill="#6b3fa0"/><circle cx="15" cy="21" r="2.6" fill="#f0d9a0"/><circle cx="32" cy="13" r="2.8" fill="#f0d9a0"/><circle cx="49" cy="21" r="2.6" fill="#f0d9a0"/></svg>`,
+  Assassin: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#8e1b2c" d="M32 5 39 35l-7 5-7-5z"/><path d="M32 11v22" stroke="#f0d9a0" stroke-width="1.6"/><path d="M18 40h28" stroke="#6b1422" stroke-width="3.4" stroke-linecap="round"/><rect x="28" y="41" width="8" height="13" rx="1.4" fill="#8e1b2c"/><circle cx="32" cy="56" r="3.2" fill="#8e1b2c"/></svg>`,
+  Captain: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="12" r="4.4" fill="none" stroke="#1f4e79" stroke-width="2.6"/><path d="M32 16.5v28" stroke="#1f4e79" stroke-width="3.1" stroke-linecap="round"/><path d="M18 24h28" stroke="#1f4e79" stroke-width="3.1" stroke-linecap="round"/><path d="M32 45c-10 0-17-6.4-17-13.2" fill="none" stroke="#1f4e79" stroke-width="3.1" stroke-linecap="round"/><path d="M32 45c10 0 17-6.4 17-13.2" fill="none" stroke="#1f4e79" stroke-width="3.1" stroke-linecap="round"/><path fill="#1f4e79" d="M14 32 9 28l8-1zM50 32l5-4-8-1z"/></svg>`,
+  Ambassador: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="12" width="32" height="40" rx="2" fill="#1f6b4a"/><path fill="#f4ead7" d="M22 22h20v2H22zm0 8h20v2H22zm0 8h14v2H22z"/><circle cx="44" cy="44" r="7" fill="#8b2433"/><path d="M44 40v8M40 44h8" stroke="#f0d9a0" stroke-width="1.6"/></svg>`,
+  Contessa: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#9a3b5c" fill-rule="evenodd" d="M10 28c0-10 8-15 22-15s22 5 22 15c0 12-9 20-22 20S10 40 10 28zm8.4.2c0-3 2.4-4.8 5.4-4.8s5.4 1.8 5.4 4.8-2.4 4.8-5.4 4.8-5.4-1.8-5.4-4.8zm16.2 0c0-3 2.4-4.8 5.4-4.8s5.4 1.8 5.4 4.8-2.4 4.8-5.4 4.8-5.4-1.8-5.4-4.8z"/><path d="M16 24c4-3.6 10-4.2 16-2.2 6-2 12-1.4 16 2.2" fill="none" stroke="#f0d9a0" stroke-width="1.7"/></svg>`,
 };
 
 const els = {
@@ -178,19 +186,12 @@ function initials(name) {
 
 function seatPoint(index, total) {
   const angle = Math.PI / 2 + (index * 2 * Math.PI) / total;
-  const rx = total >= 6 ? 45 : 44;
-  const ry =
-    total === 2
-      ? index === 0
-        ? 34
-        : 42
-      : index === 0
-        ? total >= 6
-          ? 38
-          : 34
-        : total >= 6
-          ? 44
-          : 39;
+  const narrow = window.innerWidth <= 760;
+  const short = window.innerHeight <= 520;
+  const rx = narrow ? (total >= 5 ? 34 : 32) : total >= 6 ? 42 : 40;
+  const ryYou = short ? 38 : narrow ? 42 : 42;
+  const ryOther = short ? 36 : total === 2 ? 40 : narrow ? (total >= 5 ? 42 : 38) : total >= 6 ? 42 : 38;
+  const ry = index === 0 ? ryYou : ryOther;
   return {
     left: `${50 + rx * Math.cos(angle)}%`,
     top: `${50 + ry * Math.sin(angle)}%`,
@@ -206,46 +207,72 @@ function orderedAroundYou(items, youId) {
   return items.slice(start).concat(items.slice(0, start));
 }
 
-function chipBreakdown(coins) {
-  const tens = Math.floor(coins / 10);
-  const fives = Math.floor((coins % 10) / 5);
-  const ones = coins % 5;
-  return [
-    { kind: "c10", count: tens },
-    { kind: "c5", count: fives },
-    { kind: "c1", count: ones },
-  ].filter((stack) => stack.count > 0);
+function chipBreakdown(coins, keepEmpty = false) {
+  const value = Math.max(0, Math.floor(coins));
+  const tens = Math.floor(value / 10);
+  const fives = Math.floor((value % 10) / 5);
+  const ones = value % 5;
+  const stacks = [
+    { kind: "c10", value: "10", count: tens },
+    { kind: "c5", value: "5", count: fives },
+    { kind: "c1", value: "1", count: ones },
+  ];
+  return keepEmpty ? stacks : stacks.filter((stack) => stack.count > 0);
 }
 
-function renderChipStacks(coins, compact) {
+function renderChipStacks(coins, compact, options = {}) {
   const wrap = document.createElement("div");
-  wrap.className = "chips";
+  wrap.className = compact ? "chips compact" : "chips";
+  if (coins >= 10 && !options.treasury) wrap.classList.add("must-coup");
   wrap.setAttribute("aria-label", `${coins} coins`);
-  const stacks = chipBreakdown(Math.max(0, coins));
-  if (stacks.length === 0) {
-    const empty = document.createElement("span");
-    empty.className = "coin-count";
-    empty.textContent = "0";
-    wrap.append(empty);
-    return wrap;
-  }
-  for (const stack of stacks) {
+  const stacks = chipBreakdown(coins, Boolean(options.treasury));
+  const rise = compact ? 5 : 7;
+  if (Math.max(0, Math.floor(coins)) === 0) {
     const col = document.createElement("div");
     col.className = "chip-stack";
-    const visible = Math.min(stack.count, compact ? 5 : 7);
-    for (let i = 0; i < visible; i++) {
-      const chip = document.createElement("span");
-      chip.className = `chip ${stack.kind}`;
-      chip.style.bottom = `${i * 4}px`;
-      col.append(chip);
-    }
+    const ghost = document.createElement("span");
+    ghost.className = "chip ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    col.append(ghost);
     wrap.append(col);
+  } else {
+    for (const stack of stacks) {
+      const col = document.createElement("div");
+      col.className = "chip-stack";
+      if (stack.count === 0) {
+        const ghost = document.createElement("span");
+        ghost.className = "chip ghost";
+        ghost.setAttribute("aria-hidden", "true");
+        col.append(ghost);
+      } else {
+        const visible = Math.min(stack.count, compact ? 5 : 7);
+        for (let i = 0; i < visible; i++) {
+          const chip = document.createElement("span");
+          chip.className = `chip ${stack.kind}`;
+          chip.style.bottom = `${i * rise}px`;
+          chip.setAttribute("aria-hidden", "true");
+          if (i === visible - 1) chip.dataset.value = stack.value;
+          col.append(chip);
+        }
+      }
+      wrap.append(col);
+    }
   }
   const count = document.createElement("span");
   count.className = "coin-count";
   count.textContent = String(coins);
   wrap.append(count);
+  if (coins >= 10 && !options.treasury) {
+    const badge = document.createElement("span");
+    badge.className = "coup-badge";
+    badge.textContent = "Coup";
+    wrap.append(badge);
+  }
   return wrap;
+}
+
+function roleMark(character) {
+  return ROLE_MARKS[character] || character.slice(0, 2);
 }
 
 function activePlayerIds(game) {
@@ -271,7 +298,7 @@ function roleCard(character, options = {}) {
   card.className = `play-card role-${character}${options.selectable ? " selectable" : ""}`;
   card.style.setProperty("--fan", `${options.fan ?? 0}deg`);
   card.innerHTML = `
-    <span class="corner">${character[0]}</span>
+    <span class="corner">${roleMark(character)}</span>
     ${ROLE_ICONS[character] || ""}
     <span class="role-name">${character}</span>
   `;
@@ -407,10 +434,11 @@ function renderGame() {
   els.potKicker.textContent =
     game.phase.type === "GameOver" ? "Hand over" : "On the felt";
   els.potTitle.textContent = phaseText(game);
-  els.potMeta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
-    game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""
-  }`;
-  els.potChips.replaceChildren(renderChipStacks(game.treasury, true));
+  els.potMeta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}`;
+  els.potMeta.title = game.twoPlayerStartingCoinRule
+    ? "2-player starting-coin rule"
+    : "";
+  els.potChips.replaceChildren(renderChipStacks(game.treasury, true, { treasury: true }));
 
   const seated = orderedAroundYou(game.players, game.youId);
   markTableSeats(els.players, seated.length);
@@ -441,19 +469,22 @@ function renderGame() {
       avatar.textContent = initials(p.name);
       const name = document.createElement("div");
       name.className = "seat-name";
-      name.textContent = p.id === game.youId ? `${p.name} · you` : p.name;
+      name.textContent = p.name;
       const influence = document.createElement("div");
       influence.className = "influence-row";
-      for (let i = 0; i < p.faceDownCount; i++) {
-        const pip = document.createElement("span");
-        pip.className = "pip";
-        pip.title = "Face-down influence";
-        influence.append(pip);
+      if (p.id !== game.youId) {
+        for (let i = 0; i < p.faceDownCount; i++) {
+          const pip = document.createElement("span");
+          pip.className = "pip";
+          pip.title = "Face-down influence";
+          influence.append(pip);
+        }
       }
       for (const role of p.revealed) {
         const mini = document.createElement("span");
         mini.className = "mini-card revealed";
-        mini.textContent = role;
+        mini.textContent = roleMark(role);
+        mini.title = role;
         influence.append(mini);
       }
       card.append(avatar, name);
@@ -540,7 +571,7 @@ function toggleExchangeKeep(index, keepCount) {
     button.setAttribute("aria-pressed", kept ? "true" : "false");
     const label = button.querySelector(".role-name");
     const character = button.getAttribute("data-character") || "";
-    if (label) label.textContent = `${buttonIndex + 1}. ${character}${kept ? " · keep" : ""}`;
+    if (label) label.textContent = character;
   });
 }
 
@@ -586,7 +617,7 @@ function renderChoices(game) {
         );
         const label = button.querySelector(".role-name");
         if (label) {
-          label.textContent = `${index + 1}. ${character}${exchangeKeep.has(index) ? " · keep" : ""}`;
+          label.textContent = character;
         }
         button.addEventListener("click", () =>
           toggleExchangeKeep(index, game.phase.keepCount ?? 0),
@@ -730,6 +761,14 @@ if (params.get("room")) {
 if (session?.name) {
   els.name.value = session.name;
 }
+
+let resizeTimer = 0;
+window.addEventListener("resize", () => {
+  window.clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(() => {
+    if (latestLobby || latestGame) render();
+  }, 80);
+});
 
 connect();
 render();
