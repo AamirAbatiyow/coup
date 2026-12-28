@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to table</a>
     <div class="ink-wash" aria-hidden="true"></div>
     <div class="paper-grain" aria-hidden="true"></div>
 
@@ -19,10 +20,10 @@
           <h1>Coup</h1>
         </div>
       </div>
-      <p id="status" class="status-pill">Connecting…</p>
+      <p id="status" class="status-pill" role="status" aria-live="polite">Connecting…</p>
     </header>
 
-    <main>
+    <main id="main">
       <section id="home" class="panel home-panel">
         <p class="lede">
           A quiet table for 2–6 players. Speak little. Watch the ink. Hidden
@@ -69,10 +70,14 @@
       </section>
 
       <section id="game" class="table-shell" hidden>
-        <div class="phase-banner">
-          <p class="brand-kicker">The table</p>
+        <div id="phase-banner" class="phase-banner">
+          <p class="brand-kicker" id="phase-kicker">The table</p>
           <h2 id="phase-header">Game</h2>
           <p id="meta" class="meta"></p>
+          <div class="court-ledger" aria-label="Court and treasury">
+            <p><span>Court</span> <strong id="court-count">0</strong></p>
+            <p><span>Treasury</span> <strong id="treasury-count">0</strong></p>
+          </div>
           <div class="row phase-actions">
             <button id="rematch" class="btn btn-primary" type="button" hidden>
               Rematch
@@ -93,6 +98,7 @@
             <div id="choices" class="choices"></div>
             <div id="exchange" class="exchange" hidden>
               <p>Choose cards to keep. Court draws are included.</p>
+              <p id="exchange-tally" class="note" aria-live="polite"></p>
               <div id="exchange-pool" class="choices card-pool"></div>
               <button id="exchange-confirm" class="btn btn-primary" type="button">
                 Confirm exchange

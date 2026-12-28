@@ -14,6 +14,8 @@ const els = {
   lobbyNote: document.getElementById("lobby-note"),
   seatList: document.getElementById("seat-list"),
   lobbyActions: document.getElementById("lobby-actions"),
+  phaseBanner: document.getElementById("phase-banner"),
+  phaseKicker: document.getElementById("phase-kicker"),
   phaseHeader: document.getElementById("phase-header"),
   meta: document.getElementById("meta"),
   players: document.getElementById("players"),
@@ -23,8 +25,11 @@ const els = {
   exchange: document.getElementById("exchange"),
   exchangePool: document.getElementById("exchange-pool"),
   exchangeConfirm: document.getElementById("exchange-confirm"),
+  exchangeTally: document.getElementById("exchange-tally"),
   feed: document.getElementById("feed"),
   rematch: document.getElementById("rematch"),
+  courtCount: document.getElementById("court-count"),
+  treasuryCount: document.getElementById("treasury-count"),
 };
 
 let ws;
@@ -147,9 +152,47 @@ function phaseText(game) {
   }
 }
 
+const ACTION_NAMES = {
+  Income: "Income",
+  ForeignAid: "Foreign Aid",
+  Coup: "Coup",
+  Tax: "Tax",
+  Assassinate: "Assassinate",
+  Steal: "Steal",
+  Exchange: "Exchange",
+};
+
+function actionName(type) {
+  return ACTION_NAMES[type] || type;
+}
+
 function describeAction(action) {
-  if (action.targetId) return `${action.type} → ${playerName(action.targetId)}`;
-  return action.type;
+  const name = actionName(action.type);
+  if (action.targetId) return `${name} → ${playerName(action.targetId)}`;
+  return name;
+}
+
+function phaseKicker(game) {
+  switch (game.phase.type) {
+    case "AwaitingAction":
+      return game.phase.playerId === game.youId ? "Your move" : "The table";
+    case "AwaitingActionResponse":
+      return game.phase.window === "challenge" ? "Challenge" : "Block";
+    case "AwaitingBlockResponse":
+      return "The block is claimed";
+    case "AwaitingInfluenceLoss":
+      return "Influence falls";
+    case "AwaitingExchangeSelection":
+      return "Exchange";
+    case "GameOver":
+      return "The last influence stands";
+    default:
+      return "The table";
+  }
+}
+
+function ledgerText(text) {
+  return String(text).replaceAll("ForeignAid", "Foreign Aid");
 }
 
 function actingPlayerId(game) {
@@ -298,8 +341,11 @@ function renderGame() {
   const game = latestGame;
   const you = game.players.find((p) => p.id === game.youId);
   const acting = actingPlayerId(game);
+  els.phaseKicker.textContent = phaseKicker(game);
   els.phaseHeader.textContent = phaseText(game);
-  els.meta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
+  els.courtCount.textContent = String(game.deckCount);
+  els.treasuryCount.textContent = String(game.treasury);
+  els.meta.textContent = `Turn ${game.turn}${
     game.seed != null ? ` · Seed ${game.seed}` : ""
   }${game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""}`;
 
@@ -389,7 +435,7 @@ function renderGame() {
       n.className = "n";
       n.textContent = String(event.t ?? index + 1);
       const text = document.createElement("span");
-      text.textContent = event.text;
+      text.textContent = ledgerText(event.text);
       li.append(n, text);
       return li;
     }),
@@ -420,18 +466,23 @@ function choiceKicker(choice, index) {
 
 function scrollFeedToEnd() {
   const feed = els.feed;
-  const last = feed.lastElementChild;
-  if (!last) return;
-  feed.scrollTop = feed.scrollHeight;
-  const feedBox = feed.getBoundingClientRect();
-  for (const item of feed.children) {
-    const box = item.getBoundingClientRect();
-    if (box.top < feedBox.top - 0.5 && box.bottom > feedBox.top + 0.5) {
-      feed.scrollTop += box.bottom - feedBox.top;
-      break;
-    }
+  const items = [...feed.children];
+  if (!items.length) return;
+  const last = items[items.length - 1];
+  const maxH = feed.clientHeight;
+  const topOf = (el) => el.getBoundingClientRect().top - feed.getBoundingClientRect().top + feed.scrollTop;
+  let start = items.length - 1;
+  while (start > 0) {
+    const span = topOf(last) + last.offsetHeight - topOf(items[start - 1]);
+    if (span > maxH) break;
+    start -= 1;
   }
+  feed.scrollTop = topOf(items[start]);
 }
+
+window.addEventListener("resize", () => {
+  if (latestGame) scrollFeedToEnd();
+});
 
 function renderChoices(game) {
   els.choices.replaceChildren();
@@ -444,6 +495,9 @@ function renderChoices(game) {
     game.phase.pool
   ) {
     els.exchange.hidden = false;
+    const keepCount = game.phase.keepCount ?? 0;
+    els.exchangeTally.textContent = `Keep 0 of ${keepCount}`;
+    els.exchangeConfirm.disabled = true;
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
         const button = makeRoleCard(character, {
@@ -453,16 +507,14 @@ function renderChoices(game) {
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
           if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-          else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
-          button.setAttribute(
-            "aria-pressed",
-            exchangeKeep.has(index) ? "true" : "false",
-          );
+          else if (exchangeKeep.size < keepCount) exchangeKeep.add(index);
+          syncExchangeButtons(keepCount);
         });
         button.title = `${index + 1}. ${character}`;
         return button;
       }),
     );
+    syncExchangeButtons(keepCount);
     return;
   }
 
@@ -520,6 +572,17 @@ function sendChoice(choice) {
   }
 }
 
+function syncExchangeButtons(keepCount) {
+  [...els.exchangePool.children].forEach((button, index) => {
+    button.setAttribute(
+      "aria-pressed",
+      exchangeKeep.has(index) ? "true" : "false",
+    );
+  });
+  els.exchangeTally.textContent = `Keep ${exchangeKeep.size} of ${keepCount}`;
+  els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
+}
+
 function confirmExchange() {
   if (!latestGame || latestGame.phase.type !== "AwaitingExchangeSelection") return;
   const keepCount = latestGame.phase.keepCount ?? 0;
@@ -552,6 +615,15 @@ document.addEventListener("keydown", (event) => {
   if (!latestGame) return;
   const key = event.key.toLowerCase();
   if (key >= "1" && key <= "9") {
+    if (
+      latestGame.phase.type === "AwaitingExchangeSelection" &&
+      latestGame.phase.playerId === latestGame.youId
+    ) {
+      const index = Number(key) - 1;
+      const button = els.exchangePool.children[index];
+      if (button) button.click();
+      return;
+    }
     const choice = latestGame.legal[Number(key) - 1];
     if (choice) sendChoice(choice);
     return;
