@@ -189,6 +189,40 @@ export type ProjectedPhase =
     }
   | { type: "GameOver"; winnerId: string };
 
+export type BluffVia = "action" | "block";
+
+export type BluffOutcome = "stood" | "caught" | "proved";
+
+export type KeyBluff = {
+  turn: number;
+  playerId: string;
+  playerName: string;
+  claim: Character;
+  via: BluffVia;
+  actionType: ActionType;
+  heldClaim: boolean;
+  challengedById: string | null;
+  challengedByName: string | null;
+  outcome: BluffOutcome;
+  headline: string;
+};
+
+export type PostGameSeat = {
+  id: string;
+  name: string;
+  alive: boolean;
+  coins: number;
+  remaining: Character[];
+  lost: Character[];
+};
+
+export type PostGameReveal = {
+  winnerId: string;
+  winnerName: string;
+  seats: PostGameSeat[];
+  bluffs: KeyBluff[];
+};
+
 export type ProjectedGame = {
   youId: string;
   seed: number | null;
@@ -200,6 +234,8 @@ export type ProjectedGame = {
   events: GameEvent[];
   legal: LegalChoice[];
   twoPlayerStartingCoinRule: boolean;
+  /** Present only after the game ends. Hidden cards stay hidden until then. */
+  postGame: PostGameReveal | null;
 };
 
 export class GameError extends Error {

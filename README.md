@@ -1,6 +1,6 @@
 # Coup
 
-Online multiplayer Coup for 2–6 players. Text-first UI, authoritative server, deterministic seeded engine.
+Online multiplayer Coup for 2–6 players. First-person tabletop UI, authoritative server, deterministic seeded engine.
 
 ## Rules implemented
 
@@ -26,7 +26,7 @@ npm start
 
 Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo.
 
-Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends.
+Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends. After the last influence falls, **Unmask the Table** reveals every remaining hand, the key bluffs, and a one-click Rematch.
 
 ## Verify
 
