@@ -1,0 +1,20 @@
+---
+source: crates/coup-tui/tests/render.rs
+expression: "coup_tui::render_to_string(&app, 72, 16)"
+---
+┌ COUP ────────────────────────────────────────────────────────────────┐
+│                                                                      │
+│A table for bluff, challenge, and last influence.                     │
+│                                                                      │
+│  l  Local vs bots                                                    │
+│  o  Online room  (browser friends welcome)                           │
+│  ?  Help                                                             │
+│  q  Quit                                                             │
+│                                                                      │
+│Playing as Player                                                     │
+│                                                                      │
+│                                                                      │
+│                                                                      │
+│                                                                      │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
