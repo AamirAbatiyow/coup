@@ -42,6 +42,8 @@ type Snapshot = {
   }>;
   waitingOn: string[];
   winnerId: string | null;
+  turn: number;
+  windowId: number;
   log: string[];
   legal: Command[];
 };
@@ -131,7 +133,13 @@ function send(payload: unknown): void {
 }
 
 function sendCommand(command: Command): void {
-  send({ type: "command", commandId: crypto.randomUUID(), command });
+  send({
+    type: "command",
+    commandId: crypto.randomUUID(),
+    command,
+    windowId: snapshot?.windowId ?? 0,
+    turnId: snapshot?.turn ?? 0,
+  });
 }
 
 function remember(data: Record<string, string>): void {

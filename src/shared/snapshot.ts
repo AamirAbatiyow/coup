@@ -50,6 +50,7 @@ export type TableSnapshot = {
   winnerId: string | null;
   treasury: number;
   turn: number;
+  windowId: number;
   log: string[];
   legal: Command[];
 };
@@ -66,6 +67,7 @@ export type RoomView = {
   }>;
   game: GameState | null;
   log: string[];
+  windowId: number;
 };
 
 function namesOf(room: RoomView): Map<string, string> {
@@ -178,6 +180,7 @@ export function buildSnapshot(
     winnerId: game?.phase.kind === "gameOver" ? game.phase.winner : null,
     treasury: game?.treasury ?? 0,
     turn: game?.turn ?? 0,
+    windowId: room.windowId,
     log: room.log.length > 0 ? [...room.log] : ["Waiting in lobby."],
     legal:
       role === "player" && viewerId && game && isPlayerId(viewerId)
