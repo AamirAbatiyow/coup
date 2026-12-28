@@ -1,0 +1,15 @@
+[package]
+name = "coup-events"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic Coup event log, state folding, time-travel debugger, and minimal-repro exporter"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+
+[[bin]]
+name = "coup-events"
+path = "src/bin/coup-events.rs"
