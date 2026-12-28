@@ -1,0 +1,18 @@
+[package]
+name = "coup-stateright"
+version = "0.1.0"
+edition = "2021"
+description = "Stateright exhaustive model checker for the Coup multiplayer room actor protocol"
+publish = false
+
+[dependencies]
+stateright = "0.31.0"
+
+[profile.release]
+lto = false
+codegen-units = 16
+debug = false
+
+[[bin]]
+name = "check"
+path = "src/bin/check.rs"

@@ -1,0 +1,20 @@
+name: stateright
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  model-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formal/rust-stateright
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: formal/rust-stateright
+      - run: cargo test --release -- --nocapture
+      - run: cargo run --release --bin check -- all
