@@ -3,78 +3,129 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coup</title>
+    <title>Coup — Royal Court</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Connecting…</p>
-    </header>
+    <div class="walnut-table">
+      <div class="table-inlay">
+        <header class="court-header">
+          <img class="seal" src="/art/coup-seal.svg" alt="" width="56" height="56" />
+          <div class="court-titles">
+            <p class="eyebrow">A game of influence at court</p>
+            <h1>Coup</h1>
+            <p id="status" role="status" aria-live="polite">Connecting…</p>
+          </div>
+        </header>
 
-    <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
-        <p class="note">
-          Official 2-player rule: the starting player begins with 1 coin; the
-          other player begins with 2. Everyone else starts with 2 coins.
-        </p>
-        <label>
-          Display name
-          <input id="name" maxlength="20" autocomplete="nickname" />
-        </label>
-        <div class="row">
-          <button id="create" type="button">Create room</button>
-        </div>
-        <label>
-          Room code
-          <input id="room" maxlength="8" autocomplete="off" />
-        </label>
-        <div class="row">
-          <button id="join" type="button">Join room</button>
-        </div>
-        <p id="home-error" class="error" hidden></p>
-      </section>
+        <main>
+          <section id="home" class="parchment-panel home-panel">
+            <h2>The antechamber</h2>
+            <p class="lede">
+              Sit at the royal table. Hidden influence stays hidden. Bluff,
+              challenge, and outlast the court.
+            </p>
+            <p class="note">
+              Official 2-player rule: the starting player begins with 1 coin; the
+              other player begins with 2. Everyone else starts with 2 coins.
+            </p>
+            <div class="crest-row" aria-hidden="true">
+              <figure><img src="/art/duke.svg" alt="" /><figcaption>Duke</figcaption></figure>
+              <figure><img src="/art/assassin.svg" alt="" /><figcaption>Assassin</figcaption></figure>
+              <figure><img src="/art/captain.svg" alt="" /><figcaption>Captain</figcaption></figure>
+              <figure><img src="/art/ambassador.svg" alt="" /><figcaption>Ambassador</figcaption></figure>
+              <figure><img src="/art/contessa.svg" alt="" /><figcaption>Contessa</figcaption></figure>
+            </div>
+            <label>
+              Display name
+              <input id="name" maxlength="20" autocomplete="nickname" />
+            </label>
+            <div class="row">
+              <button id="create" type="button" class="btn-bronze">Create room</button>
+            </div>
+            <label>
+              Room code
+              <input id="room" maxlength="8" autocomplete="off" spellcheck="false" />
+            </label>
+            <div class="row">
+              <button id="join" type="button">Join room</button>
+            </div>
+            <p id="home-error" class="error" hidden></p>
+          </section>
 
-      <section id="lobby" hidden>
-        <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
-          Invite:
-          <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
-        </p>
-        <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
-        <div class="row" id="lobby-actions"></div>
-        <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
-      </section>
+          <section id="lobby" class="parchment-panel" hidden>
+            <p class="eyebrow">Chamber of seats</p>
+            <h2>Lobby <span id="lobby-code" class="room-code"></span></h2>
+            <p class="invite-line">
+              Invite:
+              <a id="invite" href="#"></a>
+              <button id="copy-invite" type="button">Copy link</button>
+            </p>
+            <p class="note" id="lobby-note"></p>
+            <ul id="seat-list" class="seat-roster"></ul>
+            <div class="row" id="lobby-actions"></div>
+            <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
+          </section>
 
-      <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
-        </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
-        <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
-          <button id="leave" type="button">Leave</button>
-        </div>
-        <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
-        </p>
-      </section>
-    </main>
+          <section id="game" hidden>
+            <div class="phase-banner parchment-panel">
+              <p class="eyebrow">The court is in session</p>
+              <h2 id="phase-header">Game</h2>
+              <p id="meta"></p>
+            </div>
+
+            <div class="chessboard" id="table-board">
+              <div class="board-center parchment-inset">
+                <p class="eyebrow">Court &amp; treasury</p>
+                <p id="center-stats" class="center-stats"></p>
+              </div>
+              <h3 class="visually-hidden">Players</h3>
+              <ul id="players" class="seat-ring"></ul>
+            </div>
+
+            <div class="hand-and-court">
+              <section class="parchment-panel hand-panel">
+                <h3>Your cards</h3>
+                <div id="your-cards" class="card-row"></div>
+              </section>
+
+              <section class="parchment-panel prompt-panel">
+                <h3>Actions</h3>
+                <div id="choices" class="choices"></div>
+                <div id="exchange" class="exchange-panel" hidden>
+                  <p>Choose cards to keep. Court draws are included.</p>
+                  <div id="exchange-pool" class="choices card-row"></div>
+                  <button id="exchange-confirm" type="button" class="btn-bronze">
+                    Confirm exchange
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <section class="ledger parchment-panel">
+              <h3>Court ledger</h3>
+              <ol id="feed"></ol>
+            </section>
+
+            <div class="row game-footer">
+              <button id="rematch" type="button" class="btn-bronze" hidden>Rematch</button>
+              <button id="leave" type="button">Leave table</button>
+            </div>
+            <p class="help">
+              Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
+              confirm exchange.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
 
     <script src="/app.js"></script>
   </body>

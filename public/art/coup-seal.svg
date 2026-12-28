@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="sealTitle sealDesc">
+  <title id="sealTitle">Coup royal seal</title>
+  <desc id="sealDesc">Circular court seal for the game of Coup.</desc>
+  <circle cx="64" cy="64" r="60" fill="#3b2414"/>
+  <circle cx="64" cy="64" r="54" fill="#b08d4a" stroke="#1a1008" stroke-width="2"/>
+  <circle cx="64" cy="64" r="46" fill="#f0e2c0" stroke="#7a5a28" stroke-width="2"/>
+  <g fill="none" stroke="#2a1a0c" stroke-width="2">
+    <path d="M64 28l8 18h20l-16 12 6 20-18-12-18 12 6-20-16-12h20z" fill="#2a1a0c" fill-opacity=".15"/>
+  </g>
+  <text x="64" y="96" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="16" letter-spacing="3" fill="#2a1a0c">COUP</text>
+</svg>

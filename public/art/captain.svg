@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="capTitle capDesc">
+  <title id="capTitle">Captain crest</title>
+  <desc id="capDesc">Engraved woodcut crest of crossed cutlasses over a ship wheel.</desc>
+  <g fill="none" stroke="#2a1a0c" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="64" cy="64" r="58" stroke-width="3"/>
+    <circle cx="64" cy="64" r="52" stroke-width="1.2"/>
+    <circle cx="64" cy="70" r="16" stroke-width="2"/>
+    <circle cx="64" cy="70" r="5" stroke-width="1.6"/>
+    <path d="M64 54v32M48 70h32M53 59l22 22M75 59L53 81" stroke-width="1.6"/>
+    <path d="M34 38l28 40" stroke-width="2.4"/>
+    <path d="M94 38L66 78" stroke-width="2.4"/>
+    <path d="M30 34l10 2-4 8z" fill="#2a1a0c" fill-opacity=".15" stroke-width="1.6"/>
+    <path d="M98 34l-10 2 4 8z" fill="#2a1a0c" fill-opacity=".15" stroke-width="1.6"/>
+    <path d="M58 78l-8 18M70 78l8 18" stroke-width="2"/>
+    <path d="M46 98h12M70 98h12" stroke-width="2"/>
+    <path d="M32 88h8M88 88h8M36 50h6M86 50h6" stroke-width="1"/>
+  </g>
+</svg>

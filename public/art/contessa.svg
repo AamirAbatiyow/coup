@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="conTitle conDesc">
+  <title id="conTitle">Contessa crest</title>
+  <desc id="conDesc">Engraved woodcut crest of a noble circlet above a protective fan.</desc>
+  <g fill="none" stroke="#2a1a0c" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="64" cy="64" r="58" stroke-width="3"/>
+    <circle cx="64" cy="64" r="52" stroke-width="1.2"/>
+    <path d="M40 42c8-12 16-16 24-16s16 4 24 16" stroke-width="2.2"/>
+    <path d="M44 42h40" stroke-width="1.8"/>
+    <circle cx="64" cy="28" r="3" fill="#2a1a0c"/>
+    <circle cx="50" cy="34" r="2.2" fill="#2a1a0c"/>
+    <circle cx="78" cy="34" r="2.2" fill="#2a1a0c"/>
+    <path d="M64 50v46" stroke-width="2"/>
+    <path d="M64 52c-18 6-28 20-30 40" stroke-width="1.8"/>
+    <path d="M64 52c18 6 28 20 30 40" stroke-width="1.8"/>
+    <path d="M64 56c-12 8-18 20-20 36M64 56c12 8 18 20 20 36" stroke-width="1.3"/>
+    <path d="M64 60c-6 10-10 22-10 32M64 60c6 10 10 22 10 32" stroke-width="1.2"/>
+    <path d="M34 96h60" stroke-width="1.6"/>
+    <path d="M32 48h8M88 48h8" stroke-width="1"/>
+  </g>
+</svg>
