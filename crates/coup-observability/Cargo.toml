@@ -1,0 +1,38 @@
+[package]
+name = "coup-observability"
+description = "Production logging, health, metrics, drain, and room snapshot persistence for Coup"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+name = "coup_observability"
+path = "src/lib.rs"
+
+[[bin]]
+name = "coup-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+futures-util.workspace = true
+parking_lot.workspace = true
+prometheus.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+tokio-tungstenite = "0.24"
+http-body-util = "0.1"
+tower = { workspace = true, features = ["util"] }

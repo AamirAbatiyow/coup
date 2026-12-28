@@ -1,0 +1,28 @@
+services:
+  coup:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    image: coup:local
+    ports:
+      - "8080:8080"
+    environment:
+      COUP_BIND: 0.0.0.0:8080
+      COUP_SNAPSHOT_STORE: sqlite
+      COUP_SNAPSHOT_PATH: /data/rooms.db
+      COUP_DRAIN_TIMEOUT_SECS: "20"
+      COUP_LOG_FORMAT: json
+      RUST_LOG: info
+    volumes:
+      - coup-data:/data
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "/coup-server", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  coup-data:
