@@ -220,7 +220,7 @@ function renderLobby() {
   leave.textContent = "Leave";
   leave.addEventListener("click", () => send({ type: "leave" }));
   els.lobbyActions.append(leave);
-  els.status.textContent = `Lobby ${lobby.room}`;
+    els.status.textContent = "Connected";
 }
 
 function renderGame() {
@@ -260,7 +260,7 @@ function renderGame() {
   );
   els.feed.scrollTop = els.feed.scrollHeight;
   els.rematch.hidden = game.phase.type !== "GameOver";
-  els.status.textContent = phaseText(game);
+  els.status.textContent = "Connected";
 }
 
 function renderChoices(game) {

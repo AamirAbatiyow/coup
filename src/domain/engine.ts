@@ -871,7 +871,10 @@ export function createGame(options: {
     );
   }
   for (const player of seated) {
-    pushEvent(state, `${player.name} starts with ${player.coins} coins.`);
+    pushEvent(
+      state,
+      `${player.name} starts with ${player.coins} coin${player.coins === 1 ? "" : "s"}.`,
+    );
   }
   pushEvent(state, `${seated[0]!.name}'s turn.`);
   return state;
