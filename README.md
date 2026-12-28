@@ -1,6 +1,6 @@
 # Coup
 
-Online multiplayer Coup for 2–6 players. Text-first UI, authoritative server, deterministic seeded engine.
+Online multiplayer Coup for 2–6 players. Authoritative server, deterministic seeded engine, and a tabletop UI.
 
 ## Rules implemented
 

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260" role="img" aria-labelledby="treasuryWellTitle treasuryWellDesc">
+  <title id="treasuryWellTitle">Treasury well</title>
+  <desc id="treasuryWellDesc">A candlelit brass bowl holding gold coins, used as the treasury well at the center of a Coup table.</desc>
+  <defs>
+    <radialGradient id="twCandle" cx="34%" cy="18%" r="70%">
+      <stop offset="0%" stop-color="#ffe6b0" stop-opacity="0.5"/>
+      <stop offset="48%" stop-color="#c9893a" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1a080c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="twBrassRim" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#f6e2a4"/>
+      <stop offset="22%" stop-color="#d4b15a"/>
+      <stop offset="55%" stop-color="#9a742c"/>
+      <stop offset="82%" stop-color="#c49a45"/>
+      <stop offset="100%" stop-color="#6a4e1c"/>
+    </linearGradient>
+    <linearGradient id="twBrassBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c49a45"/>
+      <stop offset="35%" stop-color="#8a6828"/>
+      <stop offset="100%" stop-color="#4a3414"/>
+    </linearGradient>
+    <radialGradient id="twWell" cx="42%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#5a1424"/>
+      <stop offset="55%" stop-color="#2e0a14"/>
+      <stop offset="100%" stop-color="#16060c"/>
+    </radialGradient>
+    <linearGradient id="twCoin" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#f6e2a4"/>
+      <stop offset="40%" stop-color="#d4b15a"/>
+      <stop offset="100%" stop-color="#8a6828"/>
+    </linearGradient>
+    <linearGradient id="twCoinEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ead089"/>
+      <stop offset="100%" stop-color="#6a4e1c"/>
+    </linearGradient>
+    <radialGradient id="twCoinFace" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f8e8b4"/>
+      <stop offset="55%" stop-color="#d4b15a"/>
+      <stop offset="100%" stop-color="#9a742c"/>
+    </radialGradient>
+    <filter id="twSoftShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#0a0406" flood-opacity="0.55"/>
+    </filter>
+    <filter id="twGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="twInnerClip">
+      <ellipse cx="170" cy="118" rx="108" ry="52"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="128" cy="54" rx="130" ry="62" fill="url(#twCandle)" filter="url(#twGlow)"/>
+  <ellipse cx="172" cy="214" rx="118" ry="20" fill="#0a0406" opacity="0.48"/>
+  <ellipse cx="170" cy="208" rx="96" ry="14" fill="#1a080c" opacity="0.32"/>
+
+  <g filter="url(#twSoftShadow)">
+    <!-- bowl foot -->
+    <ellipse cx="170" cy="196" rx="52" ry="12" fill="#5a4018"/>
+    <ellipse cx="170" cy="192" rx="48" ry="10" fill="url(#twBrassRim)"/>
+    <path d="M122 188 Q170 214 218 188 L210 176 Q170 196 130 176 Z" fill="url(#twBrassBody)"/>
+
+    <!-- outer body -->
+    <path d="M46 118 Q48 176 170 198 Q292 176 294 118 L286 118 Q282 168 170 188 Q58 168 54 118 Z" fill="url(#twBrassBody)"/>
+    <ellipse cx="170" cy="118" rx="124" ry="62" fill="url(#twBrassRim)"/>
+
+    <!-- inner well -->
+    <ellipse cx="170" cy="120" rx="108" ry="52" fill="url(#twWell)"/>
+    <ellipse cx="170" cy="116" rx="108" ry="50" fill="none" stroke="#3a0c1a" stroke-width="3" opacity="0.55"/>
+
+    <!-- inner rim highlight -->
+    <ellipse cx="170" cy="118" rx="116" ry="56" fill="none" stroke="#f3dc9a" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M62 104 Q96 78 170 74 Q214 76 248 92" fill="none" stroke="#ffe6b0" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- engraved brass band -->
+    <ellipse cx="170" cy="118" rx="124" ry="62" fill="none" stroke="#6a4e1c" stroke-width="1.2" opacity="0.55"/>
+    <g fill="#6a4e1c" opacity="0.45">
+      <circle cx="58" cy="118" r="1.6"/>
+      <circle cx="78" cy="86" r="1.4"/>
+      <circle cx="112" cy="66" r="1.4"/>
+      <circle cx="170" cy="58" r="1.6"/>
+      <circle cx="228" cy="66" r="1.4"/>
+      <circle cx="262" cy="86" r="1.4"/>
+      <circle cx="282" cy="118" r="1.6"/>
+      <circle cx="262" cy="150" r="1.4"/>
+      <circle cx="228" cy="170" r="1.4"/>
+      <circle cx="170" cy="178" r="1.6"/>
+      <circle cx="112" cy="170" r="1.4"/>
+      <circle cx="78" cy="150" r="1.4"/>
+    </g>
+
+    <!-- coins in the well -->
+    <g clip-path="url(#twInnerClip)">
+      <!-- lower pile -->
+      <g transform="translate(118 128)">
+        <ellipse cx="0" cy="6" rx="22" ry="9" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="2" rx="22" ry="9" fill="url(#twCoinFace)"/>
+        <ellipse cx="0" cy="2" rx="14" ry="5.4" fill="none" stroke="#8a6828" stroke-width="0.8" opacity="0.55"/>
+      </g>
+      <g transform="translate(168 136)">
+        <ellipse cx="0" cy="6" rx="24" ry="9.5" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="2" rx="24" ry="9.5" fill="url(#twCoinFace)"/>
+        <ellipse cx="0" cy="2" rx="15" ry="5.6" fill="none" stroke="#8a6828" stroke-width="0.8" opacity="0.55"/>
+      </g>
+      <g transform="translate(214 126)">
+        <ellipse cx="0" cy="6" rx="21" ry="8.5" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="2" rx="21" ry="8.5" fill="url(#twCoinFace)"/>
+        <ellipse cx="0" cy="2" rx="13" ry="5" fill="none" stroke="#8a6828" stroke-width="0.8" opacity="0.55"/>
+      </g>
+      <g transform="translate(142 114)">
+        <ellipse cx="0" cy="6" rx="23" ry="9" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="2" rx="23" ry="9" fill="url(#twCoinFace)"/>
+        <circle cx="0" cy="2" r="4.2" fill="none" stroke="#7a5a22" stroke-width="1"/>
+        <path d="M-2.2 2 L0 -1.4 L2.2 2 L0 5.2 Z" fill="#8a6828" opacity="0.7"/>
+      </g>
+      <g transform="translate(192 112)">
+        <ellipse cx="0" cy="6" rx="22" ry="8.8" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="2" rx="22" ry="8.8" fill="url(#twCoinFace)"/>
+        <circle cx="0" cy="2" r="4" fill="none" stroke="#7a5a22" stroke-width="1"/>
+      </g>
+      <!-- top coins catching candlelight -->
+      <g transform="translate(164 98)">
+        <ellipse cx="0" cy="6.5" rx="25" ry="10" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="2" rx="25" ry="10" fill="url(#twCoinFace)"/>
+        <ellipse cx="-6" cy="-1" rx="8" ry="3.2" fill="#ffe6b0" opacity="0.35"/>
+        <circle cx="0" cy="2" r="5" fill="none" stroke="#7a5a22" stroke-width="1.1"/>
+        <path d="M-3.2 -1.2 L0 -5 L3.2 -1.2 L2 3.6 L-2 3.6 Z" fill="#8a6828" opacity="0.55"/>
+      </g>
+      <g transform="translate(206 100) rotate(-12)">
+        <ellipse cx="0" cy="5.5" rx="18" ry="7.4" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="1.5" rx="18" ry="7.4" fill="url(#twCoinFace)"/>
+        <ellipse cx="-4" cy="-0.5" rx="6" ry="2.2" fill="#ffe6b0" opacity="0.3"/>
+      </g>
+      <g transform="translate(128 102) rotate(16)">
+        <ellipse cx="0" cy="5.5" rx="17" ry="7" fill="url(#twCoinEdge)"/>
+        <ellipse cx="0" cy="1.5" rx="17" ry="7" fill="url(#twCoinFace)"/>
+      </g>
+    </g>
+
+    <!-- two coins resting on the rim -->
+    <g transform="translate(78 96) rotate(-22)">
+      <ellipse cx="0" cy="5" rx="16" ry="6.6" fill="url(#twCoinEdge)"/>
+      <ellipse cx="0" cy="1.4" rx="16" ry="6.6" fill="url(#twCoinFace)"/>
+      <ellipse cx="-4" cy="-0.4" rx="5" ry="1.8" fill="#ffe6b0" opacity="0.32"/>
+    </g>
+    <g transform="translate(258 132) rotate(18)">
+      <ellipse cx="0" cy="5" rx="15" ry="6.2" fill="url(#twCoinEdge)"/>
+      <ellipse cx="0" cy="1.4" rx="15" ry="6.2" fill="url(#twCoinFace)"/>
+    </g>
+
+    <!-- outer lip specular -->
+    <path d="M58 100 Q92 70 168 66" fill="none" stroke="#fff3cc" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

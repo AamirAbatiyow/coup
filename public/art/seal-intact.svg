@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="seal-intact-title seal-intact-desc">
+  <title id="seal-intact-title">Intact influence seal</title>
+  <desc id="seal-intact-desc">A living face-down influence token: burgundy wax with a brass crown stamp.</desc>
+  <defs>
+    <radialGradient id="si-wax" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#c45a62"/>
+      <stop offset="28%" stop-color="#9a2d3a"/>
+      <stop offset="62%" stop-color="#6e1a26"/>
+      <stop offset="100%" stop-color="#3d0c14"/>
+    </radialGradient>
+    <radialGradient id="si-well" cx="42%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#8a2432"/>
+      <stop offset="55%" stop-color="#5c1420"/>
+      <stop offset="100%" stop-color="#2f0a10"/>
+    </radialGradient>
+    <linearGradient id="si-brass" x1="18%" y1="12%" x2="82%" y2="90%">
+      <stop offset="0%" stop-color="#f0d78a"/>
+      <stop offset="32%" stop-color="#c9a24a"/>
+      <stop offset="68%" stop-color="#8a6420"/>
+      <stop offset="100%" stop-color="#5c4010"/>
+    </linearGradient>
+    <linearGradient id="si-brass-rim" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f6e4a8"/>
+      <stop offset="50%" stop-color="#b8923a"/>
+      <stop offset="100%" stop-color="#6a4c14"/>
+    </linearGradient>
+    <radialGradient id="si-spec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c4c0" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#c45a62" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#c45a62" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="si-shadow" x="-20%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="0.4" dy="1.6" stdDeviation="1.3" flood-color="#1a0608" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- contact shadow -->
+  <ellipse cx="32.4" cy="57.2" rx="18.5" ry="3.2" fill="#2a0c10" opacity="0.28"/>
+
+  <g filter="url(#si-shadow)">
+    <!-- irregular poured-wax blob -->
+    <path fill="url(#si-wax)" d="
+      M31.2 6.4
+      C38.6 5.6 46.8 8.2 51.6 13.4
+      C56.8 18.8 58.6 24.6 57.8 30.2
+      C59.2 34.8 58.4 41.6 54.6 47.2
+      C51.2 52.2 45.4 56.4 38.6 57.6
+      C33.8 58.6 27.2 58.2 21.8 55.8
+      C15.4 53.0 10.2 47.6 8.2 41.2
+      C6.4 35.4 6.8 28.6 9.4 23.2
+      C11.6 18.4 15.8 13.6 21.2 10.4
+      C24.6 8.2 27.8 6.8 31.2 6.4
+      Z"/>
+    <!-- wax drip, lower-right -->
+    <path fill="#5a1420" d="M50.8 46.6 C53.4 48.8 54.6 52.2 53.2 55.4 C51.6 53.6 50.2 50.4 50.8 46.6 Z"/>
+    <path fill="#7a2230" d="M51.4 47.4 C53.2 49.4 53.8 51.8 52.8 54.2 C51.8 52.4 51.2 50.0 51.4 47.4 Z" opacity="0.7"/>
+
+    <!-- raised rim -->
+    <path fill="none" stroke="#3a0c12" stroke-width="1.6" opacity="0.55" d="
+      M31.2 8.2
+      C37.8 7.6 45.2 10.0 49.6 14.6
+      C54.2 19.4 55.8 24.6 55.2 29.8
+      C56.4 33.8 55.6 40.0 52.4 44.8
+      C49.4 49.2 44.2 52.8 38.2 53.8
+      C33.8 54.6 28.0 54.2 23.2 52.2
+      C17.6 49.8 13.0 45.0 11.4 39.4
+      C9.8 34.2 10.2 28.2 12.4 23.4
+      C14.4 19.2 18.0 15.0 22.8 12.2
+      C25.6 10.4 28.4 8.6 31.2 8.2
+      Z"/>
+    <path fill="none" stroke="#d07074" stroke-width="0.7" opacity="0.35" d="
+      M28.4 9.6
+      C34.6 8.4 42.4 10.4 47.2 14.8
+      C51.4 18.8 53.4 23.6 53.0 28.4"/>
+
+    <!-- stamp well -->
+    <ellipse cx="32" cy="31.6" rx="16.4" ry="15.8" fill="url(#si-well)"/>
+    <ellipse cx="32" cy="31.6" rx="16.4" ry="15.8" fill="none" stroke="#2a080c" stroke-width="1.1" opacity="0.55"/>
+    <ellipse cx="32" cy="31.2" rx="15.2" ry="14.6" fill="none" stroke="#a84850" stroke-width="0.55" opacity="0.28"/>
+
+    <!-- brass ring -->
+    <ellipse cx="32" cy="31.6" rx="13.2" ry="12.6" fill="none" stroke="url(#si-brass-rim)" stroke-width="1.7"/>
+    <ellipse cx="32" cy="31.6" rx="11.6" ry="11.1" fill="none" stroke="#4a3010" stroke-width="0.45" opacity="0.55"/>
+
+    <!-- crown stamp: three points, readable at 28px -->
+    <g fill="url(#si-brass)" stroke="#5a3c10" stroke-width="0.35" stroke-linejoin="round">
+      <path d="M22.6 36.8 L22.6 34.2 L26.4 29.4 L29.2 33.6 L32 26.2 L34.8 33.6 L37.6 29.4 L41.4 34.2 L41.4 36.8 Z"/>
+      <rect x="22.2" y="36.6" width="19.6" height="2.4" rx="0.4"/>
+      <circle cx="26.4" cy="28.6" r="1.15"/>
+      <circle cx="32" cy="25.4" r="1.25"/>
+      <circle cx="37.6" cy="28.6" r="1.15"/>
+    </g>
+    <!-- stamp highlight -->
+    <path fill="#f4e0a0" opacity="0.45" d="M23.4 35.0 L26.4 30.4 L27.2 31.6 L24.6 35.4 Z"/>
+    <path fill="#f4e0a0" opacity="0.4" d="M31.2 27.4 L32 26.6 L32.6 27.6 L31.8 28.4 Z"/>
+
+    <!-- wax sheen -->
+    <ellipse cx="24.6" cy="20.8" rx="8.4" ry="5.2" fill="url(#si-spec)" transform="rotate(-28 24.6 20.8)"/>
+    <ellipse cx="22.8" cy="18.6" rx="3.2" ry="1.6" fill="#f6d8d4" opacity="0.42" transform="rotate(-32 22.8 18.6)"/>
+  </g>
+</svg>

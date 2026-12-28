@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="coupMarkTitle coupMarkDesc">
+  <title id="coupMarkTitle">Coup seal</title>
+  <desc id="coupMarkDesc">A burgundy wax seal with a brass crown, court mask, and downward dagger.</desc>
+  <defs>
+    <radialGradient id="wax" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#7A2436"/>
+      <stop offset="48%" stop-color="#4A1020"/>
+      <stop offset="100%" stop-color="#1C060C"/>
+    </radialGradient>
+    <radialGradient id="waxInner" cx="42%" cy="36%" r="68%">
+      <stop offset="0%" stop-color="#5C1828"/>
+      <stop offset="100%" stop-color="#2A0A12"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E2A8"/>
+      <stop offset="28%" stop-color="#C9A24A"/>
+      <stop offset="55%" stop-color="#8A6A22"/>
+      <stop offset="78%" stop-color="#E0C36A"/>
+      <stop offset="100%" stop-color="#6E5218"/>
+    </linearGradient>
+    <linearGradient id="brassVert" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E7B0"/>
+      <stop offset="40%" stop-color="#C4A04A"/>
+      <stop offset="100%" stop-color="#7A5A1C"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A6A22"/>
+      <stop offset="42%" stop-color="#F0DC96"/>
+      <stop offset="58%" stop-color="#D4B45A"/>
+      <stop offset="100%" stop-color="#6E5218"/>
+    </linearGradient>
+    <filter id="sealShadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0A0204" flood-opacity="0.55"/>
+    </filter>
+    <filter id="brassGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#2A1408" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#sealShadow)">
+    <circle cx="256" cy="256" r="232" fill="url(#wax)"/>
+    <circle cx="256" cy="256" r="232" fill="none" stroke="url(#brass)" stroke-width="10"/>
+    <circle cx="256" cy="256" r="214" fill="none" stroke="#3A0C16" stroke-width="8"/>
+    <circle cx="256" cy="256" r="206" fill="url(#waxInner)" stroke="url(#brassVert)" stroke-width="3.5"/>
+  </g>
+
+  <!-- Wax-seal beads -->
+  <g fill="url(#brass)">
+    <circle cx="256" cy="34" r="5.2"/>
+    <circle cx="318" cy="42" r="4.4"/>
+    <circle cx="372" cy="68" r="4.4"/>
+    <circle cx="414" cy="110" r="4.4"/>
+    <circle cx="440" cy="164" r="4.4"/>
+    <circle cx="448" cy="224" r="4.4"/>
+    <circle cx="440" cy="284" r="4.4"/>
+    <circle cx="414" cy="338" r="4.4"/>
+    <circle cx="372" cy="380" r="4.4"/>
+    <circle cx="318" cy="406" r="4.4"/>
+    <circle cx="256" cy="414" r="5.2"/>
+    <circle cx="194" cy="406" r="4.4"/>
+    <circle cx="140" cy="380" r="4.4"/>
+    <circle cx="98" cy="338" r="4.4"/>
+    <circle cx="72" cy="284" r="4.4"/>
+    <circle cx="64" cy="224" r="4.4"/>
+    <circle cx="72" cy="164" r="4.4"/>
+    <circle cx="98" cy="110" r="4.4"/>
+    <circle cx="140" cy="68" r="4.4"/>
+    <circle cx="194" cy="42" r="4.4"/>
+  </g>
+
+  <g filter="url(#brassGlow)">
+    <!-- Crown -->
+    <path fill="url(#brassVert)" d="M176 168 L198 112 L226 150 L256 96 L286 150 L314 112 L336 168 Z"/>
+    <rect x="172" y="164" width="168" height="16" rx="2" fill="url(#brass)"/>
+    <circle cx="198" cy="112" r="7" fill="#F3E2A8"/>
+    <circle cx="256" cy="96" r="8.5" fill="#F6E7B0"/>
+    <circle cx="314" cy="112" r="7" fill="#F3E2A8"/>
+    <circle cx="214" cy="172" r="3.2" fill="#3A0C16"/>
+    <circle cx="256" cy="172" r="3.2" fill="#3A0C16"/>
+    <circle cx="298" cy="172" r="3.2" fill="#3A0C16"/>
+
+    <!-- Court mask -->
+    <path fill="#2A0A12" stroke="url(#brass)" stroke-width="5"
+          d="M148 248
+             C148 214 176 196 214 196
+             C232 196 244 204 256 214
+             C268 204 280 196 298 196
+             C336 196 364 214 364 248
+             C364 292 332 322 298 328
+             C280 332 268 324 256 316
+             C244 324 232 332 214 328
+             C180 322 148 292 148 248 Z"/>
+    <path fill="#1A060C" d="M176 246 C176 232 196 224 214 224 C232 224 244 234 244 246 C244 258 230 266 214 266 C196 266 176 258 176 246 Z"/>
+    <path fill="#1A060C" d="M268 246 C268 234 280 224 298 224 C316 224 336 232 336 246 C336 258 316 266 298 266 C282 266 268 258 268 246 Z"/>
+    <path fill="none" stroke="#C9A24A" stroke-width="2.2" opacity="0.85"
+          d="M168 248 C168 222 188 208 214 208"/>
+    <path fill="none" stroke="#C9A24A" stroke-width="2.2" opacity="0.85"
+          d="M344 248 C344 222 324 208 298 208"/>
+    <path fill="none" stroke="url(#brassVert)" stroke-width="2.4"
+          d="M256 214 L256 248"/>
+
+    <!-- Dagger: pommel, grip, guard, blade -->
+    <circle cx="256" cy="188" r="9" fill="url(#brass)"/>
+    <rect x="249" y="196" width="14" height="28" rx="2" fill="url(#brassVert)"/>
+    <path fill="url(#brass)" d="M214 224 L298 224 L292 236 L220 236 Z"/>
+    <path fill="url(#blade)" d="M246 236 L266 236 L260 392 L256 408 L252 392 Z"/>
+    <path fill="#F6E7B0" opacity="0.45" d="M254 240 L258 240 L256.5 386 L256 392 Z"/>
+  </g>
+
+  <!-- Inner motto ring ticks -->
+  <g stroke="#C9A24A" stroke-width="1.4" opacity="0.55">
+    <line x1="256" y1="58" x2="256" y2="70"/>
+    <line x1="454" y1="256" x2="442" y2="256"/>
+    <line x1="256" y1="454" x2="256" y2="442"/>
+    <line x1="58" y1="256" x2="70" y2="256"/>
+  </g>
+</svg>

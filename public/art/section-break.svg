@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 36" width="280" height="36" fill="none" role="img" aria-hidden="true">
+  <g stroke="#C4A35A" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 18h92" stroke-width="1.05"/>
+    <path d="M180 18h92" stroke-width="1.05"/>
+    <path d="M16 15.2h78M186 15.2h78" stroke="#E8D08A" stroke-width="0.45"/>
+    <path d="M16 20.8h78M186 20.8h78" stroke="#8B6B2E" stroke-width="0.45"/>
+    <path d="M100 18c-6 0-10-4-10-8.2 0-4.4 5.2-7 8.8-4.4 2.8 2 2 6.2-1 7" stroke-width="1"/>
+    <path d="M100 18c-6 0-10 4-10 8.2 0 4.4 5.2 7 8.8 4.4 2.8-2 2-6.2-1-7" stroke-width="1"/>
+    <path d="M180 18c6 0 10-4 10-8.2 0-4.4-5.2-7-8.8-4.4-2.8 2-2 6.2 1 7" stroke-width="1"/>
+    <path d="M180 18c6 0 10 4 10 8.2 0 4.4-5.2 7-8.8 4.4-2.8-2-2-6.2 1-7" stroke-width="1"/>
+    <path d="M118 18h12M150 18h12" stroke-width="0.9"/>
+    <path d="M140 8.5l9.5 9.5-9.5 9.5-9.5-9.5z" stroke-width="1.15"/>
+    <path d="M140 12.2l5.8 5.8-5.8 5.8-5.8-5.8z" stroke="#E8D08A" stroke-width="0.55"/>
+    <circle cx="140" cy="18" r="1.2" fill="#C4A35A" stroke="none"/>
+    <circle cx="108" cy="18" r="0.9" fill="#8B6B2E" stroke="none"/>
+    <circle cx="172" cy="18" r="0.9" fill="#8B6B2E" stroke="none"/>
+  </g>
+</svg>

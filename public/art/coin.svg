@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="coinTitle coinDesc">
+  <title id="coinTitle">Brass coin</title>
+  <desc id="coinDesc">A burnished brass treasury coin with a milled rim and a Renaissance crown seal.</desc>
+  <defs>
+    <radialGradient id="coinFace" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f6e7a4"/>
+      <stop offset="28%" stop-color="#e0c15a"/>
+      <stop offset="58%" stop-color="#c49a2e"/>
+      <stop offset="82%" stop-color="#8d6a18"/>
+      <stop offset="100%" stop-color="#5c4310"/>
+    </radialGradient>
+    <linearGradient id="coinRim" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3dc8a"/>
+      <stop offset="35%" stop-color="#d4ae3c"/>
+      <stop offset="70%" stop-color="#9a7420"/>
+      <stop offset="100%" stop-color="#4a340c"/>
+    </linearGradient>
+    <linearGradient id="coinBevel" x1="14" y1="10" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.85"/>
+      <stop offset="42%" stop-color="#e8c85a" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#3a2808" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="coinWell" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#d8b44a"/>
+      <stop offset="70%" stop-color="#b08928"/>
+      <stop offset="100%" stop-color="#6e5014"/>
+    </radialGradient>
+    <linearGradient id="coinCrown" x1="24" y1="16" x2="24" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff1b0"/>
+      <stop offset="55%" stop-color="#e2c25a"/>
+      <stop offset="100%" stop-color="#7a5814"/>
+    </linearGradient>
+    <filter id="coinSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.1" stdDeviation="0.7" flood-color="#2a0c12" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#coinSoft)">
+    <circle cx="24" cy="24" r="21.4" fill="url(#coinRim)"/>
+    <circle cx="24" cy="24" r="21.4" fill="none" stroke="#3a2808" stroke-width="0.7" opacity="0.55"/>
+
+    <!-- milled rim -->
+    <g fill="none" stroke="#5a4010" stroke-width="0.55" opacity="0.55">
+      <path d="M24 3.1v2.1M24 42.8v2.1M3.1 24h2.1M42.8 24h2.1"/>
+      <path d="M10.2 6.4l1.1 1.8M36.7 39.8l1.1 1.8M6.4 37.8l1.8-1.1M39.8 11.3l1.8-1.1"/>
+      <path d="M6.4 10.2l1.8 1.1M39.8 36.7l1.8 1.1M10.2 41.6l1.1-1.8M36.7 8.2l1.1-1.8"/>
+      <path d="M16.4 3.9l.6 2M31 42.1l.6 2M3.9 31.6l2-.6M42.1 17l2-.6"/>
+      <path d="M3.9 16.4l2 .6M42.1 31l2 .6M16.4 44.1l.6-2M31 5.9l.6-2"/>
+    </g>
+    <g fill="none" stroke="#f0d878" stroke-width="0.4" opacity="0.45">
+      <path d="M24 3.4v1.6M24 43v1.6M3.4 24h1.6M43 24h1.6"/>
+    </g>
+
+    <circle cx="24" cy="24" r="18.2" fill="url(#coinFace)"/>
+    <circle cx="24" cy="24" r="18.2" fill="url(#coinBevel)"/>
+    <circle cx="24" cy="24" r="15.4" fill="url(#coinWell)"/>
+    <circle cx="24" cy="24" r="15.4" fill="none" stroke="#f0d878" stroke-width="0.55" opacity="0.55"/>
+    <circle cx="24" cy="24" r="14.5" fill="none" stroke="#5a4010" stroke-width="0.7" opacity="0.5"/>
+
+    <!-- inner legend ring -->
+    <circle cx="24" cy="24" r="12.6" fill="none" stroke="#6a4c12" stroke-width="0.45" stroke-dasharray="1.1 1.35" opacity="0.7"/>
+
+    <!-- Renaissance crown seal -->
+    <g fill="url(#coinCrown)" stroke="#5a3e0c" stroke-width="0.45" stroke-linejoin="round">
+      <path d="M15.6 28.6h16.8l-1.1 2.5H16.7z"/>
+      <path d="M16.4 28.6l1.7-7.4 3.3 4.1L24 17.2l2.6 8.1 3.3-4.1 1.7 7.4z"/>
+      <circle cx="18.1" cy="20.6" r="1.05"/>
+      <circle cx="24" cy="16.6" r="1.15"/>
+      <circle cx="29.9" cy="20.6" r="1.05"/>
+    </g>
+    <path d="M17.4 29.5h13.2" fill="none" stroke="#fff4c4" stroke-width="0.45" opacity="0.55"/>
+
+    <!-- burnish highlight -->
+    <ellipse cx="18.2" cy="16.4" rx="6.4" ry="3.4" fill="#fff6cc" opacity="0.28" transform="rotate(-28 18.2 16.4)"/>
+    <path d="M12.8 20.5c2.4-5.2 8.2-8.4 14.4-7.6" fill="none" stroke="#fff8d8" stroke-width="1.1" stroke-linecap="round" opacity="0.28"/>
+  </g>
+</svg>

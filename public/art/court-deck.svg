@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" width="280" height="360" role="img" aria-labelledby="courtDeckTitle courtDeckDesc">
+  <title id="courtDeckTitle">Court deck</title>
+  <desc id="courtDeckDesc">A stacked face-down Court deck of dark burgundy cards with brass filigree, resting on a candlelit table.</desc>
+  <defs>
+    <radialGradient id="cdCandle" cx="38%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#ffe6b0" stop-opacity="0.55"/>
+      <stop offset="42%" stop-color="#c9893a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1a080c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cdCardFace" x1="18%" y1="8%" x2="86%" y2="94%">
+      <stop offset="0%" stop-color="#7a1c32"/>
+      <stop offset="38%" stop-color="#4e1020"/>
+      <stop offset="100%" stop-color="#2a0812"/>
+    </linearGradient>
+    <linearGradient id="cdCardEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0e2c4"/>
+      <stop offset="55%" stop-color="#d4c09a"/>
+      <stop offset="100%" stop-color="#b89a70"/>
+    </linearGradient>
+    <linearGradient id="cdBrass" x1="12%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f3dc9a"/>
+      <stop offset="28%" stop-color="#d4b15a"/>
+      <stop offset="62%" stop-color="#9a742c"/>
+      <stop offset="100%" stop-color="#6a4e1c"/>
+    </linearGradient>
+    <linearGradient id="cdBrassSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ead089"/>
+      <stop offset="50%" stop-color="#c49a45"/>
+      <stop offset="100%" stop-color="#7a5a22"/>
+    </linearGradient>
+    <radialGradient id="cdSeal" cx="42%" cy="36%" r="64%">
+      <stop offset="0%" stop-color="#6b1830"/>
+      <stop offset="70%" stop-color="#3a0c1a"/>
+      <stop offset="100%" stop-color="#220810"/>
+    </radialGradient>
+    <linearGradient id="cdStackShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a080c" stop-opacity="0.35"/>
+      <stop offset="18%" stop-color="#1a080c" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#1a080c" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1a080c" stop-opacity="0.42"/>
+    </linearGradient>
+    <pattern id="cdLattice" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M7 0.6 L13.4 7 L7 13.4 L0.6 7 Z" fill="none" stroke="#d4b15a" stroke-opacity="0.2" stroke-width="0.55"/>
+      <circle cx="7" cy="7" r="0.7" fill="#d4b15a" fill-opacity="0.18"/>
+    </pattern>
+    <filter id="cdSoftShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0a0406" flood-opacity="0.55"/>
+    </filter>
+    <filter id="cdGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="cdTopClip">
+      <rect x="62" y="46" width="148" height="208" rx="10" ry="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- candle wash and table contact shadow -->
+  <ellipse cx="148" cy="78" rx="118" ry="70" fill="url(#cdCandle)" filter="url(#cdGlow)"/>
+  <ellipse cx="142" cy="292" rx="86" ry="18" fill="#0a0406" opacity="0.45"/>
+  <ellipse cx="146" cy="286" rx="70" ry="12" fill="#1a080c" opacity="0.35"/>
+
+  <g filter="url(#cdSoftShadow)">
+    <!-- stacked card bodies, back to front -->
+    <g>
+      <rect x="70" y="78" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="68.5" y="74" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="67" y="70" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="65.5" y="66" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="64" y="62" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="63.2" y="58" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="62.6" y="54" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+      <rect x="62.2" y="50" width="148" height="208" rx="10" fill="url(#cdCardEdge)"/>
+    </g>
+
+    <!-- visible deck thickness along the right and bottom -->
+    <path d="M210 56 L218 64 L218 262 Q218 272 208 272 L200 264 L200 56 Z" fill="#cbb892"/>
+    <path d="M70 254 L78 262 L208 262 L200 254 Z" fill="#b89a70"/>
+    <g stroke="#a88860" stroke-width="0.45" opacity="0.7">
+      <path d="M211 62 L217 68"/>
+      <path d="M211 70 L217 76"/>
+      <path d="M211 78 L217 84"/>
+      <path d="M211 86 L217 92"/>
+      <path d="M211 94 L217 100"/>
+      <path d="M211 102 L217 108"/>
+      <path d="M211 110 L217 116"/>
+      <path d="M211 118 L217 124"/>
+      <path d="M211 126 L217 132"/>
+      <path d="M211 134 L217 140"/>
+      <path d="M211 142 L217 148"/>
+      <path d="M211 150 L217 156"/>
+      <path d="M211 158 L217 164"/>
+      <path d="M211 166 L217 172"/>
+      <path d="M211 174 L217 180"/>
+      <path d="M211 182 L217 188"/>
+      <path d="M211 190 L217 196"/>
+      <path d="M211 198 L217 204"/>
+      <path d="M211 206 L217 212"/>
+      <path d="M211 214 L217 220"/>
+      <path d="M211 222 L217 228"/>
+      <path d="M211 230 L217 236"/>
+      <path d="M211 238 L217 244"/>
+      <path d="M211 246 L217 252"/>
+    </g>
+
+    <!-- top face-down card -->
+    <rect x="62" y="46" width="148" height="208" rx="10" fill="url(#cdCardFace)"/>
+    <g clip-path="url(#cdTopClip)">
+      <rect x="62" y="46" width="148" height="208" fill="url(#cdLattice)"/>
+      <rect x="62" y="46" width="148" height="208" fill="url(#cdStackShade)"/>
+      <!-- warm candle kiss on the upper left -->
+      <ellipse cx="96" cy="78" rx="52" ry="36" fill="#ffe6b0" opacity="0.12"/>
+    </g>
+
+    <!-- brass outer frame -->
+    <rect x="68" y="52" width="136" height="196" rx="7" fill="none" stroke="url(#cdBrass)" stroke-width="2.4"/>
+    <rect x="73" y="57" width="126" height="186" rx="5" fill="none" stroke="#d4b15a" stroke-opacity="0.55" stroke-width="0.8"/>
+
+    <!-- corner flourishes -->
+    <g fill="none" stroke="url(#cdBrassSoft)" stroke-width="1.15" stroke-linecap="round">
+      <path d="M78 70 C78 62 84 58 92 58"/>
+      <path d="M78 70 C86 70 90 66 90 60"/>
+      <path d="M194 70 C194 62 188 58 180 58"/>
+      <path d="M194 70 C186 70 182 66 182 60"/>
+      <path d="M78 230 C78 238 84 242 92 242"/>
+      <path d="M78 230 C86 230 90 234 90 240"/>
+      <path d="M194 230 C194 238 188 242 180 242"/>
+      <path d="M194 230 C186 230 182 234 182 240"/>
+    </g>
+    <g fill="#d4b15a">
+      <circle cx="82" cy="66" r="1.3"/>
+      <circle cx="190" cy="66" r="1.3"/>
+      <circle cx="82" cy="234" r="1.3"/>
+      <circle cx="190" cy="234" r="1.3"/>
+    </g>
+
+    <!-- central court seal -->
+    <circle cx="136" cy="150" r="42" fill="none" stroke="url(#cdBrass)" stroke-width="2.2"/>
+    <circle cx="136" cy="150" r="36.5" fill="url(#cdSeal)" stroke="#d4b15a" stroke-opacity="0.45" stroke-width="0.8"/>
+    <circle cx="136" cy="150" r="30" fill="none" stroke="#c49a45" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="2.2 2.4"/>
+
+    <!-- original crown-and-key court mark -->
+    <g transform="translate(136 148)">
+      <path d="M-16 6 L-12 -10 L-6 -2 L0 -14 L6 -2 L12 -10 L16 6 Z" fill="url(#cdBrass)" stroke="#6a4e1c" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="-17" y="6" width="34" height="4.2" rx="1" fill="url(#cdBrassSoft)"/>
+      <circle cx="-12" cy="-10" r="1.7" fill="#f3dc9a"/>
+      <circle cx="0" cy="-14" r="1.9" fill="#f3dc9a"/>
+      <circle cx="12" cy="-10" r="1.7" fill="#f3dc9a"/>
+      <path d="M-3 14 L-3 22 Q-3 26 0 26 Q3 26 3 22 L3 14" fill="none" stroke="#d4b15a" stroke-width="1.4"/>
+      <circle cx="0" cy="16.5" r="2.4" fill="none" stroke="#ead089" stroke-width="1.2"/>
+    </g>
+
+    <!-- small brass studs around the seal -->
+    <g fill="#d4b15a">
+      <circle cx="136" cy="100" r="1.5"/>
+      <circle cx="136" cy="200" r="1.5"/>
+      <circle cx="86" cy="150" r="1.5"/>
+      <circle cx="186" cy="150" r="1.5"/>
+    </g>
+
+    <!-- brass caption plate -->
+    <rect x="96" y="214" width="80" height="16" rx="2" fill="#2a0812" stroke="url(#cdBrass)" stroke-width="1"/>
+    <text x="136" y="225.5" text-anchor="middle" font-family="Palatino, 'Palatino Linotype', 'Times New Roman', serif" font-size="9" letter-spacing="2.4" fill="#ead089">COURT</text>
+  </g>
+</svg>

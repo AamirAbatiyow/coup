@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-labelledby="contessaTitle contessaDesc">
+  <title id="contessaTitle">Contessa</title>
+  <desc id="contessaDesc">Coup tarot card: Contessa blocks Assassination.</desc>
+  <defs>
+    <linearGradient id="cField" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a1828"/>
+      <stop offset="0.42" stop-color="#3a101c"/>
+      <stop offset="1" stop-color="#1a070c"/>
+    </linearGradient>
+    <radialGradient id="cGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0" stop-color="#8a3a52" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#1a070c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cBrass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3dd9a"/>
+      <stop offset="0.28" stop-color="#c9a227"/>
+      <stop offset="0.55" stop-color="#8a6a18"/>
+      <stop offset="0.78" stop-color="#e0c06a"/>
+      <stop offset="1" stop-color="#a8842a"/>
+    </linearGradient>
+    <linearGradient id="cBrassV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d78c"/>
+      <stop offset="0.5" stop-color="#b8922a"/>
+      <stop offset="1" stop-color="#6e5414"/>
+    </linearGradient>
+    <linearGradient id="cVeil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c46a74" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#8a3a52" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#4a1c2c" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="cGown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1c2c"/>
+      <stop offset="1" stop-color="#22080e"/>
+    </linearGradient>
+    <linearGradient id="cFan" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#8a6a18"/>
+      <stop offset="0.45" stop-color="#d4b56e"/>
+      <stop offset="1" stop-color="#f0d78c"/>
+    </linearGradient>
+    <radialGradient id="cWard" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6b1d2a" stop-opacity="0.15"/>
+      <stop offset="0.7" stop-color="#3a1018" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#1a070c" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="cHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0 V8" stroke="#c9a227" stroke-opacity="0.07" stroke-width="0.6"/>
+    </pattern>
+    <clipPath id="cCardClip">
+      <rect x="0" y="0" width="240" height="360" rx="10"/>
+    </clipPath>
+    <clipPath id="cMedallion">
+      <circle cx="120" cy="168" r="76"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cCardClip)">
+    <rect width="240" height="360" fill="url(#cField)"/>
+    <rect width="240" height="360" fill="url(#cGlow)"/>
+    <rect width="240" height="360" fill="url(#cHatch)"/>
+
+    <!-- ornate brass border -->
+    <rect x="7" y="7" width="226" height="346" rx="8" fill="none" stroke="url(#cBrass)" stroke-width="3.2"/>
+    <rect x="12" y="12" width="216" height="336" rx="6" fill="none" stroke="#c9a227" stroke-width="0.8" opacity="0.85"/>
+    <rect x="16" y="16" width="208" height="328" rx="5" fill="none" stroke="#6e5414" stroke-width="1.4"/>
+    <rect x="19" y="19" width="202" height="322" rx="4" fill="none" stroke="url(#cBrass)" stroke-width="0.7" opacity="0.7"/>
+
+    <!-- corner flourishes -->
+    <g fill="none" stroke="url(#cBrass)" stroke-width="1.15" stroke-linecap="round">
+      <g>
+        <path d="M22 40 C22 28 28 22 40 22"/>
+        <path d="M26 46 C18 40 20 30 28 26"/>
+        <path d="M34 24 C30 32 36 38 44 36"/>
+        <circle cx="28" cy="28" r="2.1" fill="#c9a227" stroke="none"/>
+        <path d="M24 34 L32 26"/>
+      </g>
+      <g transform="translate(240 0) scale(-1 1)">
+        <path d="M22 40 C22 28 28 22 40 22"/>
+        <path d="M26 46 C18 40 20 30 28 26"/>
+        <path d="M34 24 C30 32 36 38 44 36"/>
+        <circle cx="28" cy="28" r="2.1" fill="#c9a227" stroke="none"/>
+        <path d="M24 34 L32 26"/>
+      </g>
+      <g transform="translate(0 360) scale(1 -1)">
+        <path d="M22 40 C22 28 28 22 40 22"/>
+        <path d="M26 46 C18 40 20 30 28 26"/>
+        <path d="M34 24 C30 32 36 38 44 36"/>
+        <circle cx="28" cy="28" r="2.1" fill="#c9a227" stroke="none"/>
+        <path d="M24 34 L32 26"/>
+      </g>
+      <g transform="translate(240 360) scale(-1 -1)">
+        <path d="M22 40 C22 28 28 22 40 22"/>
+        <path d="M26 46 C18 40 20 30 28 26"/>
+        <path d="M34 24 C30 32 36 38 44 36"/>
+        <circle cx="28" cy="28" r="2.1" fill="#c9a227" stroke="none"/>
+        <path d="M24 34 L32 26"/>
+      </g>
+    </g>
+
+    <!-- top rank pips -->
+    <g fill="url(#cBrass)" opacity="0.9">
+      <polygon points="120,26 123,32 120,38 117,32"/>
+      <polygon points="108,30 110,34 108,38 106,34"/>
+      <polygon points="132,30 134,34 132,38 130,34"/>
+    </g>
+
+    <!-- title plaque -->
+    <path d="M42 48 H198 L192 68 H48 Z" fill="#2a0a12" stroke="url(#cBrass)" stroke-width="1.2"/>
+    <path d="M50 52 H190" stroke="#c9a227" stroke-width="0.4" opacity="0.5"/>
+    <text x="120" y="63.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="15" font-weight="700" letter-spacing="3.6" fill="url(#cBrassV)">CONTESSA</text>
+
+    <!-- inner medallion -->
+    <circle cx="120" cy="168" r="78" fill="#2a0c14" stroke="url(#cBrass)" stroke-width="2"/>
+    <circle cx="120" cy="168" r="72" fill="none" stroke="#8a6a18" stroke-width="0.7"/>
+    <circle cx="120" cy="168" r="68" fill="url(#cWard)" stroke="#c9a227" stroke-width="0.45" opacity="0.95"/>
+
+    <g clip-path="url(#cMedallion)">
+      <!-- protective ward -->
+      <g fill="none" stroke="#c9a227" stroke-linecap="round">
+        <circle cx="120" cy="168" r="62" stroke-width="0.7" opacity="0.55"/>
+        <circle cx="120" cy="168" r="54" stroke-width="0.4" opacity="0.4"/>
+        <circle cx="120" cy="168" r="28" stroke-width="0.55" opacity="0.45"/>
+        <!-- octagram -->
+        <rect x="86" y="134" width="68" height="68" stroke-width="0.7" opacity="0.5" transform="rotate(0 120 168)"/>
+        <rect x="86" y="134" width="68" height="68" stroke-width="0.7" opacity="0.5" transform="rotate(45 120 168)"/>
+        <!-- cardinal ticks -->
+        <path d="M120 106 V114 M120 222 V230 M58 168 H66 M174 168 H182" stroke-width="1.1" opacity="0.75"/>
+        <path d="M78 126 L84 132 M162 126 L156 132 M78 210 L84 204 M162 210 L156 204" stroke-width="0.9" opacity="0.6"/>
+      </g>
+      <g fill="#e0c06a">
+        <polygon points="120,108 122.4,113 120,118 117.6,113"/>
+        <polygon points="120,218 122.4,223 120,228 117.6,223"/>
+        <polygon points="60,168 65,170.4 60,172.8 55,170.4"/>
+        <polygon points="180,168 185,170.4 180,172.8 175,170.4"/>
+      </g>
+      <!-- faint ward rays -->
+      <g stroke="#c9a227" stroke-width="0.4" opacity="0.22">
+        <path d="M120 106 V230"/>
+        <path d="M58 168 H182"/>
+        <path d="M76 124 L164 212"/>
+        <path d="M164 124 L76 212"/>
+      </g>
+
+      <!-- veiled noblewoman silhouette -->
+      <g>
+        <!-- gown and shoulders -->
+        <path d="M86 214 C88 196 98 186 120 184 C142 186 152 196 154 214 L160 248 Q120 258 80 248 Z" fill="url(#cGown)" stroke="url(#cBrass)" stroke-width="1.05"/>
+        <path d="M96 214 Q120 224 144 214" fill="none" stroke="#c9a227" stroke-width="0.7" opacity="0.7"/>
+        <!-- high collar -->
+        <path d="M104 186 L112 176 L120 186 L128 176 L136 186" fill="none" stroke="url(#cBrass)" stroke-width="1.15"/>
+        <path d="M108 186 H132 L130 194 H110 Z" fill="#3a1018" stroke="#c9a227" stroke-width="0.6"/>
+
+        <!-- hidden face -->
+        <ellipse cx="120" cy="154" rx="15.5" ry="18" fill="#3a121c" stroke="#8a3a52" stroke-width="0.6"/>
+        <path d="M112 152 Q116 150 118 152" fill="none" stroke="#c9a227" stroke-width="0.7" opacity="0.55"/>
+        <path d="M122 152 Q126 150 128 152" fill="none" stroke="#c9a227" stroke-width="0.7" opacity="0.55"/>
+
+        <!-- veil: mantilla drape -->
+        <path d="M120 118
+                 C102 118 90 130 88 148
+                 C84 168 82 190 86 214
+                 C94 200 100 176 104 160
+                 C108 146 112 136 120 134
+                 C128 136 132 146 136 160
+                 C140 176 146 200 154 214
+                 C158 190 156 168 152 148
+                 C150 130 138 118 120 118 Z"
+              fill="url(#cVeil)" stroke="url(#cBrass)" stroke-width="1.05"/>
+        <!-- veil folds -->
+        <path d="M120 134 C116 156 112 184 108 210" fill="none" stroke="#e8d5a3" stroke-width="0.45" opacity="0.35"/>
+        <path d="M120 134 C124 156 128 184 132 210" fill="none" stroke="#e8d5a3" stroke-width="0.45" opacity="0.35"/>
+        <path d="M104 148 C98 170 94 192 92 210" fill="none" stroke="#c9a227" stroke-width="0.4" opacity="0.4"/>
+        <path d="M136 148 C142 170 146 192 148 210" fill="none" stroke="#c9a227" stroke-width="0.4" opacity="0.4"/>
+        <!-- veil crown jewel -->
+        <polygon points="120,120 123,125 120,130 117,125" fill="#f0d78c" stroke="#8a6a18" stroke-width="0.4"/>
+
+        <!-- raised warding hand, left -->
+        <path d="M86 214 C78 206 74 196 78 186 C80 182 84 182 86 186 C84 178 88 174 92 178 C90 170 96 168 98 174 C98 168 104 168 104 176 L102 190 C100 198 96 206 92 214 Z"
+              fill="#3a121c" stroke="url(#cBrass)" stroke-width="0.85"/>
+        <path d="M84 188 V178 M90 180 V172 M96 176 V170" fill="none" stroke="#c9a227" stroke-width="0.45" opacity="0.7"/>
+
+        <!-- open fan as screen, right of center -->
+        <g>
+          <path d="M128 214 L154 176 A42 42 0 0 1 176 214 Z" fill="url(#cFan)" stroke="#6e5414" stroke-width="0.8"/>
+          <path d="M128 214 L154 176" stroke="#3a1018" stroke-width="0.55"/>
+          <path d="M128 214 L160 182" stroke="#3a1018" stroke-width="0.5"/>
+          <path d="M128 214 L166 190" stroke="#3a1018" stroke-width="0.5"/>
+          <path d="M128 214 L171 200" stroke="#3a1018" stroke-width="0.5"/>
+          <path d="M128 214 L176 214" stroke="#3a1018" stroke-width="0.55"/>
+          <path d="M154 176 A42 42 0 0 1 176 214" fill="none" stroke="#f0d78c" stroke-width="1.1"/>
+          <circle cx="128" cy="214" r="3.2" fill="#f0d78c" stroke="#6e5414" stroke-width="0.6"/>
+          <!-- fan guard lace -->
+          <path d="M150 184 Q162 190 170 206" fill="none" stroke="#5a1824" stroke-width="0.45" opacity="0.55"/>
+        </g>
+        <!-- fan hand -->
+        <path d="M122 210 C126 206 132 206 136 212 C134 218 128 220 122 218 Z" fill="#3a121c" stroke="url(#cBrass)" stroke-width="0.8"/>
+      </g>
+    </g>
+
+    <!-- ability plaque -->
+    <path d="M36 268 H204 L198 312 H42 Z" fill="#240910" stroke="url(#cBrass)" stroke-width="1.15"/>
+    <path d="M44 274 H196" stroke="#c9a227" stroke-width="0.4" opacity="0.45"/>
+    <text x="120" y="294" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="10" letter-spacing="1.4" fill="#f0d78c">BLOCKS ASSASSINATION</text>
+
+    <!-- footer -->
+    <text x="120" y="334" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="8" letter-spacing="3.2" fill="#c9a227" opacity="0.85">VEILED WARD OF THE COURT</text>
+    <g fill="url(#cBrass)">
+      <polygon points="120,342 122.5,346 120,350 117.5,346"/>
+    </g>
+  </g>
+</svg>
