@@ -1,17 +1,223 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Captain mask">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" width="640" height="720" role="img" aria-labelledby="cap-title cap-desc">
+  <title id="cap-title">Captain</title>
+  <desc id="cap-desc">Venetian masquerade mask for the Captain: naval teal and indigo lacquer with gold wave and rope flourishes, a compass rose, and hanging rope ties.</desc>
   <defs>
-    <linearGradient id="capEnamel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1f5f72"/>
-      <stop offset="1" stop-color="#0d2a3a"/>
+    <linearGradient id="cap-lacquer" x1="18%" y1="8%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#1AA3A0"/>
+      <stop offset="28%" stop-color="#0E6B73"/>
+      <stop offset="62%" stop-color="#1B2454"/>
+      <stop offset="100%" stop-color="#0A1028"/>
     </linearGradient>
+    <linearGradient id="cap-lacquer-side" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A1028" stop-opacity="0.55"/>
+      <stop offset="22%" stop-color="#0A1028" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#0A1028" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A1028" stop-opacity="0.62"/>
+    </linearGradient>
+    <radialGradient id="cap-sheen" cx="38%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#7EC8C3" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#1AA3A0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0A1028" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cap-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3E0A0"/>
+      <stop offset="38%" stop-color="#E8C547"/>
+      <stop offset="72%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#8A6A12"/>
+    </linearGradient>
+    <linearGradient id="cap-gold-h" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A6A12"/>
+      <stop offset="22%" stop-color="#E8C547"/>
+      <stop offset="50%" stop-color="#F3E0A0"/>
+      <stop offset="78%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#8A6A12"/>
+    </linearGradient>
+    <linearGradient id="cap-rope" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E0A0"/>
+      <stop offset="50%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#8A6A12"/>
+    </linearGradient>
+    <linearGradient id="cap-eye" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#12183A"/>
+      <stop offset="100%" stop-color="#05070F"/>
+    </linearGradient>
+    <linearGradient id="cap-chin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B2454" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#05070F" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="cap-shadow" x="-20%" y="-12%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#05070F" flood-opacity="0.55"/>
+    </filter>
+    <filter id="cap-gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#8A6A12" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="cap-mask-clip">
+      <path d="M320 108
+        C248 108 186 136 154 188
+        C126 234 120 292 132 348
+        C144 406 172 458 216 506
+        C252 546 288 574 320 582
+        C352 574 388 546 424 506
+        C468 458 496 406 508 348
+        C520 292 514 234 486 188
+        C454 136 392 108 320 108 Z"/>
+    </clipPath>
+    <pattern id="cap-wave-field" width="56" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 18 C10 8 18 8 28 18 C38 28 46 28 56 18" fill="none" stroke="#7EC8C3" stroke-opacity="0.16" stroke-width="1.6"/>
+      <path d="M0 8 C10 -2 18 -2 28 8 C38 18 46 18 56 8" fill="none" stroke="#E8C547" stroke-opacity="0.08" stroke-width="1.2"/>
+    </pattern>
   </defs>
-  <path d="M18 58c4-28 28-46 62-46s58 18 62 46c-8 22-28 38-62 38S26 80 18 58z" fill="url(#capEnamel)" stroke="#d4af67" stroke-width="3"/>
-  <path d="M30 70c12-8 22-4 30 2 8-8 20-8 28 0 8-6 18-10 30-2" fill="none" stroke="#7ec8d4" stroke-width="2"/>
-  <ellipse cx="56" cy="50" rx="15" ry="11" fill="#07141c"/>
-  <ellipse cx="104" cy="50" rx="15" ry="11" fill="#07141c"/>
-  <path d="M40 46c8-8 22-8 30 0M90 46c8-8 22-8 30 0" fill="none" stroke="#f3d48a" stroke-width="2"/>
-  <circle cx="80" cy="30" r="7" fill="none" stroke="#d4af67" stroke-width="2"/>
-  <path d="M80 23v14M73 30h14" stroke="#d4af67" stroke-width="1.6"/>
-  <path d="M80 58c-3 8-3 16 0 22 3-6 3-14 0-22z" fill="#d4af67"/>
-  <path d="M24 54c6 2 10 2 14 0M136 54c-6 2-10 2-14 0" stroke="#f3d48a" stroke-width="1.5"/>
+
+  <!-- Hanging rope ties -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 292 C92 318 78 392 96 468 C108 522 86 574 118 628" stroke="url(#cap-rope)" stroke-width="11"/>
+    <path d="M148 292 C92 318 78 392 96 468 C108 522 86 574 118 628" stroke="#8A6A12" stroke-width="11" stroke-dasharray="5 7" opacity="0.55"/>
+    <path d="M492 292 C548 318 562 392 544 468 C532 522 554 574 522 628" stroke="url(#cap-rope)" stroke-width="11"/>
+    <path d="M492 292 C548 318 562 392 544 468 C532 522 554 574 522 628" stroke="#8A6A12" stroke-width="11" stroke-dasharray="5 7" opacity="0.55"/>
+  </g>
+  <!-- Rope tassels -->
+  <g fill="none" stroke="url(#cap-gold)" stroke-width="3.2" stroke-linecap="round">
+    <path d="M118 628 C108 648 104 662 102 678"/>
+    <path d="M118 628 C118 650 118 664 118 682"/>
+    <path d="M118 628 C128 648 132 662 136 678"/>
+    <path d="M522 628 C512 648 508 662 504 678"/>
+    <path d="M522 628 C522 650 522 664 522 682"/>
+    <path d="M522 628 C532 648 536 662 540 678"/>
+  </g>
+  <circle cx="118" cy="628" r="7" fill="url(#cap-gold)"/>
+  <circle cx="522" cy="628" r="7" fill="url(#cap-gold)"/>
+
+  <!-- Mask body -->
+  <g filter="url(#cap-shadow)">
+    <path d="M320 108
+      C248 108 186 136 154 188
+      C126 234 120 292 132 348
+      C144 406 172 458 216 506
+      C252 546 288 574 320 582
+      C352 574 388 546 424 506
+      C468 458 496 406 508 348
+      C520 292 514 234 486 188
+      C454 136 392 108 320 108 Z"
+      fill="url(#cap-lacquer)"/>
+  </g>
+
+  <g clip-path="url(#cap-mask-clip)">
+    <rect x="110" y="100" width="420" height="500" fill="url(#cap-wave-field)"/>
+    <rect x="110" y="100" width="420" height="500" fill="url(#cap-lacquer-side)"/>
+    <ellipse cx="268" cy="250" rx="150" ry="120" fill="url(#cap-sheen)"/>
+    <rect x="110" y="430" width="420" height="170" fill="url(#cap-chin)"/>
+
+    <!-- Inner gold wave filigree on cheeks and brow -->
+    <g fill="none" stroke="url(#cap-gold-h)" stroke-width="2.4" stroke-linecap="round" opacity="0.92" filter="url(#cap-gold-glow)">
+      <path d="M168 214 C196 196 228 198 252 216"/>
+      <path d="M388 216 C412 198 444 196 472 214"/>
+      <path d="M156 392 C188 372 214 378 236 400 C214 418 186 422 158 408"/>
+      <path d="M484 392 C452 372 426 378 404 400 C426 418 454 422 482 408"/>
+      <path d="M176 430 C204 414 228 420 246 440"/>
+      <path d="M464 430 C436 414 412 420 394 440"/>
+      <path d="M248 528 C276 512 304 514 320 530 C336 514 364 512 392 528"/>
+      <path d="M262 548 C286 536 306 538 320 550 C334 538 354 536 378 548"/>
+    </g>
+
+    <!-- Cheek rope coils -->
+    <g fill="none" stroke="url(#cap-rope)" stroke-width="3.4" stroke-linecap="round">
+      <path d="M164 348 C148 362 150 386 170 394 C190 402 206 386 198 368 C192 354 176 350 168 360"/>
+      <path d="M476 348 C492 362 490 386 470 394 C450 402 434 386 442 368 C448 354 464 350 472 360"/>
+    </g>
+    <g fill="none" stroke="#8A6A12" stroke-width="3.4" stroke-dasharray="3 5" opacity="0.5" stroke-linecap="round">
+      <path d="M164 348 C148 362 150 386 170 394 C190 402 206 386 198 368 C192 354 176 350 168 360"/>
+      <path d="M476 348 C492 362 490 386 470 394 C450 402 434 386 442 368 C448 354 464 350 472 360"/>
+    </g>
+
+    <!-- Nose ridge -->
+    <path d="M320 292 C308 318 304 352 308 392 C312 418 320 436 320 448 C320 436 328 418 332 392 C336 352 332 318 320 292 Z"
+      fill="#0A4F58" opacity="0.55"/>
+    <path d="M320 298 C314 328 312 362 316 400 C318 418 320 430 320 438"
+      fill="none" stroke="url(#cap-gold)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M308 448 C314 456 326 456 332 448" fill="none" stroke="url(#cap-gold-h)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gold rim -->
+  <path d="M320 108
+    C248 108 186 136 154 188
+    C126 234 120 292 132 348
+    C144 406 172 458 216 506
+    C252 546 288 574 320 582
+    C352 574 388 546 424 506
+    C468 458 496 406 508 348
+    C520 292 514 234 486 188
+    C454 136 392 108 320 108 Z"
+    fill="none" stroke="url(#cap-gold-h)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M320 120
+    C254 120 198 146 170 192
+    C146 234 140 288 150 338
+    C160 390 186 438 226 482
+    C258 518 290 542 320 550
+    C350 542 382 518 414 482
+    C454 438 480 390 490 338
+    C500 288 494 234 470 192
+    C442 146 386 120 320 120 Z"
+    fill="none" stroke="#F3E0A0" stroke-width="1.6" opacity="0.55"/>
+
+  <!-- Brow rope braid -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M176 198 C214 168 268 156 320 156 C372 156 426 168 464 198" stroke="url(#cap-rope)" stroke-width="9"/>
+    <path d="M176 198 C214 168 268 156 320 156 C372 156 426 168 464 198" stroke="#8A6A12" stroke-width="9" stroke-dasharray="5 6" opacity="0.5"/>
+    <path d="M184 206 C220 180 270 170 320 170 C370 170 420 180 456 206" stroke="#F3E0A0" stroke-width="1.5" opacity="0.45"/>
+  </g>
+
+  <!-- Eye openings -->
+  <g>
+    <path d="M188 292
+      C206 266 252 262 278 286
+      C258 312 210 316 188 292 Z" fill="url(#cap-eye)"/>
+    <path d="M452 292
+      C434 266 388 262 362 286
+      C382 312 430 316 452 292 Z" fill="url(#cap-eye)"/>
+    <path d="M188 292
+      C206 266 252 262 278 286
+      C258 312 210 316 188 292 Z" fill="none" stroke="url(#cap-gold-h)" stroke-width="4.2"/>
+    <path d="M452 292
+      C434 266 388 262 362 286
+      C382 312 430 316 452 292 Z" fill="none" stroke="url(#cap-gold-h)" stroke-width="4.2"/>
+    <path d="M204 286 C222 274 248 274 266 286" fill="none" stroke="#7EC8C3" stroke-width="1.4" opacity="0.35"/>
+    <path d="M436 286 C418 274 392 274 374 286" fill="none" stroke="#7EC8C3" stroke-width="1.4" opacity="0.35"/>
+  </g>
+
+  <!-- Forehead wave crown -->
+  <g fill="none" stroke="url(#cap-gold-h)" stroke-width="4.5" stroke-linecap="round" filter="url(#cap-gold-glow)">
+    <path d="M214 118 C236 86 268 78 292 102"/>
+    <path d="M348 102 C372 78 404 86 426 118"/>
+    <path d="M248 108 C268 78 292 74 320 96 C348 74 372 78 392 108"/>
+  </g>
+  <g fill="url(#cap-gold)">
+    <circle cx="214" cy="118" r="5"/>
+    <circle cx="426" cy="118" r="5"/>
+    <circle cx="292" cy="102" r="4"/>
+    <circle cx="348" cy="102" r="4"/>
+  </g>
+
+  <!-- Compass rose -->
+  <g transform="translate(320 128)" filter="url(#cap-gold-glow)">
+    <circle r="28" fill="#12183A" stroke="url(#cap-gold-h)" stroke-width="3.2"/>
+    <circle r="20" fill="none" stroke="#C9A227" stroke-width="1.2" opacity="0.8"/>
+    <path d="M0 -22 L5 -6 L0 -2 L-5 -6 Z" fill="#F3E0A0"/>
+    <path d="M0 22 L5 6 L0 2 L-5 6 Z" fill="#C9A227"/>
+    <path d="M22 0 L6 5 L2 0 L6 -5 Z" fill="#E8C547"/>
+    <path d="M-22 0 L-6 5 L-2 0 L-6 -5 Z" fill="#E8C547"/>
+    <path d="M14 -14 L6 -4 L2 -2 L4 -6 Z" fill="#C9A227" opacity="0.9"/>
+    <path d="M-14 -14 L-6 -4 L-2 -2 L-4 -6 Z" fill="#C9A227" opacity="0.9"/>
+    <path d="M14 14 L6 4 L2 2 L4 6 Z" fill="#8A6A12"/>
+    <path d="M-14 14 L-6 4 L-2 2 L-4 6 Z" fill="#8A6A12"/>
+    <circle r="3.4" fill="#F3E0A0" stroke="#8A6A12" stroke-width="0.8"/>
+  </g>
+
+  <!-- Temple rope knots where ties meet the mask -->
+  <g>
+    <circle cx="148" cy="292" r="11" fill="url(#cap-gold)" stroke="#8A6A12" stroke-width="1.4"/>
+    <circle cx="492" cy="292" r="11" fill="url(#cap-gold)" stroke="#8A6A12" stroke-width="1.4"/>
+    <path d="M140 286 C146 292 150 292 156 286" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+    <path d="M484 286 C490 292 494 292 500 286" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+  </g>
 </svg>

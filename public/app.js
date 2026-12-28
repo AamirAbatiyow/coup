@@ -190,10 +190,14 @@ function makeCard(character, options = {}) {
   card.className = `coup-card ${kind}${character ? ` ${character}` : ""}${options.mini ? " mini" : ""}`;
   if (kind === "back") {
     card.setAttribute("aria-label", "Face-down influence");
+    const img = document.createElement("img");
+    img.className = "mask";
+    img.src = "/masks/card-back.svg";
+    img.alt = "";
     const title = document.createElement("span");
     title.className = "card-title";
     title.textContent = "Hidden";
-    card.append(title);
+    card.append(img, title);
     return card;
   }
   const img = document.createElement("img");

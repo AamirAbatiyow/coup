@@ -1,7 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 24" role="img" aria-hidden="true">
-  <path d="M8 12h110" stroke="#d4af67" stroke-width="1.2"/>
-  <path d="M202 12h110" stroke="#d4af67" stroke-width="1.2"/>
-  <path d="M160 4l8 8-8 8-8-8z" fill="#d4af67"/>
-  <circle cx="136" cy="12" r="2.2" fill="#f3d48a"/>
-  <circle cx="184" cy="12" r="2.2" fill="#f3d48a"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 40" width="480" height="40" fill="none" role="img" aria-labelledby="dvTitle dvDesc">
+  <title id="dvTitle">Filigree divider</title>
+  <desc id="dvDesc">Horizontal gold Venetian rule with a central diamond cartouche and mirrored scrolls.</desc>
+  <defs>
+    <linearGradient id="dvFadeL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d4af67" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#d4af67" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#d4af67" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="dvFadeR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#d4af67" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#d4af67" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#d4af67" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#d4af67" fill="#d4af67" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tapered rules -->
+    <path d="M12 20 H168" stroke="url(#dvFadeL)" stroke-width="1.15" fill="none"/>
+    <path d="M312 20 H468" stroke="url(#dvFadeR)" stroke-width="1.15" fill="none"/>
+    <path d="M28 23.4 H156" stroke="url(#dvFadeL)" stroke-width="0.55" fill="none" opacity="0.7"/>
+    <path d="M324 23.4 H452" stroke="url(#dvFadeR)" stroke-width="0.55" fill="none" opacity="0.7"/>
+
+    <!-- Left beads -->
+    <circle cx="176" cy="20" r="1.5" stroke="none"/>
+    <circle cx="186" cy="20" r="1.15" stroke="none" opacity="0.85"/>
+
+    <!-- Left scroll, opening toward the cartouche -->
+    <path d="M198 20
+             C198 10 210 6 218 12
+             C224 16 222 24 214 24
+             C208 24 206 18 212 16" fill="none" stroke-width="1.2"/>
+    <path d="M198 20
+             C198 30 210 34 218 28
+             C224 24 222 16 214 16" fill="none" stroke-width="1.2"/>
+    <path d="M192 20 C188 14 180 14 178 20 C180 26 188 26 192 20" fill="none" stroke-width="0.9"/>
+
+    <!-- Right beads -->
+    <circle cx="304" cy="20" r="1.5" stroke="none"/>
+    <circle cx="294" cy="20" r="1.15" stroke="none" opacity="0.85"/>
+
+    <!-- Right scroll -->
+    <path d="M282 20
+             C282 10 270 6 262 12
+             C256 16 258 24 266 24
+             C272 24 274 18 268 16" fill="none" stroke-width="1.2"/>
+    <path d="M282 20
+             C282 30 270 34 262 28
+             C256 24 258 16 266 16" fill="none" stroke-width="1.2"/>
+    <path d="M288 20 C292 14 300 14 302 20 C300 26 292 26 288 20" fill="none" stroke-width="0.9"/>
+
+    <!-- Central diamond cartouche -->
+    <path d="M240 6.5 L253.5 20 L240 33.5 L226.5 20 Z" fill="#d4af67" fill-opacity="0.12" stroke-width="1.35"/>
+    <path d="M240 11.2 L248.8 20 L240 28.8 L231.2 20 Z" fill="none" stroke-width="0.75"/>
+    <path d="M240 15.4 L244.6 20 L240 24.6 L235.4 20 Z" stroke="none"/>
+
+    <!-- Tiny leaves flanking the diamond -->
+    <path d="M226 20 C220 16 214 18 214 22 C218 22 222 22 226 20 Z" fill="#d4af67" fill-opacity="0.2" stroke-width="0.8"/>
+    <path d="M254 20 C260 16 266 18 266 22 C262 22 258 22 254 20 Z" fill="#d4af67" fill-opacity="0.2" stroke-width="0.8"/>
+  </g>
 </svg>

@@ -81,8 +81,13 @@ main {
 }
 
 .brand-mark,
-.hero-mask {
+.hero-mask,
+.candle-mark {
   filter: drop-shadow(0 0 12px rgba(232, 165, 75, 0.35));
+}
+
+.candle-mark {
+  margin-left: 0.2rem;
 }
 
 .eyebrow {
@@ -247,7 +252,8 @@ button.btn-gold {
 }
 
 .help {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  color: var(--ivory-dim);
 }
 
 .error {
@@ -342,6 +348,8 @@ button.btn-gold {
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 103, 0.4);
   color: var(--amber-2);
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .coins {
@@ -372,10 +380,10 @@ button.btn-gold {
 
 .coup-card img.mask {
   width: 100%;
-  height: 78px;
+  height: 86px;
   object-fit: contain;
   background: rgba(0, 0, 0, 0.18);
-  padding: 0.35rem;
+  padding: 0.25rem;
 }
 
 .coup-card .card-title {
@@ -392,9 +400,14 @@ button.btn-gold {
 }
 
 .coup-card.back {
-  background:
-    url("/masks/card-back.svg") center / cover no-repeat;
-  min-height: 154px;
+  background: #1a1440;
+}
+
+.coup-card.back img.mask {
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  object-fit: cover;
 }
 
 .coup-card.back .card-title,
@@ -403,9 +416,20 @@ button.btn-gold {
 }
 
 .coup-card.revealed {
-  filter: saturate(0.7);
+  background: linear-gradient(180deg, #f3ead4, #d9c4a0);
+  color: #1a140e;
   transform: rotate(-1.5deg);
   animation: unmask 420ms ease;
+}
+
+.coup-card.revealed .card-title {
+  color: #1a140e;
+  font-size: 0.78rem;
+}
+
+.coup-card.mini.revealed .card-title {
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 
 .coup-card.mini {
@@ -418,7 +442,7 @@ button.btn-gold {
 }
 
 .coup-card.mini .card-title {
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   padding: 0.2rem;
 }
 

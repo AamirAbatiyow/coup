@@ -1,19 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Assassin mask">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="assassin-title assassin-desc">
+  <title id="assassin-title">Assassin</title>
+  <desc id="assassin-desc">Sharp black and crimson Venetian masquerade mask with dagger cheek cuts and narrow eye slits.</desc>
   <defs>
-    <linearGradient id="asnEnamel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a2430"/>
-      <stop offset="1" stop-color="#0c0a10"/>
+    <linearGradient id="assassin-lacquer" x1="0.18" y1="0" x2="0.82" y2="1">
+      <stop offset="0" stop-color="#2a2a30"/>
+      <stop offset="0.38" stop-color="#121216"/>
+      <stop offset="1" stop-color="#070709"/>
     </linearGradient>
-    <linearGradient id="asnEdge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8b1e3f"/>
-      <stop offset="1" stop-color="#d4af67"/>
+    <linearGradient id="assassin-crimson" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e23a4a"/>
+      <stop offset="0.45" stop-color="#b01028"/>
+      <stop offset="1" stop-color="#6a0816"/>
     </linearGradient>
+    <linearGradient id="assassin-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f04a58"/>
+      <stop offset="0.5" stop-color="#c4162c"/>
+      <stop offset="1" stop-color="#7a0a1a"/>
+    </linearGradient>
+    <linearGradient id="assassin-ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1a1e"/>
+      <stop offset="1" stop-color="#08080a"/>
+    </linearGradient>
+    <radialGradient id="assassin-slit-glow" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#ff4d5c"/>
+      <stop offset="0.55" stop-color="#9a1020"/>
+      <stop offset="1" stop-color="#3a060c"/>
+    </radialGradient>
+    <filter id="assassin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="assassin-mask-clip">
+      <path d="M256 62
+               L292 78 L338 86 L392 118 L430 168 L442 214
+               L428 258 L404 292 L372 328 L332 364 L292 392
+               L256 418
+               L220 392 L180 364 L140 328 L108 292 L84 258
+               L70 214 L82 168 L120 118 L174 86 L220 78 Z"/>
+    </clipPath>
   </defs>
-  <path d="M16 56c8-30 30-46 64-46s56 16 64 46c-10 24-30 40-64 40S26 80 16 56z" fill="url(#asnEnamel)" stroke="url(#asnEdge)" stroke-width="3"/>
-  <path d="M22 58l18-8-6 16zm116 0l-18-8 6 16z" fill="#8b1e3f"/>
-  <path d="M48 50h24l-4 10H52zm40 0h24l-4 10H92z" fill="#07060a" stroke="#c9a227" stroke-width="1.4"/>
-  <path d="M80 54l-6 22h12z" fill="#8b1e3f"/>
-  <path d="M36 40c14-8 28-8 40-2M124 40c-14-8-28-8-40-2" fill="none" stroke="#d4af67" stroke-width="1.5"/>
-  <path d="M80 14l4 10h-8z" fill="#c9a227"/>
-  <path d="M50 80c10 6 20 8 30 8s20-2 30-8" fill="none" stroke="#8b1e3f" stroke-width="1.6"/>
+
+  <!-- ribbons -->
+  <g fill="url(#assassin-ribbon)" stroke="#8e1020" stroke-width="2.2" stroke-linejoin="miter">
+    <path d="M86 196 L18 168 L8 188 L78 214 Z"/>
+    <path d="M78 214 L4 248 L16 268 L86 232 Z"/>
+    <path d="M426 196 L494 168 L504 188 L434 214 Z"/>
+    <path d="M434 214 L508 248 L496 268 L426 232 Z"/>
+  </g>
+  <path d="M22 176 L74 198" fill="none" stroke="#c4162c" stroke-width="1.4" opacity="0.85"/>
+  <path d="M18 252 L80 226" fill="none" stroke="#c4162c" stroke-width="1.4" opacity="0.85"/>
+  <path d="M490 176 L438 198" fill="none" stroke="#c4162c" stroke-width="1.4" opacity="0.85"/>
+  <path d="M494 252 L432 226" fill="none" stroke="#c4162c" stroke-width="1.4" opacity="0.85"/>
+
+  <g filter="url(#assassin-shadow)">
+    <!-- mask body -->
+    <path fill="url(#assassin-lacquer)" stroke="#c4162c" stroke-width="5" stroke-linejoin="miter"
+          d="M256 62
+             L292 78 L338 86 L392 118 L430 168 L442 214
+             L428 258 L404 292 L372 328 L332 364 L292 392
+             L256 418
+             L220 392 L180 364 L140 328 L108 292 L84 258
+             L70 214 L82 168 L120 118 L174 86 L220 78 Z"/>
+
+    <!-- inner crimson bevel -->
+    <path fill="none" stroke="#6a0816" stroke-width="2.4" stroke-linejoin="miter"
+          d="M256 78
+             L288 92 L330 100 L378 128 L412 172 L422 214
+             L410 252 L390 282 L360 316 L324 348 L288 374
+             L256 396
+             L224 374 L188 348 L152 316 L122 282 L102 252
+             L90 214 L100 172 L134 128 L182 100 L224 92 Z"/>
+
+    <!-- lacquer highlight -->
+    <path fill="#ffffff" opacity="0.07"
+          d="M256 78 L288 92 L250 210 L214 168 L224 92 Z"/>
+
+    <!-- brow ridge -->
+    <path fill="none" stroke="#3a3a42" stroke-width="3" stroke-linecap="square"
+          d="M118 156 L168 128 L214 118 L256 112 L298 118 L344 128 L394 156"/>
+    <path fill="none" stroke="#c4162c" stroke-width="1.6"
+          d="M128 162 L174 136 L218 126 L256 120 L294 126 L338 136 L384 162"/>
+
+    <!-- forehead dagger crest -->
+    <g>
+      <path fill="url(#assassin-blade)" stroke="#3a060c" stroke-width="1.4" stroke-linejoin="miter"
+            d="M256 78 L268 118 L256 132 L244 118 Z"/>
+      <path fill="#1a1a1e" stroke="#c4162c" stroke-width="1.6"
+            d="M236 118 L276 118 L272 128 L240 128 Z"/>
+      <path fill="#c4162c" d="M252 128 L260 128 L258 142 L254 142 Z"/>
+    </g>
+
+    <!-- narrow eye slits -->
+    <g>
+      <path fill="url(#assassin-slit-glow)" stroke="#3a060c" stroke-width="2"
+            d="M128 188
+               L168 176 L214 180 L228 190
+               L214 198 L168 202 L132 196 Z"/>
+      <path fill="url(#assassin-slit-glow)" stroke="#3a060c" stroke-width="2"
+            d="M384 188
+               L344 176 L298 180 L284 190
+               L298 198 L344 202 L380 196 Z"/>
+      <path fill="#ffd0d4" opacity="0.35"
+            d="M140 188 L170 180 L208 183 L168 188 Z"/>
+      <path fill="#ffd0d4" opacity="0.35"
+            d="M372 188 L342 180 L304 183 L344 188 Z"/>
+    </g>
+
+    <!-- nose bridge -->
+    <path fill="#0c0c10" stroke="#8e1020" stroke-width="2" stroke-linejoin="miter"
+          d="M256 196 L274 248 L268 292 L256 308 L244 292 L238 248 Z"/>
+    <path fill="none" stroke="#c4162c" stroke-width="1.4"
+          d="M256 210 L256 292"/>
+
+    <!-- dagger cheek cuts -->
+    <g>
+      <!-- left dagger -->
+      <path fill="url(#assassin-blade)" stroke="#2a0408" stroke-width="1.6" stroke-linejoin="miter"
+            d="M118 248 L168 262 L154 274 L108 318 L96 308 L132 268 Z"/>
+      <path fill="#1a1a1e" stroke="#c4162c" stroke-width="1.8" stroke-linejoin="miter"
+            d="M154 246 L186 258 L178 274 L146 262 Z"/>
+      <path fill="#c4162c" d="M168 258 L176 262 L170 276 L162 272 Z"/>
+      <path fill="#ffd0d4" opacity="0.28"
+            d="M122 254 L150 262 L112 300 Z"/>
+
+      <!-- right dagger -->
+      <path fill="url(#assassin-blade)" stroke="#2a0408" stroke-width="1.6" stroke-linejoin="miter"
+            d="M394 248 L344 262 L358 274 L404 318 L416 308 L380 268 Z"/>
+      <path fill="#1a1a1e" stroke="#c4162c" stroke-width="1.8" stroke-linejoin="miter"
+            d="M358 246 L326 258 L334 274 L366 262 Z"/>
+      <path fill="#c4162c" d="M344 258 L336 262 L342 276 L350 272 Z"/>
+      <path fill="#ffd0d4" opacity="0.28"
+            d="M390 254 L362 262 L400 300 Z"/>
+    </g>
+
+    <!-- cheekbone cuts -->
+    <path fill="none" stroke="#8e1020" stroke-width="2.2" stroke-linecap="square"
+          d="M108 236 L148 228 M364 228 L404 236"/>
+    <path fill="none" stroke="#2a2a30" stroke-width="1.4"
+          d="M112 242 L146 236 M366 236 L400 242"/>
+
+    <!-- chin point accent -->
+    <path fill="url(#assassin-crimson)" d="M256 392 L268 404 L256 418 L244 404 Z"/>
+    <path fill="none" stroke="#6a0816" stroke-width="1.4" d="M232 378 L256 400 L280 378"/>
+  </g>
 </svg>
