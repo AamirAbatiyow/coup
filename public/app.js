@@ -1,5 +1,13 @@
 const STORAGE_KEY = "coup.session";
 
+const ROLE_ICONS = {
+  Duke: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M8 40h48v6H8zm4-4 6-16 8 10 6-18 6 18 8-10 6 16z"/><circle cx="32" cy="14" r="3" fill="#f0d9a0"/></svg>`,
+  Assassin: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M30 6h4l4 28-6 6-6-6zm-8 34 10 4 10-4 6 16H16z"/><path fill="#f0d9a0" d="M31 8h2v22h-2z"/></svg>`,
+  Captain: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M32 8v28M18 22h28"/><path fill="none" stroke="#d4b06a" stroke-width="3" d="M32 10v26M20 22h24"/><path fill="#d4b06a" d="M14 40c6 10 30 10 36 0l-4 12H18z"/><circle cx="32" cy="22" r="3" fill="#f0d9a0"/></svg>`,
+  Ambassador: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="12" width="32" height="40" rx="2" fill="#d4b06a"/><path fill="#1a1208" d="M22 22h20v2H22zm0 8h20v2H22zm0 8h14v2H22z"/><circle cx="44" cy="44" r="7" fill="#8b2433"/><path fill="#f0d9a0" d="M44 40v8M40 44h8"/></svg>`,
+  Contessa: `<svg class="role-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d4b06a" d="M32 10c8 8 14 10 18 10-2 14-8 24-18 32C22 44 16 34 14 20c4 0 10-2 18-10z"/><circle cx="32" cy="28" r="5" fill="#1a1208"/><path fill="#f0d9a0" d="M20 18c4 2 8 2 12 0 4 2 8 2 12 0-2 4-6 6-12 6s-10-2-12-6z"/></svg>`,
+};
+
 const els = {
   status: document.getElementById("status"),
   home: document.getElementById("home"),
@@ -23,6 +31,10 @@ const els = {
   exchangeConfirm: document.getElementById("exchange-confirm"),
   feed: document.getElementById("feed"),
   rematch: document.getElementById("rematch"),
+  potKicker: document.getElementById("pot-kicker"),
+  potTitle: document.getElementById("pot-title"),
+  potChips: document.getElementById("pot-chips"),
+  potMeta: document.getElementById("pot-meta"),
 };
 
 let ws;
@@ -150,6 +162,117 @@ function describeAction(action) {
   return action.type;
 }
 
+function hashHue(text) {
+  let h = 0;
+  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % 360;
+}
+
+function initials(name) {
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] || "?") + (parts[1]?.[0] || "")).toUpperCase();
+}
+
+function seatPoint(index, total) {
+  const angle = Math.PI / 2 + (index * 2 * Math.PI) / total;
+  const rx = total >= 6 ? 45 : 44;
+  const ry = index === 0 ? (total >= 6 ? 38 : 34) : total >= 6 ? 44 : 39;
+  return {
+    left: `${50 + rx * Math.cos(angle)}%`,
+    top: `${50 + ry * Math.sin(angle)}%`,
+  };
+}
+
+function orderedAroundYou(items, youId) {
+  if (!items.length) return [];
+  const start = Math.max(
+    0,
+    items.findIndex((item) => item.id === youId),
+  );
+  return items.slice(start).concat(items.slice(0, start));
+}
+
+function chipBreakdown(coins) {
+  const tens = Math.floor(coins / 10);
+  const fives = Math.floor((coins % 10) / 5);
+  const ones = coins % 5;
+  return [
+    { kind: "c10", count: tens },
+    { kind: "c5", count: fives },
+    { kind: "c1", count: ones },
+  ].filter((stack) => stack.count > 0);
+}
+
+function renderChipStacks(coins, compact) {
+  const wrap = document.createElement("div");
+  wrap.className = "chips";
+  wrap.setAttribute("aria-label", `${coins} coins`);
+  const stacks = chipBreakdown(Math.max(0, coins));
+  if (stacks.length === 0) {
+    const empty = document.createElement("span");
+    empty.className = "coin-count";
+    empty.textContent = "0";
+    wrap.append(empty);
+    return wrap;
+  }
+  for (const stack of stacks) {
+    const col = document.createElement("div");
+    col.className = "chip-stack";
+    const visible = Math.min(stack.count, compact ? 5 : 7);
+    for (let i = 0; i < visible; i++) {
+      const chip = document.createElement("span");
+      chip.className = `chip ${stack.kind}`;
+      chip.style.bottom = `${i * 4}px`;
+      col.append(chip);
+    }
+    wrap.append(col);
+  }
+  const count = document.createElement("span");
+  count.className = "coin-count";
+  count.textContent = String(coins);
+  wrap.append(count);
+  return wrap;
+}
+
+function activePlayerIds(game) {
+  const phase = game.phase;
+  switch (phase.type) {
+    case "AwaitingAction":
+    case "AwaitingInfluenceLoss":
+    case "AwaitingExchangeSelection":
+      return [phase.playerId];
+    case "AwaitingActionResponse":
+    case "AwaitingBlockResponse":
+      return [...phase.waitingOn];
+    case "GameOver":
+      return [phase.winnerId];
+    default:
+      return [];
+  }
+}
+
+function roleCard(character, options = {}) {
+  const card = document.createElement(options.button ? "button" : "div");
+  if (options.button) card.type = "button";
+  card.className = `play-card role-${character}${options.selectable ? " selectable" : ""}`;
+  card.style.setProperty("--fan", `${options.fan ?? 0}deg`);
+  card.innerHTML = `
+    <span class="corner">${character[0]}</span>
+    ${ROLE_ICONS[character] || ""}
+    <span class="role-name">${character}</span>
+  `;
+  card.setAttribute("aria-label", character);
+  return card;
+}
+
+function fanAngles(count) {
+  if (count <= 1) return [0];
+  const spread = Math.min(18, 8 + count * 3);
+  const start = -spread;
+  const step = (spread * 2) / (count - 1);
+  return Array.from({ length: count }, (_, i) => start + step * i);
+}
+
 function render() {
   const inRoom = Boolean(latestLobby);
   const inGame = Boolean(latestGame);
@@ -169,6 +292,14 @@ function render() {
   renderGame();
 }
 
+function placeSeat(node, index, total) {
+  const point = seatPoint(index, total);
+  node.style.left = point.left;
+  node.style.top = point.top;
+  const table = node.closest(".poker-table");
+  if (table) table.dataset.seats = String(total);
+}
+
 function renderLobby() {
   const lobby = latestLobby;
   els.lobbyCode.textContent = lobby.room;
@@ -176,24 +307,43 @@ function renderLobby() {
   els.invite.href = inviteUrl;
   els.invite.textContent = inviteUrl;
   els.lobbyNote.textContent = lobby.twoPlayerNote;
+
+  const seats = orderedAroundYou(lobby.seats, lobby.youId);
   els.seatList.replaceChildren(
-    ...lobby.seats.map((seat) => {
+    ...seats.map((seat, index) => {
       const li = document.createElement("li");
-      const bits = [seat.name];
+      li.className = "seat";
+      if (seat.id === lobby.youId) li.classList.add("you");
+      placeSeat(li, index, Math.max(seats.length, 2));
+      const card = document.createElement("div");
+      card.className = "seat-card";
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.style.setProperty("--hue", String(hashHue(seat.name)));
+      avatar.textContent = initials(seat.name);
+      const name = document.createElement("div");
+      name.className = "seat-name";
+      name.textContent = seat.name;
+      const tags = document.createElement("div");
+      tags.className = "seat-tags";
+      const bits = [];
       if (seat.host) bits.push("host");
       if (seat.bot) bits.push("bot");
       if (!seat.connected && !seat.bot) bits.push("disconnected");
       if (seat.id === lobby.youId) bits.push("you");
-      li.textContent = bits.join(" · ");
+      tags.textContent = bits.join(" · ");
+      card.append(avatar, name, tags);
       if (seat.bot && lobby.youId === lobby.hostId) {
         const remove = document.createElement("button");
         remove.type = "button";
+        remove.className = "remove-bot";
         remove.textContent = "Remove";
         remove.addEventListener("click", () =>
           send({ type: "removeBot", botId: seat.id }),
         );
-        li.append(" ", remove);
+        card.append(remove);
       }
+      li.append(card);
       return li;
     }),
   );
@@ -220,36 +370,70 @@ function renderLobby() {
   leave.textContent = "Leave";
   leave.addEventListener("click", () => send({ type: "leave" }));
   els.lobbyActions.append(leave);
-    els.status.textContent = "Connected";
+  els.status.textContent = "Connected";
 }
 
 function renderGame() {
   const game = latestGame;
   const you = game.players.find((p) => p.id === game.youId);
+  const glowing = new Set(activePlayerIds(game));
   els.phaseHeader.textContent = phaseText(game);
   els.meta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
     game.seed != null ? ` · Seed ${game.seed}` : ""
   }${game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""}`;
 
+  els.potKicker.textContent =
+    game.phase.type === "GameOver" ? "Hand over" : "On the felt";
+  els.potTitle.textContent = phaseText(game);
+  els.potMeta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}`;
+  els.potChips.replaceChildren(renderChipStacks(game.treasury, true));
+
+  const seated = orderedAroundYou(game.players, game.youId);
   els.players.replaceChildren(
-    ...game.players.map((p) => {
+    ...seated.map((p, index) => {
       const li = document.createElement("li");
+      li.className = "seat";
       if (p.id === game.youId) li.classList.add("you");
       if (!p.alive) li.classList.add("dead");
-      const revealed = p.revealed.length ? p.revealed.join(", ") : "none";
-      li.textContent = `${p.name}: ${p.coins} coins · face-down ${p.faceDownCount} · revealed ${revealed}${
-        p.alive ? "" : " · eliminated/spectator"
-      }`;
+      if (glowing.has(p.id)) li.classList.add("active");
+      placeSeat(li, index, seated.length);
+      li.setAttribute(
+        "aria-label",
+        `${p.name}, ${p.coins} coins, ${p.faceDownCount} face-down${p.alive ? "" : ", eliminated"}`,
+      );
+
+      const card = document.createElement("div");
+      card.className = "seat-card";
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.style.setProperty("--hue", String(hashHue(p.name)));
+      avatar.textContent = initials(p.name);
+      const name = document.createElement("div");
+      name.className = "seat-name";
+      name.textContent = p.name;
+      const influence = document.createElement("div");
+      influence.className = "influence-row";
+      if (p.id !== game.youId) {
+        for (let i = 0; i < p.faceDownCount; i++) {
+          const pip = document.createElement("span");
+          pip.className = "pip";
+          pip.title = "Face-down influence";
+          influence.append(pip);
+        }
+      }
+      for (const role of p.revealed) {
+        const mini = document.createElement("span");
+        mini.className = "mini-card revealed";
+        mini.textContent = role;
+        influence.append(mini);
+      }
+      card.append(avatar, name, influence, renderChipStacks(p.coins, true));
+      li.append(card);
       return li;
     }),
   );
 
-  els.yourCards.textContent = you?.influence?.length
-    ? you.influence.join(", ")
-    : you?.alive
-      ? "(none)"
-      : "You are spectating. Hidden cards stay hidden.";
-
+  renderHand(game, you);
   renderChoices(game);
   els.feed.replaceChildren(
     ...game.events.map((event) => {
@@ -263,6 +447,43 @@ function renderGame() {
   els.status.textContent = "Connected";
 }
 
+function renderHand(game, you) {
+  els.yourCards.replaceChildren();
+  if (!you?.alive) {
+    const note = document.createElement("p");
+    note.textContent = "You are spectating. Hidden cards stay hidden.";
+    els.yourCards.append(note);
+    return;
+  }
+  const cards = you.influence ?? [];
+  if (!cards.length) {
+    const note = document.createElement("p");
+    note.textContent = "(none)";
+    els.yourCards.append(note);
+    return;
+  }
+  const losing =
+    game.phase.type === "AwaitingInfluenceLoss" &&
+    game.phase.playerId === game.youId;
+  const angles = fanAngles(cards.length);
+  cards.forEach((character, index) => {
+    const choice = losing
+      ? game.legal.find(
+          (item) => item.type === "LoseInfluence" && item.cardIndex === index,
+        )
+      : null;
+    const card = roleCard(character, {
+      fan: angles[index],
+      button: Boolean(choice),
+      selectable: Boolean(choice),
+    });
+    if (choice) {
+      card.addEventListener("click", () => sendChoice(choice));
+    }
+    els.yourCards.append(card);
+  });
+}
+
 function renderChoices(game) {
   els.choices.replaceChildren();
   els.exchange.hidden = true;
@@ -274,11 +495,14 @@ function renderChoices(game) {
     game.phase.pool
   ) {
     els.exchange.hidden = false;
+    const angles = fanAngles(game.phase.pool.length);
     els.exchangePool.replaceChildren(
       ...game.phase.pool.map((character, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = `${index + 1}. ${character}`;
+        const button = roleCard(character, {
+          fan: angles[index],
+          button: true,
+          selectable: true,
+        });
         button.addEventListener("click", () => {
           if (exchangeKeep.has(index)) exchangeKeep.delete(index);
           else if (exchangeKeep.size < game.phase.keepCount) exchangeKeep.add(index);
@@ -286,9 +510,6 @@ function renderChoices(game) {
             "aria-pressed",
             exchangeKeep.has(index) ? "true" : "false",
           );
-          button.textContent = `${index + 1}. ${character}${
-            exchangeKeep.has(index) ? " [keep]" : ""
-          }`;
         });
         return button;
       }),
@@ -297,6 +518,13 @@ function renderChoices(game) {
   }
 
   game.legal.forEach((choice, index) => {
+    if (
+      choice.type === "LoseInfluence" &&
+      game.phase.type === "AwaitingInfluenceLoss" &&
+      game.phase.playerId === game.youId
+    ) {
+      return;
+    }
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = `${index + 1}. ${choice.label}`;
