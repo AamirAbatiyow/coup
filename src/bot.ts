@@ -215,6 +215,15 @@ export function timeoutCommand(state: GameState, playerId: PlayerId): Command | 
   if (legal.length === 0) {
     return null;
   }
+  if (state.phase.kind === "awaitAction") {
+    const coup = legal.find((command) => command.kind === "coup");
+    const actor = state.players.find((entry) => entry.id === playerId);
+    // Income is a no-op once the treasury is empty. Coup when legal so a
+    // 6-player AFK table cannot sit forever at 9/9/8/8/8/8 coins.
+    if (coup && actor && (actor.coins >= 10 || state.treasury === 0)) {
+      return coup;
+    }
+  }
   return (
     legal.find((command) => command.kind === "pass") ??
     legal.find((command) => command.kind === "prove") ??

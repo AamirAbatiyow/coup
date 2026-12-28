@@ -6,3 +6,9 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/timing-bounds/.cache/
+formal/timing-bounds/constants.json
+formal/timing-bounds/tla/*_TTrace_*
+formal/timing-bounds/tla/states/
+formal/timing-bounds/tla/*.toolbox/
+**/__pycache__/

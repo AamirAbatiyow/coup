@@ -28,14 +28,29 @@ import {
   buildSnapshot,
   type RoomView,
 } from "../shared/snapshot.ts";
+import {
+  DEFAULT_BOT_DELAY_MS,
+  DEFAULT_RESPONSE_TIMEOUT_MS,
+  HTTP_BODY_MAX_BYTES,
+  MATCH_CLOCK_WINDOWS,
+  MAX_LOG_LINES,
+  MAX_PENDING_CLIENT_TASKS,
+  MAX_PROCESSED_COMMANDS,
+  MAX_SEATS,
+  MAX_SPECTATORS,
+  RATE_BUCKET_CAPACITY,
+  RATE_REFILL_PER_SEC,
+} from "./limits.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const PUBLIC_DIR = join(ROOT, "public");
 const PORT = Number(process.env.PORT ?? "3456");
 const HOST = process.env.HOST ?? "0.0.0.0";
 const DEFAULT_SEED = process.env.COUP_SEED ? Number(process.env.COUP_SEED) : undefined;
-const DEFAULT_TIMEOUT_MS = Number(process.env.RESPONSE_TIMEOUT_MS ?? "90000");
-const DEFAULT_BOT_DELAY_MS = Number(process.env.BOT_DELAY_MS ?? "350");
+const DEFAULT_TIMEOUT_MS = Number(
+  process.env.RESPONSE_TIMEOUT_MS ?? String(DEFAULT_RESPONSE_TIMEOUT_MS),
+);
+const DEFAULT_BOT_DELAY = Number(process.env.BOT_DELAY_MS ?? String(DEFAULT_BOT_DELAY_MS));
 
 type Role = "player" | "spectator";
 
@@ -67,6 +82,11 @@ type Processed = {
   message?: string;
 };
 
+type TokenBucket = {
+  tokens: number;
+  updatedAt: number;
+};
+
 type Room = {
   code: string;
   hostId: string;
@@ -79,14 +99,24 @@ type Room = {
   log: string[];
   processed: Map<string, Processed>;
   queue: Promise<void>;
+  pendingClient: number;
+  pendingTotal: number;
+  phaseVersion: number;
+  windowDeadlineMs: number | null;
+  matchDeadlineMs: number | null;
   botTimer: ReturnType<typeof setTimeout> | null;
   responseTimer: ReturnType<typeof setTimeout> | null;
+  matchTimer: ReturnType<typeof setTimeout> | null;
 };
 
 export type ServerOptions = {
   seed?: number;
   responseTimeoutMs?: number;
   botDelayMs?: number;
+  maxMatchMs?: number;
+  rateBucketCapacity?: number;
+  rateRefillPerSec?: number;
+  maxPendingClientTasks?: number;
 };
 
 function newId(prefix: string): string {
@@ -101,13 +131,87 @@ function namesOf(room: Room): Map<string, string> {
   return new Map(room.seats.map((seat) => [seat.id, seat.name]));
 }
 
-function enqueue(room: Room, task: () => void): Promise<void> {
-  const run = room.queue.then(task, task);
+function enqueue(
+  room: Room,
+  task: () => void,
+  origin: "client" | "internal" = "internal",
+  clientCap = MAX_PENDING_CLIENT_TASKS,
+): Promise<boolean> {
+  if (origin === "client" && room.pendingClient >= clientCap) {
+    return Promise.resolve(false);
+  }
+  if (origin === "client") {
+    room.pendingClient += 1;
+  }
+  room.pendingTotal += 1;
+  const wrapped = () => {
+    try {
+      task();
+    } finally {
+      if (origin === "client") {
+        room.pendingClient -= 1;
+      }
+      room.pendingTotal -= 1;
+    }
+  };
+  const run = room.queue.then(wrapped, wrapped);
   room.queue = run.then(
     () => undefined,
     () => undefined,
   );
-  return run;
+  return run.then(() => true);
+}
+
+function appendLog(room: Room, line: string): void {
+  room.log.push(line);
+  if (room.log.length > MAX_LOG_LINES) {
+    room.log.splice(0, room.log.length - MAX_LOG_LINES);
+  }
+}
+
+function rememberProcessed(room: Room, key: string, result: Processed): void {
+  room.processed.set(key, result);
+  while (room.processed.size > MAX_PROCESSED_COMMANDS) {
+    const oldest = room.processed.keys().next().value;
+    if (oldest === undefined) {
+      break;
+    }
+    room.processed.delete(oldest);
+  }
+}
+
+function bumpPhase(room: Room, timeoutMs: number): void {
+  room.phaseVersion += 1;
+  if (timeoutMs > 0 && room.game && room.game.phase.kind !== "gameOver") {
+    room.windowDeadlineMs = Date.now() + timeoutMs;
+  } else {
+    room.windowDeadlineMs = null;
+  }
+}
+
+function refillBucket(
+  bucket: TokenBucket,
+  capacity: number,
+  refillPerSec: number,
+  now: number,
+): void {
+  const elapsedSec = Math.max(0, now - bucket.updatedAt) / 1000;
+  bucket.tokens = Math.min(capacity, bucket.tokens + elapsedSec * refillPerSec);
+  bucket.updatedAt = now;
+}
+
+function takeToken(
+  bucket: TokenBucket,
+  capacity: number,
+  refillPerSec: number,
+): boolean {
+  const now = Date.now();
+  refillBucket(bucket, capacity, refillPerSec, now);
+  if (bucket.tokens < 1) {
+    return false;
+  }
+  bucket.tokens -= 1;
+  return true;
 }
 
 function roomView(room: Room): RoomView {
@@ -137,7 +241,7 @@ function readBody(req: IncomingMessage): Promise<string> {
     const chunks: Buffer[] = [];
     req.on("data", (chunk: Buffer) => {
       chunks.push(chunk);
-      if (chunks.reduce((sum, part) => sum + part.length, 0) > 16_384) {
+      if (chunks.reduce((sum, part) => sum + part.length, 0) > HTTP_BODY_MAX_BYTES) {
         reject(new Error("body too large"));
       }
     });
@@ -237,7 +341,14 @@ export function startServer(
   const sockets = new Map<string, WebSocket>();
   const seedBase = options.seed ?? DEFAULT_SEED;
   const responseTimeoutMs = options.responseTimeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const botDelayMs = options.botDelayMs ?? DEFAULT_BOT_DELAY_MS;
+  const botDelayMs = options.botDelayMs ?? DEFAULT_BOT_DELAY;
+  const maxMatchMs =
+    options.maxMatchMs ??
+    (responseTimeoutMs > 0 ? MATCH_CLOCK_WINDOWS * responseTimeoutMs : 0);
+  const rateBucketCapacity = options.rateBucketCapacity ?? RATE_BUCKET_CAPACITY;
+  const rateRefillPerSec = options.rateRefillPerSec ?? RATE_REFILL_PER_SEC;
+  const maxPendingClientTasks =
+    options.maxPendingClientTasks ?? MAX_PENDING_CLIENT_TASKS;
 
   function newRoomCode(): string {
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -264,6 +375,65 @@ export function startServer(
       clearTimeout(room.responseTimer);
       room.responseTimer = null;
     }
+    if (room.matchTimer) {
+      clearTimeout(room.matchTimer);
+      room.matchTimer = null;
+    }
+  }
+
+  function forceFinishMatch(room: Room): void {
+    let steps = 0;
+    while (room.game && room.game.phase.kind !== "gameOver" && steps < 2_000) {
+      const waiting = [
+        ...new Set(legalMoves(room.game).map((move) => move.playerId)),
+      ];
+      if (waiting.length === 0) {
+        break;
+      }
+      for (const playerId of waiting) {
+        const current = room.game;
+        if (!current || current.phase.kind === "gameOver") {
+          break;
+        }
+        const command = timeoutCommand(current, playerId);
+        if (!command) {
+          continue;
+        }
+        applySeatCommand(room, playerId, command);
+        steps += 1;
+      }
+    }
+    appendLog(room, "Match clock expired; remaining decisions were auto-played.");
+  }
+
+  function scheduleMatchClock(room: Room): void {
+    if (room.matchTimer) {
+      clearTimeout(room.matchTimer);
+      room.matchTimer = null;
+    }
+    if (
+      !room.game ||
+      room.game.phase.kind === "gameOver" ||
+      maxMatchMs <= 0 ||
+      room.matchDeadlineMs === null
+    ) {
+      return;
+    }
+    const delay = Math.max(0, room.matchDeadlineMs - Date.now());
+    room.matchTimer = setTimeout(() => {
+      void enqueue(room, () => {
+        room.matchTimer = null;
+        if (!room.game || room.game.phase.kind === "gameOver") {
+          return;
+        }
+        if (room.matchDeadlineMs !== null && Date.now() + 5 < room.matchDeadlineMs) {
+          scheduleMatchClock(room);
+          return;
+        }
+        forceFinishMatch(room);
+        broadcast(room);
+      });
+    }, delay);
   }
 
   function broadcast(room: Room): void {
@@ -297,6 +467,7 @@ export function startServer(
     }
     scheduleBots(room);
     scheduleTimeout(room);
+    scheduleMatchClock(room);
   }
 
   function transferHost(room: Room): void {
@@ -307,7 +478,7 @@ export function startServer(
     const next = room.seats.find((seat) => seat.connected && !seat.bot);
     if (next && next.id !== room.hostId) {
       room.hostId = next.id;
-      room.log.push(`${next.name} is now host.`);
+      appendLog(room, `${next.name} is now host.`);
     }
   }
 
@@ -324,7 +495,10 @@ export function startServer(
       return { ok: false, code: result.error.code, message: result.error.message };
     }
     room.game = result.state;
-    room.log.push(...narrateCommand(namesOf(room), playerId, command, prev, result.state));
+    for (const line of narrateCommand(namesOf(room), playerId, command, prev, result.state)) {
+      appendLog(room, line);
+    }
+    bumpPhase(room, responseTimeoutMs);
     return { ok: true };
   }
 
@@ -342,8 +516,12 @@ export function startServer(
     if (!botMove) {
       return;
     }
+    const scheduledVersion = room.phaseVersion;
     room.botTimer = setTimeout(() => {
       void enqueue(room, () => {
+        if (room.phaseVersion !== scheduledVersion) {
+          return;
+        }
         room.botTimer = null;
         if (!room.game || room.game.phase.kind === "gameOver") {
           return;
@@ -379,8 +557,16 @@ export function startServer(
     if (!humanWaiting) {
       return;
     }
+    if (room.windowDeadlineMs === null) {
+      room.windowDeadlineMs = Date.now() + responseTimeoutMs;
+    }
+    const delay = Math.max(0, room.windowDeadlineMs - Date.now());
+    const scheduledVersion = room.phaseVersion;
     room.responseTimer = setTimeout(() => {
       void enqueue(room, () => {
+        if (room.phaseVersion !== scheduledVersion) {
+          return;
+        }
         room.responseTimer = null;
         if (!room.game || room.game.phase.kind === "gameOver") {
           return;
@@ -405,12 +591,12 @@ export function startServer(
           const seat = room.seats.find((entry) => entry.id === playerId);
           const result = applySeatCommand(room, playerId, command);
           if (result.ok && seat) {
-            room.log.push(`${seat.name} stalled and was auto-played.`);
+            appendLog(room, `${seat.name} stalled and was auto-played.`);
           }
         }
         broadcast(room);
       });
-    }, responseTimeoutMs);
+    }, delay);
   }
 
   function startMatch(room: Room, seed: number): void {
@@ -422,6 +608,10 @@ export function startServer(
     });
     room.started = true;
     room.processed.clear();
+    room.phaseVersion = 0;
+    room.windowDeadlineMs = null;
+    room.matchDeadlineMs = maxMatchMs > 0 ? Date.now() + maxMatchMs : null;
+    bumpPhase(room, responseTimeoutMs);
     const first = room.seats.find((seat) => seat.id === room.game?.actor);
     room.log = [`Game started. ${first?.name ?? "A player"} acts first.`];
   }
@@ -447,8 +637,14 @@ export function startServer(
       log: [],
       processed: new Map(),
       queue: Promise.resolve(),
+      pendingClient: 0,
+      pendingTotal: 0,
+      phaseVersion: 0,
+      windowDeadlineMs: null,
+      matchDeadlineMs: null,
       botTimer: null,
       responseTimer: null,
+      matchTimer: null,
     };
     rooms.set(code, room);
     sessions.set(token, {
@@ -486,7 +682,7 @@ export function startServer(
       if (room.started) {
         return { error: "game already started; join as spectator", status: 409 };
       }
-      if (room.seats.length >= 6) {
+      if (room.seats.length >= MAX_SEATS) {
         return { error: "room is full", status: 409 };
       }
       const playerId = newId("pl");
@@ -505,6 +701,9 @@ export function startServer(
         joinPath: `/r/${code}`,
         role: "player",
       };
+    }
+    if (room.spectators.length >= MAX_SPECTATORS) {
+      return { error: "spectator list is full", status: 409 };
     }
     const spectatorId = newId("sp");
     const token = newToken();
@@ -581,11 +780,31 @@ export function startServer(
     json(res, 405, { error: "method not allowed" });
   }
 
+  function enqueueClient(room: Room, socket: WebSocket, task: () => void): void {
+    void enqueue(room, task, "client", maxPendingClientTasks).then((accepted) => {
+      if (!accepted) {
+        send(socket, {
+          type: "error",
+          code: "queue_full",
+          message: "Room command queue is full",
+        });
+      }
+    });
+  }
+
   function handleSocketMessage(
     socket: WebSocket,
     raw: string,
-    bound: { session: Session | null },
+    bound: { session: Session | null; bucket: TokenBucket },
   ): void {
+    if (!takeToken(bound.bucket, rateBucketCapacity, rateRefillPerSec)) {
+      send(socket, {
+        type: "error",
+        code: "rate_limited",
+        message: "Too many messages",
+      });
+      return;
+    }
     let parsed: unknown;
     try {
       parsed = parseJson(raw);
@@ -624,7 +843,7 @@ export function startServer(
         const wasConnected = who?.connected ?? false;
         setConnected(room, session.occupantId, true);
         if (room.game && who && !wasConnected) {
-          room.log.push(`${who.name} reconnected.`);
+          appendLog(room, `${who.name} reconnected.`);
         }
         transferHost(room);
         send(socket, {
@@ -651,7 +870,7 @@ export function startServer(
     }
 
     const data = message.data;
-    void enqueue(room, () => {
+    enqueueClient(room, socket, () => {
       if (session.role !== "player") {
         send(socket, {
           type: "error",
@@ -669,7 +888,7 @@ export function startServer(
           send(socket, { type: "error", code: "wrong_phase", message: "Cannot add a bot after start" });
           return;
         }
-        if (room.seats.length >= 6) {
+        if (room.seats.length >= MAX_SEATS) {
           send(socket, { type: "error", code: "illegal_action", message: "Room is full" });
           return;
         }
@@ -687,7 +906,7 @@ export function startServer(
           connected: true,
           bot: true,
         });
-        room.log.push(`${name} joined.`);
+        appendLog(room, `${name} joined.`);
         broadcast(room);
         return;
       }
@@ -709,7 +928,7 @@ export function startServer(
         }
         const [removed] = room.seats.splice(index, 1);
         if (removed) {
-          room.log.push(`${removed.name} left.`);
+          appendLog(room, `${removed.name} left.`);
         }
         broadcast(room);
         return;
@@ -786,7 +1005,7 @@ export function startServer(
         session.occupantId,
         asCommand(data.command),
       );
-      room.processed.set(key, result);
+      rememberProcessed(room, key, result);
       if (!result.ok) {
         send(socket, {
           type: "error",
@@ -806,7 +1025,10 @@ export function startServer(
   });
   const wss = new WebSocketServer({ server, path: "/ws" });
   wss.on("connection", (socket) => {
-    const bound: { session: Session | null } = { session: null };
+    const bound: { session: Session | null; bucket: TokenBucket } = {
+      session: null,
+      bucket: { tokens: rateBucketCapacity, updatedAt: Date.now() },
+    };
     socket.on("message", (data) => {
       const raw = typeof data === "string" ? data : data.toString("utf8");
       handleSocketMessage(socket, raw, bound);
@@ -826,7 +1048,7 @@ export function startServer(
           setConnected(room, session.occupantId, false);
           const who = occupant(room, session.occupantId);
           if (who) {
-            room.log.push(`${who.name} disconnected.`);
+            appendLog(room, `${who.name} disconnected.`);
           }
           transferHost(room);
           broadcast(room);
