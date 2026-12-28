@@ -507,6 +507,10 @@ input:focus-visible {
   margin-top: var(--space-3);
 }
 
+#exchange-confirm {
+  margin-top: var(--space-3);
+}
+
 @media (max-width: 860px) {
   .board,
   .home-grid {
