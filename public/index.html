@@ -3,76 +3,114 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coup</title>
+    <title>Coup — Venetian Masquerade</title>
+    <link rel="icon" href="/masks/volto.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Connecting…</p>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="brand">
+        <img class="brand-mark" src="/masks/volto.svg" alt="" width="52" height="60" />
+        <div>
+          <p class="eyebrow">A Venetian court of bluff</p>
+          <h1>Coup</h1>
+        </div>
+        <img class="candle-mark" src="/ornaments/candle.svg" alt="" width="28" height="52" />
+      </div>
+      <p id="status" class="status-pill">Connecting…</p>
     </header>
 
     <main>
-      <section id="home">
-        <p>Text-first online Coup for 2–6 players. Hidden cards stay hidden.</p>
+      <section id="home" class="panel invitation">
+        <img class="hero-mask" src="/masks/volto.svg" alt="" width="92" height="108" />
+        <h2>Enter the masquerade</h2>
+        <p>
+          Hidden influence stays hidden. Claim a role, challenge a rival, and
+          keep your mask until the court demands a reveal.
+        </p>
         <p class="note">
           Official 2-player rule: the starting player begins with 1 coin; the
           other player begins with 2. Everyone else starts with 2 coins.
         </p>
+        <img class="rule" src="/ornaments/divider.svg" alt="" />
         <label>
           Display name
           <input id="name" maxlength="20" autocomplete="nickname" />
         </label>
         <div class="row">
-          <button id="create" type="button">Create room</button>
+          <button id="create" type="button" class="btn btn-gold">Create room</button>
         </div>
         <label>
           Room code
-          <input id="room" maxlength="8" autocomplete="off" />
+          <input id="room" maxlength="8" autocomplete="off" spellcheck="false" />
         </label>
         <div class="row">
-          <button id="join" type="button">Join room</button>
+          <button id="join" type="button" class="btn">Join room</button>
         </div>
         <p id="home-error" class="error" hidden></p>
       </section>
 
-      <section id="lobby" hidden>
-        <h2>Lobby <span id="lobby-code"></span></h2>
-        <p>
+      <section id="lobby" class="panel" hidden>
+        <p class="eyebrow">Guest list</p>
+        <h2>Lobby <span id="lobby-code" class="room-code"></span></h2>
+        <p class="invite-row">
           Invite:
           <a id="invite" href="#"></a>
-          <button id="copy-invite" type="button">Copy link</button>
+          <button id="copy-invite" type="button" class="btn btn-small">Copy link</button>
         </p>
         <p class="note" id="lobby-note"></p>
-        <ul id="seat-list"></ul>
+        <ul id="seat-list" class="seat-list"></ul>
         <div class="row" id="lobby-actions"></div>
         <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
       </section>
 
       <section id="game" hidden>
-        <h2 id="phase-header">Game</h2>
-        <p id="meta"></p>
-        <h3>Players</h3>
-        <ul id="players"></ul>
-        <h3>Your cards</h3>
-        <p id="your-cards"></p>
-        <h3>Actions</h3>
-        <div id="choices" class="choices"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="choices"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+        <div class="phase-banner" id="phase-banner">
+          <p class="eyebrow">The court is watching</p>
+          <h2 id="phase-header">Game</h2>
+          <p id="meta"></p>
         </div>
-        <h3>Event feed</h3>
-        <ol id="feed"></ol>
-        <div class="row">
-          <button id="rematch" type="button" hidden>Rematch</button>
-          <button id="leave" type="button">Leave</button>
+
+        <div class="table-layout">
+          <section class="panel table-panel">
+            <h3>The table</h3>
+            <ul id="players" class="player-grid"></ul>
+          </section>
+
+          <section class="panel hand-panel">
+            <h3>Your masks</h3>
+            <div id="your-cards" class="card-row"></div>
+            <h3>Actions</h3>
+            <div id="choices" class="choices"></div>
+            <div id="exchange" class="exchange-panel" hidden>
+              <p>Choose cards to keep. Court draws are included.</p>
+              <div id="exchange-pool" class="choices card-choices"></div>
+              <button id="exchange-confirm" type="button" class="btn btn-gold">
+                Confirm exchange
+              </button>
+            </div>
+          </section>
         </div>
-        <p class="help">
-          Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
-          confirm exchange.
-        </p>
+
+        <section class="panel chronicle">
+          <h3>Chronicle</h3>
+          <ol id="feed"></ol>
+          <div class="row">
+            <button id="rematch" type="button" class="btn btn-gold" hidden>Rematch</button>
+            <button id="leave" type="button" class="btn">Leave</button>
+          </div>
+          <p class="help">
+            Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter
+            confirm exchange.
+          </p>
+        </section>
       </section>
     </main>
 

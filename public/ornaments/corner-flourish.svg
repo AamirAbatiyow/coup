@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-labelledby="cfTitle cfDesc">
+  <title id="cfTitle">Corner flourish</title>
+  <desc id="cfDesc">Gold Venetian filigree for the top-left corner of a panel. Mirror with CSS for the other corners.</desc>
+  <g stroke="#d4af67" fill="#d4af67" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer L-bracket -->
+    <path d="M8 72 V14 Q8 8 14 8 H72" fill="none" stroke-width="1.7"/>
+    <!-- Inner hairline -->
+    <path d="M16 66 V20 Q16 16 20 16 H66" fill="none" stroke-width="0.7" opacity="0.72"/>
+
+    <!-- Corner jewel -->
+    <path d="M14 5.2 L19.4 10.6 L14 16 L8.6 10.6 Z" stroke="none"/>
+    <circle cx="14" cy="10.6" r="1.15" fill="#d4af67" opacity="0.35" stroke="none"/>
+
+    <!-- Beads along the arms -->
+    <circle cx="28" cy="8" r="1.35" stroke="none"/>
+    <circle cx="42" cy="8" r="1.15" stroke="none" opacity="0.85"/>
+    <circle cx="8" cy="28" r="1.35" stroke="none"/>
+    <circle cx="8" cy="42" r="1.15" stroke="none" opacity="0.85"/>
+
+    <!-- Main inward C-scroll -->
+    <path d="M22 22
+             C38 18 54 28 52 44
+             C50 58 36 64 26 54
+             C18 46 22 34 34 34
+             C44 34 46 44 38 48
+             C32 51 28 46 32 42" fill="none" stroke-width="1.45"/>
+
+    <!-- Counter-scroll, tighter -->
+    <path d="M30 26
+             C40 24 48 32 46 40
+             C44.5 46 38 48 34 44" fill="none" stroke-width="0.85" opacity="0.9"/>
+
+    <!-- Top-arm tendril -->
+    <path d="M58 8
+             C74 8 84 16 80 28
+             C77 37 66 38 62 30
+             C59 24 64 18 70 20" fill="none" stroke-width="1.25"/>
+    <path d="M80 28 C86 30 90 26 88 20" fill="none" stroke-width="0.8"/>
+    <path d="M86 18 C90 14 96 16 94 22 C92.5 26 88 26 86 22" fill="none" stroke-width="0.75"/>
+
+    <!-- Left-arm tendril -->
+    <path d="M8 58
+             C8 74 16 84 28 80
+             C37 77 38 66 30 62
+             C24 59 18 64 20 70" fill="none" stroke-width="1.25"/>
+    <path d="M28 80 C30 86 26 90 20 88" fill="none" stroke-width="0.8"/>
+    <path d="M18 86 C14 90 16 96 22 94 C26 92.5 26 88 22 86" fill="none" stroke-width="0.75"/>
+
+    <!-- Acanthus leaves at the inner elbow -->
+    <path d="M48 48
+             C56 44 66 48 68 56
+             C62 54 56 56 52 62
+             C50 56 48 52 48 48 Z" fill="#d4af67" fill-opacity="0.18" stroke-width="1.05"/>
+    <path d="M52 50 C58 50 62 54 62 58" fill="none" stroke-width="0.65" opacity="0.8"/>
+
+    <path d="M48 48
+             C44 56 48 66 56 68
+             C54 62 56 56 62 52
+             C56 50 52 48 48 48 Z" fill="#d4af67" fill-opacity="0.18" stroke-width="1.05"/>
+    <path d="M50 52 C50 58 54 62 58 62" fill="none" stroke-width="0.65" opacity="0.8"/>
+
+    <!-- Small palmette pointing into the panel -->
+    <path d="M58 58
+             C64 54 74 56 76 64
+             C70 62 66 66 64 72
+             C62 66 58 62 58 58 Z" fill="none" stroke-width="1"/>
+    <path d="M64 60 L66 70" fill="none" stroke-width="0.6" opacity="0.75"/>
+
+    <!-- Terminal dots -->
+    <circle cx="72" cy="8" r="1.6" stroke="none"/>
+    <circle cx="8" cy="72" r="1.6" stroke="none"/>
+    <circle cx="76" cy="64" r="1.2" stroke="none"/>
+  </g>
+</svg>

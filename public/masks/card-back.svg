@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 252" role="img" aria-label="Silk card back">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a1d5c"/>
+      <stop offset="0.5" stop-color="#1c1848"/>
+      <stop offset="1" stop-color="#2a1038"/>
+    </linearGradient>
+    <pattern id="damask" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M12 1c5 6 5 10 0 16-5-6-5-10 0-16z" fill="#d4af67" fill-opacity="0.22"/>
+      <path d="M1 12c6-5 10-5 16 0-6 5-10 5-16 0z" fill="#f3c77a" fill-opacity="0.16"/>
+      <circle cx="12" cy="12" r="1.6" fill="#f6ead4" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect x="3" y="3" width="174" height="246" rx="12" fill="url(#silk)" stroke="#d4af67" stroke-width="5"/>
+  <rect x="12" y="12" width="156" height="228" rx="8" fill="url(#damask)" stroke="#f3d48a" stroke-opacity="0.7" stroke-width="1.6"/>
+  <g transform="translate(30 70) scale(0.75)">
+    <path d="M80 8c28 0 46 24 46 58 0 28-16 52-46 62C52 118 36 94 36 66 36 32 54 8 80 8z" fill="#efe2c8" stroke="#d4af67" stroke-width="3"/>
+    <ellipse cx="62" cy="58" rx="12" ry="8" fill="#141a3a"/>
+    <ellipse cx="98" cy="58" rx="12" ry="8" fill="#141a3a"/>
+    <path d="M80 66c-4 10-4 18 0 24 4-6 4-14 0-24z" fill="#c9a227"/>
+  </g>
+</svg>

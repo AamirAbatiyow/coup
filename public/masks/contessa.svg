@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="contessaTitle contessaDesc">
+  <title id="contessaTitle">Contessa — Venetian masquerade mask</title>
+  <desc id="contessaDesc">Rose and plum Venetian colombina mask for the Contessa, with ivory lace filigree, scalloped picot edges, silk ribbons, and an amethyst jewel at the brow.</desc>
+  <defs>
+    <linearGradient id="contessaFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c45b7a"/>
+      <stop offset="32%" stop-color="#9a3d68"/>
+      <stop offset="68%" stop-color="#6b2458"/>
+      <stop offset="100%" stop-color="#3d1538"/>
+    </linearGradient>
+    <linearGradient id="contessaRose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8a0b4"/>
+      <stop offset="100%" stop-color="#b44d72"/>
+    </linearGradient>
+    <linearGradient id="contessaPlum" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a3a6e"/>
+      <stop offset="100%" stop-color="#3a1240"/>
+    </linearGradient>
+    <linearGradient id="contessaLace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6f8"/>
+      <stop offset="45%" stop-color="#f3d5e0"/>
+      <stop offset="100%" stop-color="#d4a8bc"/>
+    </linearGradient>
+    <linearGradient id="contessaLaceSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c996ae"/>
+      <stop offset="50%" stop-color="#fff0f4"/>
+      <stop offset="100%" stop-color="#c996ae"/>
+    </linearGradient>
+    <linearGradient id="contessaRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a2f5c"/>
+      <stop offset="50%" stop-color="#5c1f48"/>
+      <stop offset="100%" stop-color="#3a1230"/>
+    </linearGradient>
+    <linearGradient id="contessaRibbonLite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4789a"/>
+      <stop offset="100%" stop-color="#8a3a62"/>
+    </linearGradient>
+    <radialGradient id="contessaJewel" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f3d4ff"/>
+      <stop offset="28%" stop-color="#c084e0"/>
+      <stop offset="62%" stop-color="#7b2d8e"/>
+      <stop offset="100%" stop-color="#3b1050"/>
+    </radialGradient>
+    <radialGradient id="contessaJewelCore" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#e8b8f4"/>
+      <stop offset="100%" stop-color="#9b4cb8"/>
+    </radialGradient>
+    <radialGradient id="contessaEye" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#2a1020"/>
+      <stop offset="100%" stop-color="#0c040a"/>
+    </radialGradient>
+    <radialGradient id="contessaBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f0a8bc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f0a8bc" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="contessaGlow" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2a0818" flood-opacity="0.42"/>
+    </filter>
+    <clipPath id="contessaFaceClip">
+      <path d="M108 236
+               C108 168 164 112 248 104
+               C308 98 348 132 400 128
+               C452 132 492 98 552 104
+               C636 112 692 168 692 236
+               C692 304 648 356 568 376
+               C508 392 456 370 400 378
+               C344 370 292 392 232 376
+               C152 356 108 304 108 236 Z"/>
+    </clipPath>
+    <g id="contessaRosette">
+      <circle r="3.4" fill="#fff6f8"/>
+      <ellipse cx="0" cy="-6.2" rx="2.6" ry="4.2" fill="#f7e4ec"/>
+      <ellipse cx="5.9" cy="-1.9" rx="2.6" ry="4.2" transform="rotate(72 5.9 -1.9)" fill="#f3d5e0"/>
+      <ellipse cx="3.6" cy="5.1" rx="2.6" ry="4.2" transform="rotate(144 3.6 5.1)" fill="#f7e4ec"/>
+      <ellipse cx="-3.6" cy="5.1" rx="2.6" ry="4.2" transform="rotate(216 -3.6 5.1)" fill="#f3d5e0"/>
+      <ellipse cx="-5.9" cy="-1.9" rx="2.6" ry="4.2" transform="rotate(288 -5.9 -1.9)" fill="#f7e4ec"/>
+      <circle r="1.6" fill="#c45b7a"/>
+    </g>
+    <g id="contessaPicot">
+      <circle r="5.2" fill="url(#contessaLace)" stroke="#c996ae" stroke-width="0.8"/>
+      <circle r="2.1" fill="#fffafb"/>
+    </g>
+  </defs>
+
+  <ellipse cx="400" cy="438" rx="248" ry="16" fill="#2a0818" opacity="0.26"/>
+
+  <g filter="url(#contessaGlow)">
+    <!-- Silk ribbons -->
+    <g id="contessaRibbons">
+      <path d="M118 228
+               C78 214 42 236 36 278
+               C32 308 48 338 78 348
+               C62 322 58 292 72 268
+               C84 248 104 240 118 244 Z"
+            fill="url(#contessaRibbon)"/>
+      <path d="M118 244
+               C86 238 58 262 62 300
+               C64 322 78 338 98 342
+               C84 318 86 286 104 266
+               C112 256 118 250 122 248 Z"
+            fill="url(#contessaRibbonLite)" opacity="0.85"/>
+      <path d="M70 292 C78 318 96 336 118 344" fill="none" stroke="#f3d5e0" stroke-width="1.4" opacity="0.45"/>
+      <path d="M682 228
+               C722 214 758 236 764 278
+               C768 308 752 338 722 348
+               C738 322 742 292 728 268
+               C716 248 696 240 682 244 Z"
+            fill="url(#contessaRibbon)"/>
+      <path d="M682 244
+               C714 238 742 262 738 300
+               C736 322 722 338 702 342
+               C716 318 714 286 696 266
+               C688 256 682 250 678 248 Z"
+            fill="url(#contessaRibbonLite)" opacity="0.85"/>
+      <path d="M730 292 C722 318 704 336 682 344" fill="none" stroke="#f3d5e0" stroke-width="1.4" opacity="0.45"/>
+    </g>
+
+    <!-- Outer lace halo and picots -->
+    <path d="M96 236
+             C96 156 158 98 248 90
+             C312 84 352 122 400 118
+             C448 122 488 84 552 90
+             C642 98 704 156 704 236
+             C704 312 656 368 572 390
+             C510 406 456 382 400 390
+             C344 382 290 406 228 390
+             C144 368 96 312 96 236 Z"
+          fill="none" stroke="url(#contessaLace)" stroke-width="14" stroke-linejoin="round" opacity="0.95"/>
+    <path d="M96 236
+             C96 156 158 98 248 90
+             C312 84 352 122 400 118
+             C448 122 488 84 552 90
+             C642 98 704 156 704 236
+             C704 312 656 368 572 390
+             C510 406 456 382 400 390
+             C344 382 290 406 228 390
+             C144 368 96 312 96 236 Z"
+          fill="none" stroke="#fff6f8" stroke-width="2.2" opacity="0.7"/>
+
+    <g>
+      <use href="#contessaPicot" x="118" y="168"/>
+      <use href="#contessaPicot" x="156" y="128"/>
+      <use href="#contessaPicot" x="206" y="104"/>
+      <use href="#contessaPicot" x="262" y="96"/>
+      <use href="#contessaPicot" x="318" y="108"/>
+      <use href="#contessaPicot" x="360" y="118"/>
+      <use href="#contessaPicot" x="400" y="112"/>
+      <use href="#contessaPicot" x="440" y="118"/>
+      <use href="#contessaPicot" x="482" y="108"/>
+      <use href="#contessaPicot" x="538" y="96"/>
+      <use href="#contessaPicot" x="594" y="104"/>
+      <use href="#contessaPicot" x="644" y="128"/>
+      <use href="#contessaPicot" x="682" y="168"/>
+      <use href="#contessaPicot" x="704" y="214"/>
+      <use href="#contessaPicot" x="700" y="262"/>
+      <use href="#contessaPicot" x="676" y="308"/>
+      <use href="#contessaPicot" x="636" y="348"/>
+      <use href="#contessaPicot" x="584" y="376"/>
+      <use href="#contessaPicot" x="528" y="390"/>
+      <use href="#contessaPicot" x="468" y="388"/>
+      <use href="#contessaPicot" x="400" y="396"/>
+      <use href="#contessaPicot" x="332" y="388"/>
+      <use href="#contessaPicot" x="272" y="390"/>
+      <use href="#contessaPicot" x="216" y="376"/>
+      <use href="#contessaPicot" x="164" y="348"/>
+      <use href="#contessaPicot" x="124" y="308"/>
+      <use href="#contessaPicot" x="100" y="262"/>
+      <use href="#contessaPicot" x="96" y="214"/>
+    </g>
+
+    <!-- Mask body -->
+    <path d="M108 236
+             C108 168 164 112 248 104
+             C308 98 348 132 400 128
+             C452 132 492 98 552 104
+             C636 112 692 168 692 236
+             C692 304 648 356 568 376
+             C508 392 456 370 400 378
+             C344 370 292 392 232 376
+             C152 356 108 304 108 236 Z"
+          fill="url(#contessaFace)" stroke="#f3d5e0" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Inner lace rim -->
+    <path d="M124 236
+             C124 178 174 128 252 122
+             C310 118 350 146 400 144
+             C450 146 490 118 548 122
+             C626 128 676 178 676 236
+             C676 296 636 342 562 360
+             C506 374 456 356 400 364
+             C344 356 294 374 238 360
+             C164 342 124 296 124 236 Z"
+          fill="none" stroke="url(#contessaLaceSoft)" stroke-width="2.4" opacity="0.9"/>
+
+    <!-- Rose cheek panels -->
+    <ellipse cx="214" cy="268" rx="62" ry="40" fill="url(#contessaBlush)"/>
+    <ellipse cx="586" cy="268" rx="62" ry="40" fill="url(#contessaBlush)"/>
+    <path d="M156 258 C176 222 222 214 256 236 C236 276 192 298 156 284 Z" fill="url(#contessaRose)" opacity="0.38"/>
+    <path d="M644 258 C624 222 578 214 544 236 C564 276 608 298 644 284 Z" fill="url(#contessaRose)" opacity="0.38"/>
+
+    <!-- Lace filigree clipped to the face -->
+    <g clip-path="url(#contessaFaceClip)" fill="none" stroke="url(#contessaLaceSoft)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Brow lace arches -->
+      <path d="M168 184 C214 148 276 146 328 172" stroke-width="2.8"/>
+      <path d="M632 184 C586 148 524 146 472 172" stroke-width="2.8"/>
+      <path d="M186 196 C220 172 262 170 294 190" stroke-width="1.7"/>
+      <path d="M614 196 C580 172 538 170 506 190" stroke-width="1.7"/>
+      <!-- Temple scrolls -->
+      <path d="M136 214 C122 248 138 286 174 302 C154 274 156 238 176 220" stroke-width="2.6"/>
+      <path d="M664 214 C678 248 662 286 626 302 C646 274 644 238 624 220" stroke-width="2.6"/>
+      <path d="M148 238 C140 262 156 282 178 286" stroke-width="1.6"/>
+      <path d="M652 238 C660 262 644 282 622 286" stroke-width="1.6"/>
+      <!-- Cheek vines -->
+      <path d="M176 308 C220 338 276 346 326 326" stroke-width="2.4"/>
+      <path d="M624 308 C580 338 524 346 474 326" stroke-width="2.4"/>
+      <path d="M198 326 C232 348 276 352 312 336" stroke-width="1.6"/>
+      <path d="M602 326 C568 348 524 352 488 336" stroke-width="1.6"/>
+      <!-- Lower scalloped lace -->
+      <path d="M236 352 C286 376 348 380 400 376 C452 380 514 376 564 352" stroke-width="2.6"/>
+      <path d="M268 364 C318 382 360 384 400 382 C440 384 482 382 532 364" stroke-width="1.5"/>
+      <!-- Nose bridge lace -->
+      <path d="M368 214 C382 240 382 274 400 300 C418 274 418 240 432 214" stroke-width="2.2"/>
+      <path d="M382 252 C390 268 410 268 418 252" stroke-width="1.5"/>
+      <!-- Openwork loops -->
+      <path d="M214 214 C222 204 234 208 230 220 C226 230 214 228 214 214" stroke-width="1.5"/>
+      <path d="M586 214 C578 204 566 208 570 220 C574 230 586 228 586 214" stroke-width="1.5"/>
+      <path d="M248 300 C258 292 270 298 264 310 C258 320 246 314 248 300" stroke-width="1.4"/>
+      <path d="M552 300 C542 292 530 298 536 310 C542 320 554 314 552 300" stroke-width="1.4"/>
+      <!-- Mesh diamonds -->
+      <path d="M300 188 l10 10 -10 10 -10 -10 z" stroke-width="1.2"/>
+      <path d="M500 188 l10 10 -10 10 -10 -10 z" stroke-width="1.2"/>
+      <path d="M340 348 l9 9 -9 9 -9 -9 z" stroke-width="1.2"/>
+      <path d="M460 348 l9 9 -9 9 -9 -9 z" stroke-width="1.2"/>
+    </g>
+
+    <!-- Lace dots and rosettes -->
+    <g fill="#fff6f8">
+      <circle cx="168" cy="184" r="2.8"/>
+      <circle cx="632" cy="184" r="2.8"/>
+      <circle cx="174" cy="302" r="2.6"/>
+      <circle cx="626" cy="302" r="2.6"/>
+      <circle cx="326" cy="326" r="2.4"/>
+      <circle cx="474" cy="326" r="2.4"/>
+      <circle cx="400" cy="300" r="3"/>
+      <circle cx="236" cy="352" r="2.5"/>
+      <circle cx="564" cy="352" r="2.5"/>
+    </g>
+    <use href="#contessaRosette" x="198" y="248"/>
+    <use href="#contessaRosette" x="602" y="248"/>
+    <use href="#contessaRosette" x="292" y="338"/>
+    <use href="#contessaRosette" x="508" y="338"/>
+    <use href="#contessaRosette" x="400" y="168"/>
+
+    <!-- Eye sockets with lace rims -->
+    <g>
+      <ellipse cx="292" cy="236" rx="64" ry="36" fill="url(#contessaEye)" stroke="#f3d5e0" stroke-width="5.5"/>
+      <ellipse cx="508" cy="236" rx="64" ry="36" fill="url(#contessaEye)" stroke="#f3d5e0" stroke-width="5.5"/>
+      <ellipse cx="292" cy="236" rx="52" ry="26" fill="none" stroke="#fff6f8" stroke-width="1.5" opacity="0.75"/>
+      <ellipse cx="508" cy="236" rx="52" ry="26" fill="none" stroke="#fff6f8" stroke-width="1.5" opacity="0.75"/>
+      <!-- Cat-eye lace flicks -->
+      <path d="M348 214 C368 198 386 200 392 214" fill="none" stroke="#f7e4ec" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M452 214 C432 198 414 200 408 214" fill="none" stroke="#f7e4ec" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="276" cy="226" rx="16" ry="8" fill="#4a1830" opacity="0.5"/>
+      <ellipse cx="492" cy="226" rx="16" ry="8" fill="#4a1830" opacity="0.5"/>
+    </g>
+
+    <!-- Soft brow ridges -->
+    <path d="M228 198 C268 176 318 174 356 198" fill="none" stroke="#e8a0b4" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <path d="M572 198 C532 176 482 174 444 198" fill="none" stroke="#e8a0b4" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- Amethyst jewel accent -->
+    <g id="contessaJewelAccent">
+      <path d="M400 142 L422 168 L400 198 L378 168 Z" fill="#f3d5e0" stroke="#c996ae" stroke-width="1.6"/>
+      <path d="M400 148 L416 168 L400 190 L384 168 Z" fill="url(#contessaJewel)" stroke="#e8c8f4" stroke-width="1.4"/>
+      <path d="M400 148 L416 168 L400 168 Z" fill="#d8a0ee" opacity="0.55"/>
+      <path d="M400 148 L384 168 L400 168 Z" fill="#f3d4ff" opacity="0.4"/>
+      <circle cx="394" cy="160" r="3.4" fill="url(#contessaJewelCore)"/>
+      <circle cx="400" cy="168" r="2.2" fill="#ffffff" opacity="0.85"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M376 272 C384 298 392 324 400 338 C408 324 416 298 424 272"
+          fill="none" stroke="#f3d5e0" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M388 306 C394 318 406 318 412 306" fill="none" stroke="#fff6f8" stroke-width="1.6"/>
+
+    <!-- Mouth suggestion in rose -->
+    <path d="M354 352 C376 364 424 364 446 352" fill="none" stroke="#e8a0b4" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M366 356 C384 364 416 364 434 356" fill="none" stroke="#6b2458" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- Ribbon knots with tiny jewels -->
+    <circle cx="118" cy="236" r="7" fill="url(#contessaPlum)" stroke="#f3d5e0" stroke-width="1.6"/>
+    <circle cx="682" cy="236" r="7" fill="url(#contessaPlum)" stroke="#f3d5e0" stroke-width="1.6"/>
+    <circle cx="118" cy="236" r="3.2" fill="url(#contessaJewel)"/>
+    <circle cx="682" cy="236" r="3.2" fill="url(#contessaJewel)"/>
+  </g>
+</svg>

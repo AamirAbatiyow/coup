@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" fill="none" role="img" aria-labelledby="frTitle frDesc">
+  <title id="frTitle">Ornamental frame</title>
+  <desc id="frDesc">Gold Venetian card frame with double rules, corner flourishes, and mid-side diamonds. Center is transparent.</desc>
+  <defs>
+    <g id="frCorner" stroke="#d4af67" fill="#d4af67" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 58 V12 Q6 6 12 6 H58" fill="none" stroke-width="1.55"/>
+      <path d="M13 52 V18 Q13 13 18 13 H52" fill="none" stroke-width="0.65" opacity="0.72"/>
+      <path d="M12 4.4 L16.8 9.2 L12 14 L7.2 9.2 Z" stroke="none"/>
+      <path d="M18 18
+               C30 15 42 23 40 36
+               C38.5 46 28 50 21 42
+               C15.5 36 18.5 27 28 27
+               C35 27 36.5 34 30.5 37" fill="none" stroke-width="1.25"/>
+      <path d="M24 21 C32 19.5 38 26 36.5 32" fill="none" stroke-width="0.75" opacity="0.88"/>
+      <path d="M46 6 C58 6 66 13 62.5 22 C60 29 51.5 29.5 49 23.5 C47.2 19.2 51 15.2 55.5 16.6" fill="none" stroke-width="1.05"/>
+      <path d="M6 46 C6 58 13 66 22 62.5 C29 60 29.5 51.5 23.5 49 C19.2 47.2 15.2 51 16.6 55.5" fill="none" stroke-width="1.05"/>
+      <path d="M38 38 C44 35 52 38 53.5 44.5 C49 43 44.5 44.5 41.5 49 C40 44.5 38 41 38 38 Z" fill="#d4af67" fill-opacity="0.16" stroke-width="0.9"/>
+      <path d="M38 38 C35 44 38 52 44.5 53.5 C43 49 44.5 44.5 49 41.5 C44.5 40 41 38 38 38 Z" fill="#d4af67" fill-opacity="0.16" stroke-width="0.9"/>
+      <circle cx="58" cy="6" r="1.35" stroke="none"/>
+      <circle cx="6" cy="58" r="1.35" stroke="none"/>
+    </g>
+    <g id="frMid" stroke="#d4af67" fill="#d4af67" stroke-linejoin="round">
+      <path d="M0 -7 L7 0 L0 7 L-7 0 Z" fill="#d4af67" fill-opacity="0.14" stroke-width="1.15"/>
+      <path d="M0 -3.4 L3.4 0 L0 3.4 L-3.4 0 Z" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Outer and inner rules; corners sit on top -->
+  <rect x="10" y="10" width="340" height="460" rx="2" stroke="#d4af67" stroke-width="1.7"/>
+  <rect x="18" y="18" width="324" height="444" rx="1" stroke="#d4af67" stroke-width="0.7" opacity="0.72"/>
+
+  <use href="#frCorner" x="4" y="4"/>
+  <use href="#frCorner" transform="translate(356 4) scale(-1 1)"/>
+  <use href="#frCorner" transform="translate(4 476) scale(1 -1)"/>
+  <use href="#frCorner" transform="translate(356 476) scale(-1 -1)"/>
+
+  <use href="#frMid" transform="translate(180 10)"/>
+  <use href="#frMid" transform="translate(180 470)"/>
+  <use href="#frMid" transform="translate(10 240)"/>
+  <use href="#frMid" transform="translate(350 240)"/>
+
+  <!-- Quiet bead rhythm on the long sides -->
+  <g fill="#d4af67">
+    <circle cx="10" cy="120" r="1.15"/>
+    <circle cx="10" cy="360" r="1.15"/>
+    <circle cx="350" cy="120" r="1.15"/>
+    <circle cx="350" cy="360" r="1.15"/>
+    <circle cx="90" cy="10" r="1.15"/>
+    <circle cx="270" cy="10" r="1.15"/>
+    <circle cx="90" cy="470" r="1.15"/>
+    <circle cx="270" cy="470" r="1.15"/>
+  </g>
+</svg>

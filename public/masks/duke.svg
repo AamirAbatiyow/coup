@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-labelledby="dukeTitle dukeDesc">
+  <title id="dukeTitle">Duke — Venetian masquerade mask</title>
+  <desc id="dukeDesc">Landscape Venetian mask for the Duke: burgundy and plum face, gold filigree, and a crown brow.</desc>
+  <defs>
+    <linearGradient id="dukeFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a2048"/>
+      <stop offset="38%" stop-color="#5c1438"/>
+      <stop offset="72%" stop-color="#3d0c28"/>
+      <stop offset="100%" stop-color="#2a081c"/>
+    </linearGradient>
+    <linearGradient id="dukePlum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b2a6e"/>
+      <stop offset="100%" stop-color="#3a1248"/>
+    </linearGradient>
+    <linearGradient id="dukeGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6e7a8"/>
+      <stop offset="28%" stop-color="#e0b84a"/>
+      <stop offset="58%" stop-color="#c4922a"/>
+      <stop offset="100%" stop-color="#8a6414"/>
+    </linearGradient>
+    <linearGradient id="dukeGoldSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a87820"/>
+      <stop offset="50%" stop-color="#f3dc8a"/>
+      <stop offset="100%" stop-color="#a87820"/>
+    </linearGradient>
+    <radialGradient id="dukeJewel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f4c6d8"/>
+      <stop offset="45%" stop-color="#9b1d4a"/>
+      <stop offset="100%" stop-color="#4a0a24"/>
+    </radialGradient>
+    <radialGradient id="dukeEye" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1a0610"/>
+      <stop offset="100%" stop-color="#070208"/>
+    </radialGradient>
+    <filter id="dukeGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1a0410" flood-opacity="0.45"/>
+    </filter>
+    <clipPath id="dukeFaceClip">
+      <path d="M92 228
+               C92 168 148 118 230 108
+               C292 100 338 128 400 132
+               C462 128 508 100 570 108
+               C652 118 708 168 708 228
+               C708 292 668 348 590 372
+               C530 390 468 378 400 384
+               C332 378 270 390 210 372
+               C132 348 92 292 92 228 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="400" cy="430" rx="250" ry="18" fill="#1a0410" opacity="0.28"/>
+
+  <g filter="url(#dukeGlow)">
+    <!-- Crown brow -->
+    <g id="crownBrow">
+      <path d="M168 148
+               L196 78
+               L248 132
+               L292 52
+               L348 128
+               L400 28
+               L452 128
+               L508 52
+               L552 132
+               L604 78
+               L632 148
+               C560 118 480 138 400 142
+               C320 138 240 118 168 148 Z"
+            fill="url(#dukeGold)" stroke="#7a5410" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M196 78 L214 118 L248 132" fill="none" stroke="#fff4c4" stroke-width="2.2" opacity="0.7"/>
+      <path d="M292 52 L312 112 L348 128" fill="none" stroke="#fff4c4" stroke-width="2.2" opacity="0.7"/>
+      <path d="M400 28 L400 128" fill="none" stroke="#fff4c4" stroke-width="2.4" opacity="0.75"/>
+      <path d="M508 52 L488 112 L452 128" fill="none" stroke="#fff4c4" stroke-width="2.2" opacity="0.7"/>
+      <path d="M604 78 L586 118 L552 132" fill="none" stroke="#fff4c4" stroke-width="2.2" opacity="0.7"/>
+      <!-- Crown jewels -->
+      <circle cx="196" cy="92" r="7" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.6"/>
+      <circle cx="292" cy="68" r="8" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.6"/>
+      <circle cx="400" cy="46" r="10" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.8"/>
+      <circle cx="508" cy="68" r="8" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.6"/>
+      <circle cx="604" cy="92" r="7" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.6"/>
+      <!-- Crown band -->
+      <path d="M176 146 C250 122 330 140 400 144 C470 140 550 122 624 146"
+            fill="none" stroke="url(#dukeGoldSoft)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M188 152 C258 132 332 148 400 152 C468 148 542 132 612 152"
+            fill="none" stroke="#6e4a0c" stroke-width="1.4" opacity="0.55"/>
+    </g>
+
+    <!-- Mask body -->
+    <path d="M92 228
+             C92 168 148 118 230 108
+             C292 100 338 128 400 132
+             C462 128 508 100 570 108
+             C652 118 708 168 708 228
+             C708 292 668 348 590 372
+             C530 390 468 378 400 384
+             C332 378 270 390 210 372
+             C132 348 92 292 92 228 Z"
+          fill="url(#dukeFace)" stroke="url(#dukeGold)" stroke-width="10" stroke-linejoin="round"/>
+
+    <!-- Inner gold rim -->
+    <path d="M112 228
+             C112 178 160 134 234 126
+             C294 120 340 144 400 148
+             C460 144 506 120 566 126
+             C640 134 688 178 688 228
+             C688 284 652 334 582 356
+             C526 372 468 362 400 368
+             C332 362 274 372 218 356
+             C148 334 112 284 112 228 Z"
+          fill="none" stroke="#e8c86a" stroke-width="2.2" opacity="0.85"/>
+
+    <!-- Plum cheek panels -->
+    <path d="M148 250 C168 214 214 206 248 228 C230 268 186 292 148 278 Z" fill="url(#dukePlum)" opacity="0.55"/>
+    <path d="M652 250 C632 214 586 206 552 228 C570 268 614 292 652 278 Z" fill="url(#dukePlum)" opacity="0.55"/>
+
+    <!-- Gold filigree, clipped to the face -->
+    <g clip-path="url(#dukeFaceClip)" fill="none" stroke="url(#dukeGoldSoft)" stroke-linecap="round">
+      <!-- Brow scrolls -->
+      <path d="M168 176 C210 148 268 146 318 168" stroke-width="3.2"/>
+      <path d="M632 176 C590 148 532 146 482 168" stroke-width="3.2"/>
+      <path d="M186 188 C214 170 250 168 278 184" stroke-width="2"/>
+      <path d="M614 188 C586 170 550 168 522 184" stroke-width="2"/>
+      <!-- Temple curls -->
+      <path d="M128 214 C118 246 132 278 164 292 C148 268 150 236 168 220" stroke-width="3"/>
+      <path d="M672 214 C682 246 668 278 636 292 C652 268 650 236 632 220" stroke-width="3"/>
+      <path d="M142 236 C136 258 150 276 170 280" stroke-width="2"/>
+      <path d="M658 236 C664 258 650 276 630 280" stroke-width="2"/>
+      <!-- Cheek vines -->
+      <path d="M176 300 C214 328 268 336 318 318" stroke-width="2.6"/>
+      <path d="M624 300 C586 328 532 336 482 318" stroke-width="2.6"/>
+      <path d="M198 318 C228 338 270 342 304 328" stroke-width="1.8"/>
+      <path d="M602 318 C572 338 530 342 496 328" stroke-width="1.8"/>
+      <!-- Lower scrollwork -->
+      <path d="M248 348 C292 368 348 372 400 368 C452 372 508 368 552 348" stroke-width="2.8"/>
+      <path d="M280 360 C324 376 368 378 400 376 C432 378 476 376 520 360" stroke-width="1.6"/>
+      <!-- Nose bridge filigree -->
+      <path d="M372 214 C384 236 384 268 400 292 C416 268 416 236 428 214" stroke-width="2.4"/>
+      <path d="M384 248 C392 262 408 262 416 248" stroke-width="1.6"/>
+      <!-- Small fleur accents -->
+      <path d="M220 214 C228 206 236 214 228 222 C236 214 244 222 236 230" stroke-width="1.8"/>
+      <path d="M580 214 C572 206 564 214 572 222 C564 214 556 222 564 230" stroke-width="1.8"/>
+    </g>
+
+    <!-- Filigree dots -->
+    <g fill="#f0d78a">
+      <circle cx="168" cy="176" r="3.2"/>
+      <circle cx="632" cy="176" r="3.2"/>
+      <circle cx="164" cy="292" r="3"/>
+      <circle cx="636" cy="292" r="3"/>
+      <circle cx="318" cy="318" r="2.6"/>
+      <circle cx="482" cy="318" r="2.6"/>
+      <circle cx="400" cy="292" r="3.4"/>
+      <circle cx="248" cy="348" r="2.8"/>
+      <circle cx="552" cy="348" r="2.8"/>
+    </g>
+
+    <!-- Eye sockets -->
+    <g>
+      <ellipse cx="292" cy="232" rx="62" ry="38" fill="url(#dukeEye)" stroke="url(#dukeGold)" stroke-width="6"/>
+      <ellipse cx="508" cy="232" rx="62" ry="38" fill="url(#dukeEye)" stroke="url(#dukeGold)" stroke-width="6"/>
+      <ellipse cx="292" cy="232" rx="50" ry="28" fill="none" stroke="#f3dc8a" stroke-width="1.6" opacity="0.7"/>
+      <ellipse cx="508" cy="232" rx="50" ry="28" fill="none" stroke="#f3dc8a" stroke-width="1.6" opacity="0.7"/>
+      <!-- Inner eye highlights -->
+      <ellipse cx="278" cy="222" rx="16" ry="8" fill="#3a1020" opacity="0.55"/>
+      <ellipse cx="494" cy="222" rx="16" ry="8" fill="#3a1020" opacity="0.55"/>
+    </g>
+
+    <!-- Brow ridge under crown -->
+    <path d="M230 196 C268 176 316 174 354 196" fill="none" stroke="#c9a227" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M570 196 C532 176 484 174 446 196" fill="none" stroke="#c9a227" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Center jewel at brow -->
+    <path d="M400 156 L414 176 L400 196 L386 176 Z" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="2"/>
+    <circle cx="400" cy="176" r="3.2" fill="#f8dce8"/>
+
+    <!-- Nose -->
+    <path d="M376 268 C384 292 392 318 400 332 C408 318 416 292 424 268"
+          fill="none" stroke="url(#dukeGold)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M388 300 C394 312 406 312 412 300" fill="none" stroke="#e8c86a" stroke-width="2"/>
+
+    <!-- Mouth suggestion -->
+    <path d="M352 348 C376 360 424 360 448 348" fill="none" stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M364 352 C384 360 416 360 436 352" fill="none" stroke="#8a2048" stroke-width="1.6" opacity="0.7"/>
+
+    <!-- Side ribbon tabs -->
+    <path d="M92 228 C62 220 48 236 58 252 C70 244 82 240 92 244 Z" fill="url(#dukeGold)" stroke="#7a5410" stroke-width="2"/>
+    <path d="M708 228 C738 220 752 236 742 252 C730 244 718 240 708 244 Z" fill="url(#dukeGold)" stroke="#7a5410" stroke-width="2"/>
+    <circle cx="70" cy="236" r="4" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.2"/>
+    <circle cx="730" cy="236" r="4" fill="url(#dukeJewel)" stroke="#f0d78a" stroke-width="1.2"/>
+  </g>
+</svg>
