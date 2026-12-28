@@ -221,7 +221,7 @@ button:hover,
 .choice-challenge:hover,
 .choice-assassinate:hover,
 .choice-loseinfluence:hover {
-  background: #ff2a45;
+  background: #b00018;
   color: #fff8e7;
 }
 
@@ -243,8 +243,15 @@ button:active,
 }
 
 button:disabled,
-.btn:disabled {
-  opacity: 0.45;
+.btn:disabled,
+#start-game:disabled,
+button:disabled:hover,
+.btn:disabled:hover,
+#start-game:disabled:hover {
+  background: #d4cbb0;
+  color: #3d3428;
+  border-color: #5c5346;
+  opacity: 1;
   cursor: not-allowed;
   transform: none;
   box-shadow: var(--shadow-sm);
@@ -509,7 +516,11 @@ button.btn-acid,
 
 .phase-banner #meta {
   color: inherit;
-  opacity: 0.92;
+  opacity: 1;
+}
+
+.phase-banner h2 {
+  overflow-wrap: anywhere;
 }
 
 .player-grid {
