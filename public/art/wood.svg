@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#2a1810"/>
+  <g fill="none" stroke="#3a2418" stroke-width="1.2" opacity="0.55">
+    <path d="M0 18 C40 12 80 26 120 16 S180 22 180 22"/>
+    <path d="M0 46 C50 38 90 54 140 42 S180 50 180 50"/>
+    <path d="M0 78 C36 70 88 88 130 74 S180 82 180 82"/>
+    <path d="M0 112 C48 104 92 122 148 108 S180 116 180 116"/>
+    <path d="M0 148 C42 140 96 158 150 144 S180 152 180 152"/>
+  </g>
+  <g fill="none" stroke="#1a0e0a" stroke-width="0.8" opacity="0.4">
+    <path d="M0 30 C60 24 100 38 180 28"/>
+    <path d="M0 64 C44 58 110 72 180 60"/>
+    <path d="M0 98 C70 90 120 108 180 94"/>
+    <path d="M0 132 C38 126 108 142 180 128"/>
+    <path d="M0 166 C56 160 118 174 180 162"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # Coup
 
-Online multiplayer Coup for 2–6 players. Authoritative server, deterministic seeded engine, and a tabletop UI.
+Online multiplayer Coup for 2–6 players. Authoritative server, deterministic seeded engine, and a first-person card duel board.
 
 ## Rules implemented
 
@@ -24,7 +24,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo.
+Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo. On your turn, pick an action from the felt; Coup, Assassinate, and Steal aim at a rival with a targeting arc.
 
 Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends.
 
