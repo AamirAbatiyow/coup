@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-label="Ambassador portrait">
+  <defs>
+    <linearGradient id="mBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#226054"/>
+      <stop offset="1" stop-color="#0c2420"/>
+    </linearGradient>
+    <radialGradient id="mFace" cx="42%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#f0d4b4"/>
+      <stop offset="1" stop-color="#b48460"/>
+    </radialGradient>
+    <linearGradient id="mRobe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e7464"/>
+      <stop offset="1" stop-color="#143830"/>
+    </linearGradient>
+    <linearGradient id="mIvory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7eedc"/>
+      <stop offset="1" stop-color="#c8b898"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="150" fill="url(#mBg)"/>
+  <g fill="none" stroke="#d4bc78" stroke-width="1.2" opacity="0.32">
+    <path d="M18 28 C50 8 82 40 110 22 C140 6 172 36 202 18"/>
+    <path d="M14 46 C48 26 84 54 110 38 C142 20 174 50 206 34"/>
+  </g>
+  <path d="M40 150 C50 104 78 92 110 92 C142 92 170 104 180 150 Z" fill="url(#mRobe)"/>
+  <path d="M84 102 L110 150 L136 102 L128 98 L110 128 L92 98 Z" fill="url(#mIvory)"/>
+  <path d="M95 92 C95 80 125 80 125 92 L122 110 L98 110 Z" fill="url(#mFace)"/>
+  <ellipse cx="110" cy="64" rx="28" ry="32" fill="url(#mFace)"/>
+  <path d="M82 68 C80 34 140 34 138 68 C132 42 88 42 82 68 Z" fill="#4a3222"/>
+  <path d="M80 74 C76 98 86 112 96 116" fill="none" stroke="#4a3222" stroke-width="7" stroke-linecap="round"/>
+  <path d="M140 74 C144 98 134 112 124 116" fill="none" stroke="#4a3222" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="99" cy="66" rx="4" ry="4.4" fill="#f7efe4"/>
+  <ellipse cx="121" cy="66" rx="4" ry="4.4" fill="#f7efe4"/>
+  <circle cx="100" cy="67" r="2" fill="#2a1c14"/>
+  <circle cx="122" cy="67" r="2" fill="#2a1c14"/>
+  <path d="M104 80 C110 84 116 80 116 80" fill="none" stroke="#8a5a42" stroke-width="1.5"/>
+  <rect x="150" y="84" width="30" height="40" rx="2" fill="url(#mIvory)" stroke="#8a7040" stroke-width="1.3"/>
+  <circle cx="165" cy="104" r="6.5" fill="#8a2430"/>
+  <path d="M156 94 H174 M156 116 H174" stroke="#8a7040" stroke-width="1.1"/>
+</svg>
