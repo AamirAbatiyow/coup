@@ -190,7 +190,7 @@ button.ghost,
 }
 
 button:hover:not(:disabled) {
-  background: #000;
+  background: var(--ink);
   color: var(--paper);
 }
 
@@ -335,7 +335,18 @@ input:focus-visible {
 }
 
 .player-card.dead {
-  opacity: 0.45;
+  border-color: var(--rule);
+  color: var(--ink-mute);
+}
+
+.player-card.dead .player-name,
+.player-card.dead .coins {
+  color: var(--ink-mute);
+}
+
+.must-coup {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .player-card.active {
@@ -430,13 +441,15 @@ input:focus-visible {
 }
 
 .choices button.danger {
+  background: var(--vermilion);
   border-color: var(--vermilion);
-  color: var(--vermilion);
+  color: var(--paper-bright);
 }
 
 .choices button.danger:hover:not(:disabled) {
-  background: var(--vermilion);
-  color: var(--paper);
+  background: #9c291c;
+  border-color: #9c291c;
+  color: var(--paper-bright);
 }
 
 .choices button[aria-pressed="true"] {
@@ -486,9 +499,12 @@ input:focus-visible {
 
 @media (max-width: 860px) {
   .board,
-  .home-grid,
-  .cast {
+  .home-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cast {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .masthead,
@@ -517,6 +533,14 @@ input:focus-visible {
   .card {
     width: 6.5rem;
     min-height: 8.1rem;
+  }
+
+  .cast {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .player-card {
+    min-height: 0;
   }
 
   .player-grid {

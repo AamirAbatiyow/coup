@@ -25,6 +25,7 @@ const els = {
   meta: document.getElementById("meta"),
   players: document.getElementById("players"),
   yourCards: document.getElementById("your-cards"),
+  actionsHeading: document.getElementById("actions-heading"),
   choices: document.getElementById("choices"),
   exchange: document.getElementById("exchange"),
   exchangePool: document.getElementById("exchange-pool"),
@@ -317,8 +318,9 @@ function renderGame() {
       const meta = document.createElement("p");
       meta.className = "seat-meta";
       meta.textContent = p.alive
-        ? `${p.faceDownCount} influence`
+        ? `${p.faceDownCount} influence${p.coins >= 10 ? " · must Coup" : ""}`
         : "eliminated / spectator";
+      if (p.alive && p.coins >= 10) meta.classList.add("must-coup");
 
       const row = document.createElement("div");
       row.className = "influence-row";
@@ -348,6 +350,9 @@ function renderGame() {
     els.yourCards.append(empty);
   }
 
+  if (els.actionsHeading) {
+    els.actionsHeading.hidden = game.phase.type === "GameOver";
+  }
   renderChoices(game);
   els.feed.replaceChildren(
     ...game.events.map((event, index) => {
@@ -381,6 +386,7 @@ function renderChoices(game) {
       ...game.phase.pool.map((character, index) => {
         const button = document.createElement("button");
         button.type = "button";
+        button.setAttribute("aria-pressed", "false");
         button.append(emblemImg(character), document.createTextNode(`${index + 1}. ${character}`));
         button.addEventListener("click", () => {
           if (exchangeKeep.has(index)) exchangeKeep.delete(index);
@@ -495,6 +501,7 @@ document.getElementById("join-form").addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (!latestGame) return;
   const key = event.key.toLowerCase();
   if (key >= "1" && key <= "9") {
