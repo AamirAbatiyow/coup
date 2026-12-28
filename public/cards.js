@@ -73,53 +73,58 @@ function portrait(character) {
     case "Duke":
       return `
         <rect x="36" y="78" width="178" height="132" fill="#342444"/>
-        <rect x="36" y="168" width="178" height="42" fill="#24182e"/>
-        <ellipse cx="125" cy="198" rx="46" ry="10" fill="#1a1220"/>
-        <path d="M92 168 L104 128 L125 146 L146 128 L158 168 Z" fill="#2a2030"/>
-        <circle cx="125" cy="122" r="16" fill="#cbb89a"/>
-        <path d="M104 112 L112 96 L125 108 L138 96 L146 112 Z" fill="#c4a15a"/>
-        <rect x="108" y="112" width="34" height="6" fill="#8a6a2e"/>
-        <rect x="78" y="176" width="94" height="18" fill="#5a4324"/>
-        <circle cx="125" cy="185" r="7" fill="#c4a15a"/>
+        <rect x="36" y="176" width="178" height="34" fill="#24182e"/>
+        <ellipse cx="125" cy="198" rx="52" ry="9" fill="#1a1220"/>
+        <path d="M78 210 L92 148 Q125 132 158 148 L172 210 Z" fill="#3a2a48"/>
+        <path d="M92 156 L108 142 L125 154 L142 142 L158 156 L150 176 L100 176 Z" fill="#2a2034"/>
+        <circle cx="125" cy="124" r="18" fill="#d2bea2"/>
+        <path d="M108 112 Q125 104 142 112" fill="none" stroke="#8a6a4a" stroke-width="1.4"/>
+        <path d="M102 108 L110 90 L125 104 L140 90 L148 108 Z" fill="#c4a15a"/>
+        <rect x="108" y="108" width="34" height="5" fill="#8a6a2e"/>
+        <rect x="86" y="178" width="78" height="16" rx="1" fill="#5a4324"/>
+        <circle cx="125" cy="186" r="6" fill="#c4a15a"/>
       `;
     case "Assassin":
       return `
         <rect x="36" y="78" width="178" height="132" fill="#241c1c"/>
-        <path d="M70 210 L86 128 Q125 96 164 128 L180 210 Z" fill="#161212"/>
-        <ellipse cx="125" cy="124" rx="22" ry="26" fill="#161212"/>
-        <path d="M108 122 Q125 114 142 122" fill="none" stroke="#7a3830" stroke-width="2.5"/>
-        <path d="M176 86 L186 198 L168 200 L162 92 Z" fill="#d2cbc0"/>
-        <path d="M176 86 L186 198" stroke="#8a8074" stroke-width="1"/>
-        <rect x="158" y="196" width="32" height="8" rx="1" fill="#6a3030"/>
-        <rect x="170" y="204" width="8" height="16" fill="#3a2a22"/>
+        <path d="M62 210 L80 132 Q125 92 170 132 L188 210 Z" fill="#141010"/>
+        <ellipse cx="125" cy="122" rx="20" ry="24" fill="#1a1414"/>
+        <path d="M110 120 Q125 112 140 120" fill="none" stroke="#8a4038" stroke-width="2.2"/>
+        <path d="M168 88 L182 196 L164 200 L156 94 Z" fill="#d8d0c4"/>
+        <path d="M174 92 L180 188" stroke="#8a8074" stroke-width="1"/>
+        <rect x="154" y="194" width="34" height="8" rx="1" fill="#6a3030"/>
+        <rect x="167" y="202" width="8" height="14" fill="#3a2a22"/>
+        <path d="M78 168 Q96 150 112 168" fill="none" stroke="#3a2c2c" stroke-width="3"/>
       `;
     case "Captain":
       return `
         <rect x="36" y="78" width="178" height="132" fill="#1a3044"/>
-        <path d="M36 176 Q125 158 214 176 L214 210 L36 210 Z" fill="#122838"/>
-        <circle cx="125" cy="132" r="36" fill="none" stroke="#c4a15a" stroke-width="5"/>
-        <circle cx="125" cy="132" r="7" fill="#c4a15a"/>
-        <path d="M125 96 V168 M89 132 H161 M100 107 L150 157 M150 107 L100 157" stroke="#c4a15a" stroke-width="3"/>
-        <path d="M58 188 Q125 170 192 188" fill="none" stroke="#8aa4b8" stroke-width="2"/>
-        <path d="M70 198 H180" stroke="#6a8498" stroke-width="1.5"/>
+        <path d="M36 168 Q125 148 214 168 L214 210 L36 210 Z" fill="#122838"/>
+        <circle cx="125" cy="128" r="38" fill="#163044" stroke="#c4a15a" stroke-width="4"/>
+        <circle cx="125" cy="128" r="8" fill="#c4a15a"/>
+        <path d="M125 92 V164 M89 128 H161 M100 103 L150 153 M150 103 L100 153" stroke="#c4a15a" stroke-width="3"/>
+        <path d="M54 186 Q125 166 196 186" fill="none" stroke="#8aa4b8" stroke-width="2"/>
+        <path d="M68 198 H182" stroke="#6a8498" stroke-width="1.5"/>
+        <rect x="112" y="176" width="26" height="8" fill="#8a7340"/>
       `;
     case "Ambassador":
       return `
         <rect x="36" y="78" width="178" height="132" fill="#1e3228"/>
-        <rect x="70" y="96" width="110" height="78" rx="2" fill="#efe4cc"/>
-        <path d="M70 96 L125 138 L180 96" fill="#e4d6b8"/>
-        <path d="M70 96 L125 138 L180 96" fill="none" stroke="#2c4a38" stroke-width="2"/>
-        <circle cx="125" cy="150" r="13" fill="#8a3030"/>
-        <circle cx="125" cy="150" r="6" fill="#c4a15a"/>
-        <rect x="62" y="184" width="126" height="10" fill="#3d5a46"/>
-        <rect x="86" y="188" width="78" height="3" fill="#c4a15a"/>
+        <rect x="68" y="94" width="114" height="82" rx="2" fill="#efe4cc"/>
+        <path d="M68 94 L125 140 L182 94" fill="#e4d6b8"/>
+        <path d="M68 94 L125 140 L182 94" fill="none" stroke="#2c4a38" stroke-width="2"/>
+        <circle cx="125" cy="152" r="14" fill="#8a3030"/>
+        <circle cx="125" cy="152" r="6" fill="#c4a15a"/>
+        <rect x="58" y="186" width="134" height="12" fill="#3d5a46"/>
+        <rect x="84" y="190" width="82" height="3" fill="#c4a15a"/>
       `;
     case "Contessa":
       return `
         <rect x="36" y="78" width="178" height="132" fill="#3e2030"/>
-        <path d="M125 90 L172 112 L172 156 Q125 200 78 156 L78 112 Z" fill="#efe4cc" stroke="#c4a15a" stroke-width="3"/>
-        <path d="M125 116 C116 132 106 136 106 150 C106 164 125 174 125 174 C125 174 144 164 144 150 C144 136 134 132 125 116 Z" fill="#8a3048"/>
-        <circle cx="125" cy="148" r="4" fill="#c4a15a"/>
+        <path d="M125 88 L176 112 L176 158 Q125 204 74 158 L74 112 Z" fill="#efe4cc" stroke="#c4a15a" stroke-width="3"/>
+        <path d="M125 114 C114 132 104 136 104 152 C104 166 125 178 125 178 C125 178 146 166 146 152 C146 136 136 132 125 114 Z" fill="#8a3048"/>
+        <circle cx="125" cy="150" r="4" fill="#c4a15a"/>
+        <path d="M96 118 H154" stroke="#c4a15a" stroke-width="1.4" opacity="0.7"/>
       `;
     default:
       return `<rect x="36" y="78" width="178" height="132" fill="#333"/>`;
@@ -198,9 +203,9 @@ export function avatarSvg(name, hue) {
   const h = Number.isFinite(hue) ? hue : 30;
   return `
     <svg class="avatar-svg" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="4" fill="#1a1612"/>
-      <rect x="3" y="3" width="58" height="58" rx="3" fill="hsl(${h} 22% 22%)" stroke="#c4a15a" stroke-width="1.5"/>
-      <rect x="8" y="8" width="48" height="48" rx="2" fill="none" stroke="hsl(${h} 18% 38%)" stroke-width="1"/>
+      <circle cx="32" cy="32" r="31" fill="#1a1612"/>
+      <circle cx="32" cy="32" r="28" fill="hsl(${h} 22% 22%)" stroke="#c4a15a" stroke-width="1.8"/>
+      <circle cx="32" cy="32" r="23" fill="none" stroke="hsl(${h} 18% 38%)" stroke-width="1"/>
       <text x="32" y="39" text-anchor="middle" class="avatar-initials">${esc(initials)}</text>
     </svg>
   `;

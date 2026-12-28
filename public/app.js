@@ -373,6 +373,7 @@ function renderGame() {
   renderStack(game);
   renderChoices(game);
   renderLog(game);
+  els.game.classList.toggle("log-open", logOpen);
 
   const over = game.phase.type === "GameOver";
   els.gameOver.hidden = !over;
@@ -417,10 +418,13 @@ function renderOpponents(game) {
       : [],
   );
 
+  els.opponents.dataset.count = String(others.length);
+  const mid = (others.length - 1) / 2;
   els.opponents.replaceChildren(
-    ...others.map((p) => {
+    ...others.map((p, index) => {
       const seat = document.createElement("div");
       seat.className = "opponent";
+      seat.style.setProperty("--arc", String(index - mid));
       if (!p.alive) seat.classList.add("dead");
       if (p.id === active) seat.classList.add("active");
       if (targetIds.has(p.id)) {
@@ -453,14 +457,10 @@ function renderOpponents(game) {
       for (let i = 0; i < p.faceDownCount; i++) {
         cards.append(makeCard({ faceDown: true }));
       }
-      const revealed = document.createElement("div");
-      revealed.className = "revealed-row";
       for (const character of p.revealed) {
-        revealed.append(
-          makeCard({ character, extraClass: "revealed-loss" }),
-        );
+        cards.append(makeCard({ character, extraClass: "revealed-loss" }));
       }
-      seat.append(avatar, name, coins, cards, revealed);
+      seat.append(avatar, name, coins, cards);
       return seat;
     }),
   );
@@ -517,9 +517,14 @@ function stackEntries(game) {
     phase.type === "AwaitingActionResponse" ||
     phase.type === "AwaitingBlockResponse"
   ) {
+    const claim = actionClaim(phase.action);
+    const claimBit = claim ? ` (${claim})` : "";
+    const target = phase.action.targetId
+      ? ` → ${playerName(phase.action.targetId)}`
+      : "";
     entries.push({
-      title: describeAction(phase.action),
-      who: playerName(phase.actorId),
+      title: `${labelAction(phase.action.type)}${claimBit}`,
+      who: `${playerName(phase.actorId)}${target}`,
       pending: phase.type === "AwaitingActionResponse",
     });
   }
@@ -575,6 +580,8 @@ function renderStack(game) {
   const entries = stackEntries(game);
   const show = entries.length > 0;
   els.stackRail.hidden = !show;
+  els.game.classList.toggle("stack-open", show);
+  els.game.classList.toggle("log-open", logOpen);
   els.stackChain.textContent = entries.map((entry) => entry.title).join(" → ");
   els.stackList.replaceChildren(
     ...entries.map((entry) => {
@@ -743,7 +750,7 @@ function renderLog(game) {
   els.feed.replaceChildren(
     ...game.events.map((event) => {
       const li = document.createElement("li");
-      li.textContent = event.text;
+      li.textContent = String(event.text).replaceAll("ForeignAid", "Foreign Aid");
       return li;
     }),
   );
@@ -812,6 +819,7 @@ els.rematch.addEventListener("click", () => send({ type: "rematch" }));
 els.exchangeConfirm.addEventListener("click", confirmExchange);
 els.logToggle.addEventListener("click", () => {
   logOpen = !logOpen;
+  els.game.classList.toggle("log-open", logOpen);
   if (latestGame) renderLog(latestGame);
 });
 
