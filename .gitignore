@@ -6,3 +6,7 @@ packages/coup-engine/dist/
 *.log
 .DS_Store
 coverage/
+formal/tla-noninterference/tools/
+formal/tla-noninterference/states/
+formal/tla-noninterference/*_TTrace_*
+formal/tla-noninterference/*.bin
