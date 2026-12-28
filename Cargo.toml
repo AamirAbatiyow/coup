@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/coup-hardening"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+repository = "https://github.com/AamirAbatiyow/coup"
+
+[workspace.dependencies]
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+http = "1"
+ipnet = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-tungstenite = "0.26"
+tower = "0.5"
