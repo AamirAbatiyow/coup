@@ -49,6 +49,7 @@ export type TableSnapshot = {
   proveClaimantId: string | null;
   winnerId: string | null;
   treasury: number;
+  deckCount: number;
   turn: number;
   log: string[];
   legal: Command[];
@@ -177,6 +178,7 @@ export function buildSnapshot(
     proveClaimantId: game?.phase.kind === "awaitProve" ? game.phase.claimant : null,
     winnerId: game?.phase.kind === "gameOver" ? game.phase.winner : null,
     treasury: game?.treasury ?? 0,
+    deckCount: game?.deck.length ?? 0,
     turn: game?.turn ?? 0,
     log: room.log.length > 0 ? [...room.log] : ["Waiting in lobby."],
     legal:

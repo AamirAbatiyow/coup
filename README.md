@@ -1,6 +1,6 @@
 # Coup
 
-Text-first online multiplayer Coup for 2 to 6 players.
+Online multiplayer Coup for 2 to 6 players, with a first-person table, painted character portraits, and treasury card backs.
 
 The rules live in `packages/coup-engine`. The contract is `docs/COUP_RULES_SPEC.md`.
 

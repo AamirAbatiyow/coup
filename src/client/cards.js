@@ -17,13 +17,13 @@ export const CHARACTERS = {
     frame: "#3d2a55",
     accent: "#c4a15a",
     type: "Duke",
-    rules: "Tax +3. Blocks Foreign Aid.",
+    rules: "Tax +3. Blocks Aid.",
   },
   Assassin: {
     frame: "#1c242c",
     accent: "#8eb4c8",
     type: "Assassin",
-    rules: "Pay 3. Target loses influence.",
+    rules: "Pay 3. Lose influence.",
   },
   Captain: {
     frame: "#1c3348",

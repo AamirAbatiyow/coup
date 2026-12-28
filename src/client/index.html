@@ -1,58 +1,235 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Coup</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/art/duke.jpg" as="image" />
+    <link rel="preload" href="/art/assassin.jpg" as="image" />
+    <link rel="preload" href="/art/ambassador.jpg" as="image" />
+    <link rel="preload" href="/art/captain.jpg" as="image" />
+    <link rel="preload" href="/art/contessa.jpg" as="image" />
+    <link rel="preload" href="/art/treasury.jpg" as="image" />
   </head>
   <body>
-    <header>
-      <h1>Coup</h1>
-      <p id="status">Create or join a room.</p>
+    <div class="room-light" aria-hidden="true"></div>
+    <div class="table-art" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="walnut" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a2718" />
+            <stop offset="0.45" stop-color="#4a3220" />
+            <stop offset="1" stop-color="#2a1b12" />
+          </linearGradient>
+          <linearGradient id="felt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#243028" />
+            <stop offset="1" stop-color="#17201c" />
+          </linearGradient>
+          <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+            <path d="M0 9 H18" stroke="#2a1b12" stroke-width="1" opacity="0.35" />
+            <path d="M0 3 H18" stroke="#5a3e28" stroke-width="0.6" opacity="0.25" />
+          </pattern>
+          <pattern id="feltweave" width="8" height="8" patternUnits="userSpaceOnUse">
+            <path d="M0 4 H8" stroke="#121814" stroke-width="0.7" opacity="0.28" />
+            <path d="M4 0 V8" stroke="#2a3830" stroke-width="0.5" opacity="0.18" />
+          </pattern>
+        </defs>
+        <rect width="1600" height="900" fill="#0b0908" />
+        <polygon points="40,28 1560,28 1600,900 0,900" fill="url(#walnut)" />
+        <polygon points="40,28 1560,28 1600,900 0,900" fill="url(#grain)" />
+        <polygon points="168,96 1432,96 1592,868 8,868" fill="#0e1210" />
+        <polygon points="188,112 1412,112 1566,844 34,844" fill="url(#felt)" />
+        <polygon points="188,112 1412,112 1566,844 34,844" fill="url(#feltweave)" />
+        <polygon
+          points="188,112 1412,112 1566,844 34,844"
+          fill="none"
+          stroke="#8a7340"
+          stroke-width="2.4"
+          opacity="0.48"
+        />
+        <polygon points="8,868 1592,868 1600,900 0,900" fill="#24180f" />
+        <ellipse cx="800" cy="418" rx="250" ry="78" fill="#141c18" opacity="0.38" />
+      </svg>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">Coup</span>
+        <span id="status" class="status">Connecting…</span>
+      </div>
+      <div class="topbar-meta">
+        <span id="room-chip" hidden></span>
+        <span id="turn-chip" hidden></span>
+        <button id="rules-open" class="ghost compact-btn" type="button">Rules</button>
+        <button id="mute" class="ghost compact-btn" type="button" aria-pressed="false">Sound</button>
+      </div>
+      <button id="leave-top" class="ghost" type="button" hidden>Leave</button>
     </header>
+
     <main>
-      <section id="lobby">
-        <p>Text-first online Coup for 2 to 6 players. Hidden cards stay hidden.</p>
-        <label>Name <input id="name" maxlength="24" value="Player" /></label>
-        <div>
-          <button id="create" type="button">Create room</button>
-        </div>
-        <label>Room code <input id="code" maxlength="4" autocomplete="off" /></label>
-        <div>
-          <button id="join" type="button">Join</button>
-          <button id="spectate" type="button">Spectate</button>
+      <section id="home" class="panel-screen">
+        <div class="sit-panel">
+          <p class="eyebrow">Online table · 2–6 players</p>
+          <h1>Sit down</h1>
+          <p class="lede">
+            Hidden influence stays hidden. Official two-player rule: the starting
+            player begins with 1 coin; the other begins with 2.
+          </p>
+          <label>
+            Display name
+            <input id="name" maxlength="24" autocomplete="nickname" placeholder="Your name" />
+          </label>
+          <div class="row">
+            <button id="create" type="button">Create room</button>
+          </div>
+          <label>
+            Room code
+            <input id="room" maxlength="4" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="row">
+            <button id="join" class="secondary" type="button">Join room</button>
+          </div>
+          <p id="home-error" class="error" hidden></p>
         </div>
       </section>
-      <section id="table" hidden>
-        <p id="roomline"></p>
-        <p id="prompt"></p>
-        <p id="you"></p>
-        <h2>Players</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Coins</th>
-              <th>Cards</th>
-              <th>Revealed</th>
-              <th>State</th>
-            </tr>
-          </thead>
-          <tbody id="players"></tbody>
-        </table>
-        <h2>Actions</h2>
-        <div id="actions"></div>
-        <div id="exchange" hidden>
-          <p>Choose cards to keep.</p>
-          <div id="exchange-pool"></div>
+
+      <section id="lobby" class="lobby-screen" hidden>
+        <div class="lobby-seats" id="lobby-seats"></div>
+        <div class="sit-panel lobby-panel">
+          <p class="eyebrow">Friend table</p>
+          <h2>Room <span id="lobby-code" class="room-code"></span></h2>
+          <div class="invite-block">
+            <button id="copy-code" type="button">Copy room code</button>
+            <a id="invite" href="#"></a>
+            <button id="copy-invite" class="secondary" type="button">Copy invite link</button>
+          </div>
+          <p class="note" id="lobby-note"></p>
+          <ul id="seat-list"></ul>
+          <div class="row" id="lobby-actions"></div>
+          <p class="help">Host can add bots, then start. Need 2–6 seats.</p>
+        </div>
+      </section>
+
+      <section id="game" class="battlefield" hidden>
+        <svg id="target-arc" class="target-arc" hidden aria-hidden="true" width="100%" height="100%">
+          <defs>
+            <marker id="arc-head" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0 0 L9 4.5 L0 9 Z" fill="#e0c070"></path>
+            </marker>
+          </defs>
+          <path id="target-arc-path" marker-end="url(#arc-head)"></path>
+          <circle id="target-arc-head" r="4.5"></circle>
+        </svg>
+
+        <div id="opponents" class="opponents" aria-label="Opponents"></div>
+
+        <div class="center-piles">
+          <div class="pile" id="court-pile">
+            <div class="pile-stack" id="court-stack"></div>
+            <div class="pile-label">Court <strong id="court-count">0</strong></div>
+          </div>
+          <div class="pile treasury-pile" id="treasury-pile">
+            <div class="coin-well" id="treasury-well"></div>
+            <div class="pile-label">Treasury <strong id="treasury-count">0</strong></div>
+          </div>
+        </div>
+
+        <div id="target-hint" class="target-hint" hidden></div>
+        <p id="hand-prompt" class="hand-prompt" hidden></p>
+
+        <div class="self-zone">
+          <div class="self-identity">
+            <div id="self-avatar" class="avatar"></div>
+            <div>
+              <div id="self-name" class="seat-name"></div>
+              <div class="coin-readout">
+                <span class="coin-icon" id="self-coin-icon"></span>
+                <strong id="self-coins">0</strong>
+              </div>
+            </div>
+          </div>
+          <div id="hand" class="hand" aria-label="Your influence"></div>
+          <div id="self-revealed" class="revealed-row"></div>
+        </div>
+
+        <div id="action-tray" class="action-tray" hidden></div>
+
+        <aside id="stack-rail" class="stack-rail" hidden>
+          <div class="stack-head">Resolution</div>
+          <p id="stack-chain" class="stack-chain"></p>
+          <ol id="stack-list" class="stack-list"></ol>
+          <div id="stack-actions" class="stack-actions"></div>
+        </aside>
+
+        <div id="exchange" class="exchange-layer" hidden>
+          <p id="exchange-prompt">Choose cards to keep. Court draws are included.</p>
+          <div id="exchange-pool" class="exchange-pool"></div>
           <button id="exchange-confirm" type="button">Confirm exchange</button>
         </div>
-        <h2>Log</h2>
-        <ol id="log"></ol>
+
+        <div id="game-over" class="game-over" hidden>
+          <p class="eyebrow">Game over</p>
+          <h2 id="winner-line"></h2>
+          <p id="seed-line" class="note"></p>
+          <button id="rematch" type="button">Rematch</button>
+        </div>
+
+        <div class="log-dock">
+          <button id="log-toggle" class="log-toggle" type="button" aria-expanded="false">
+            Move log
+          </button>
+          <ol id="feed" class="feed" hidden></ol>
+        </div>
+
+        <div class="phase-dock">
+          <div class="phase-copy">
+            <span id="phase-kicker" class="phase-kicker">Phase</span>
+            <strong id="phase-header">Waiting</strong>
+            <span id="meta" class="phase-meta"></span>
+          </div>
+          <button id="phase-pass" class="phase-pass" type="button" disabled>Pass</button>
+        </div>
       </section>
-      <p id="error"></p>
     </main>
+
+    <div id="rules-modal" class="rules-modal" hidden>
+      <div class="rules-sheet" role="dialog" aria-labelledby="rules-title" aria-modal="true">
+        <div class="rules-head">
+          <h2 id="rules-title">Official Coup reference</h2>
+          <button id="rules-close" class="ghost" type="button">Close</button>
+        </div>
+        <div id="rules-roles" class="rules-roles"></div>
+        <table class="rules-table">
+          <thead>
+            <tr><th>Action</th><th>Cost</th><th>Effect</th><th>Blocked by</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Income</td><td>—</td><td>+1 coin</td><td>—</td></tr>
+            <tr><td>Foreign Aid</td><td>—</td><td>+2 coins</td><td>Duke</td></tr>
+            <tr><td>Coup</td><td>7 coins</td><td>Target loses influence. Mandatory at 10+ coins.</td><td>Cannot be blocked</td></tr>
+            <tr><td>Duke · Tax</td><td>—</td><td>+3 coins</td><td>Challenge only</td></tr>
+            <tr><td>Assassin</td><td>3 coins</td><td>Target loses influence</td><td>Contessa</td></tr>
+            <tr><td>Ambassador · Exchange</td><td>—</td><td>Draw 2 from Court, keep the same count</td><td>—</td></tr>
+            <tr><td>Captain · Steal</td><td>—</td><td>Take 2 coins from target</td><td>Captain or Ambassador</td></tr>
+            <tr><td>Contessa</td><td>—</td><td>Blocks Assassination</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="help">Keys: 1–7 actions · C challenge · B block · P pass · Esc cancel</p>
+      </div>
+    </div>
+
+    <p id="sr-help" class="sr-only">
+      Keyboard: 1-7 actions, C challenge, P pass, B first block, Esc cancel, Enter confirm exchange.
+    </p>
+
     <script type="module" src="/app.js"></script>
   </body>
 </html>

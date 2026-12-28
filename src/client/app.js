@@ -9,15 +9,18 @@ import {
 } from "./cards.js";
 import { isMuted, play, setMuted, unlockAudio } from "./audio.js";
 
-const STORAGE_KEY = "coup.session";
+const SESSION_KEY = "coup.session";
+const PLAYER_KEY = "coup.player";
+const ROOM_KEY = "coup.room";
+const NAME_KEY = "coup.name";
 const ACTION_ORDER = [
-  "Income",
-  "ForeignAid",
-  "Coup",
-  "Tax",
-  "Assassinate",
-  "Steal",
-  "Exchange",
+  "income",
+  "foreignAid",
+  "coup",
+  "tax",
+  "assassinate",
+  "steal",
+  "exchange",
 ];
 
 const els = {
@@ -81,28 +84,27 @@ const els = {
 };
 
 let ws;
-let session = loadSession();
-let latestLobby = null;
-let latestGame = null;
-let prevGame = null;
+let snapshot = null;
+let prevSnapshot = null;
+let sessionToken = localStorage.getItem(SESSION_KEY) ?? "";
+let playerId = localStorage.getItem(PLAYER_KEY) ?? "";
 let exchangeKeep = new Set();
 let targeting = null;
 let aimedId = null;
 let logOpen = false;
 let dealtOnce = false;
 
-function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-  } catch {
-    return null;
-  }
+function titleRole(role) {
+  if (!role) return "";
+  return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
-function saveSession(next) {
-  session = next;
-  if (next) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  else localStorage.removeItem(STORAGE_KEY);
+function youId() {
+  return snapshot?.you?.id ?? playerId ?? null;
+}
+
+function isHost() {
+  return Boolean(snapshot && youId() && snapshot.hostId === youId() && snapshot.you?.role === "player");
 }
 
 function showError(message) {
@@ -111,19 +113,50 @@ function showError(message) {
   if (message) els.status.textContent = message;
 }
 
-function connect() {
+function wsUrl() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
-  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  return `${proto}://${location.host}/ws`;
+}
+
+async function post(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error ?? "request failed");
+  }
+  return data;
+}
+
+function remember(data) {
+  sessionToken = data.sessionToken ?? "";
+  playerId = data.playerId ?? "";
+  localStorage.setItem(SESSION_KEY, sessionToken);
+  localStorage.setItem(PLAYER_KEY, playerId);
+  localStorage.setItem(ROOM_KEY, data.roomCode ?? "");
+  localStorage.setItem(NAME_KEY, displayName());
+  history.replaceState(null, "", data.joinPath ?? location.pathname);
+  connect();
+}
+
+function connect() {
+  if (!sessionToken) return;
+  if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+    ws.close();
+  }
+  ws = new WebSocket(wsUrl());
   ws.addEventListener("open", () => {
     els.status.textContent = "Connected";
-    if (session?.room && session?.token) {
-      send({ type: "reconnect", room: session.room, token: session.token });
-    }
+    ws.send(JSON.stringify({ type: "hello", sessionToken }));
   });
   ws.addEventListener("message", (event) => {
     onMessage(JSON.parse(event.data));
   });
   ws.addEventListener("close", () => {
+    if (!sessionToken) return;
     els.status.textContent = "Disconnected. Retrying…";
     setTimeout(connect, 800);
   });
@@ -137,153 +170,83 @@ function send(payload) {
   ws.send(JSON.stringify(payload));
 }
 
+function sendCommand(command) {
+  send({ type: "command", commandId: crypto.randomUUID(), command });
+}
+
 function onMessage(message) {
   if (message.type === "error") {
     showError(message.message);
     return;
   }
-  if (message.type === "welcome") {
-    saveSession({
-      room: message.room,
-      token: message.token,
-      playerId: message.playerId,
-      name: message.name,
-    });
+  if (message.type === "welcome" && message.playerId) {
+    playerId = message.playerId;
+    localStorage.setItem(PLAYER_KEY, playerId);
+    if (message.joinPath) history.replaceState(null, "", message.joinPath);
     els.homeError.hidden = true;
-    history.replaceState(null, "", `/?room=${message.room}`);
     return;
   }
-  if (message.type === "left") {
-    saveSession(null);
-    latestLobby = null;
-    latestGame = null;
-    prevGame = null;
-    targeting = null;
-    dealtOnce = false;
-    history.replaceState(null, "", "/");
-    render();
-    return;
-  }
-  if (message.type === "lobby") {
-    latestLobby = message.lobby;
-    latestGame = null;
-    targeting = null;
-    dealtOnce = false;
-    render();
-    return;
-  }
-  if (message.type === "state") {
-    prevGame = latestGame;
-    latestLobby = message.lobby;
-    latestGame = message.game;
-    if (targeting && latestGame.phase.type !== "AwaitingAction") {
+  if (message.type === "snapshot" && message.snapshot) {
+    prevSnapshot = snapshot;
+    snapshot = message.snapshot;
+    if (targeting && snapshot.phaseKind !== "awaitAction") {
       targeting = null;
       aimedId = null;
     }
-    cueFromState(prevGame, latestGame);
+    cueFromState(prevSnapshot, snapshot);
+    showError("");
     render();
   }
 }
 
 function cueFromState(prev, next) {
-  if (!next) return;
-  if (!prev) {
+  if (!next?.started) return;
+  if (!prev?.started) {
     play("deal");
     return;
   }
-  const you = next.players.find((p) => p.id === next.youId);
-  const prevYou = prev.players.find((p) => p.id === prev.youId);
+  const you = next.players.find((p) => p.id === youId());
+  const prevYou = prev.players.find((p) => p.id === youId());
   if (you && prevYou && you.coins !== prevYou.coins) play("clink");
-  const last = next.events[next.events.length - 1]?.text || "";
-  if (next.events.length > prev.events.length) {
-    if (/\bCoup\b|\bAssassinate/.test(last)) play("thump");
+  if (next.log.length > prev.log.length) {
+    const last = next.log[next.log.length - 1] || "";
+    if (/\bcoup/i.test(last) || /\bassassinat/i.test(last)) play("thump");
   }
-  if (
-    next.phase.type !== prev.phase.type ||
-    next.phase.window !== prev.phase.window
-  ) {
+  if (next.phaseKind !== prev.phaseKind) {
     if (
-      next.phase.type === "AwaitingActionResponse" ||
-      next.phase.type === "AwaitingBlockResponse"
+      next.phaseKind === "awaitActionChallenge" ||
+      next.phaseKind === "awaitBlock" ||
+      next.phaseKind === "awaitBlockChallenge"
     ) {
       play("chime");
     }
   }
-  if (next.phase.type === "GameOver" && prev.phase.type !== "GameOver") {
+  if (next.phaseKind === "gameOver" && prev.phaseKind !== "gameOver") {
     play("fanfare");
   }
 }
 
 function playerName(id) {
-  return (
-    latestGame?.players.find((p) => p.id === id)?.name ||
-    latestLobby?.seats.find((s) => s.id === id)?.name ||
-    id
-  );
+  return snapshot?.players.find((p) => p.id === id)?.name || id || "";
 }
 
-function actionClaim(action) {
-  switch (action.type) {
-    case "Tax":
-      return "Duke";
-    case "Assassinate":
-      return "Assassin";
-    case "Steal":
-      return "Captain";
-    case "Exchange":
-      return "Ambassador";
-    default:
-      return null;
-  }
-}
-
-function describeAction(action) {
-  const claim = actionClaim(action);
-  const target = action.targetId ? ` → ${playerName(action.targetId)}` : "";
-  const claimBit = claim ? ` (${claim})` : "";
-  return `${labelAction(action.type)}${claimBit}${target}`;
-}
-
-function labelAction(type) {
-  if (type === "ForeignAid") return "Foreign Aid";
-  return type;
-}
-
-function phaseText(game) {
-  const phase = game.phase;
-  switch (phase.type) {
-    case "AwaitingAction":
-      return `${playerName(phase.playerId)} to act`;
-    case "AwaitingActionResponse":
-      return phase.window === "challenge"
-        ? `Challenge window · ${describeAction(phase.action)}`
-        : `Block window · ${describeAction(phase.action)}`;
-    case "AwaitingBlockResponse":
-      return `${playerName(phase.blockerId)} blocks with ${phase.claim}`;
-    case "AwaitingInfluenceLoss":
-      return `${playerName(phase.playerId)} must lose influence`;
-    case "AwaitingExchangeSelection":
-      return `${playerName(phase.playerId)} is exchanging`;
-    case "GameOver":
-      return `${playerName(phase.winnerId)} wins`;
-    default:
-      return phase.type;
-  }
-}
-
-function phaseKicker(game) {
-  switch (game.phase.type) {
-    case "AwaitingAction":
+function phaseKicker(kind) {
+  switch (kind) {
+    case "awaitAction":
       return "Action";
-    case "AwaitingActionResponse":
-      return game.phase.window === "challenge" ? "Challenge" : "Block";
-    case "AwaitingBlockResponse":
+    case "awaitActionChallenge":
+      return "Challenge";
+    case "awaitBlock":
+      return "Block";
+    case "awaitBlockChallenge":
       return "Challenge block";
-    case "AwaitingInfluenceLoss":
+    case "awaitProve":
+      return "Prove";
+    case "awaitLoseInfluence":
       return "Influence";
-    case "AwaitingExchangeSelection":
+    case "awaitExchange":
       return "Exchange";
-    case "GameOver":
+    case "gameOver":
       return "Complete";
     default:
       return "Phase";
@@ -297,8 +260,8 @@ function renderMute() {
 }
 
 function render() {
-  const inRoom = Boolean(latestLobby);
-  const inGame = Boolean(latestGame);
+  const inRoom = Boolean(snapshot);
+  const inGame = Boolean(snapshot?.started);
   els.home.hidden = inRoom;
   els.lobby.hidden = !inRoom || inGame;
   els.game.hidden = !inGame;
@@ -309,13 +272,11 @@ function render() {
   renderMute();
 
   if (!inRoom) {
-    els.status.textContent =
-      ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent;
     hideArc();
     return;
   }
 
-  els.roomChip.textContent = `Room ${latestLobby.room}`;
+  els.roomChip.textContent = `Room ${snapshot.roomCode}`;
 
   if (!inGame) {
     renderLobby();
@@ -345,14 +306,16 @@ function makeCard({ character, faceDown, extraClass, onClick, pressed, compact, 
 }
 
 function renderLobby() {
-  const lobby = latestLobby;
-  els.lobbyCode.textContent = lobby.room;
-  const inviteUrl = `${location.origin}${lobby.invitePath}`;
+  els.lobbyCode.textContent = snapshot.roomCode;
+  const inviteUrl = `${location.origin}${snapshot.joinPath}`;
   els.invite.href = inviteUrl;
   els.invite.textContent = inviteUrl;
-  els.lobbyNote.textContent = lobby.twoPlayerNote;
+  els.lobbyNote.textContent =
+    snapshot.players.length === 2
+      ? "Two-player table: the starting player begins with 1 coin."
+      : "Need 2–6 seats. Hidden cards stay hidden.";
 
-  const seats = [...lobby.seats];
+  const seats = [...snapshot.players];
   while (seats.length < 2) seats.push(null);
   els.lobbySeats.replaceChildren(
     ...seats.map((seat) => {
@@ -371,24 +334,22 @@ function renderLobby() {
   );
 
   els.seatList.replaceChildren(
-    ...lobby.seats.map((seat) => {
+    ...snapshot.players.map((seat) => {
       const li = document.createElement("li");
       const bits = [seat.name];
       if (seat.host) bits.push("host");
       if (seat.bot) bits.push("bot");
       if (!seat.connected && !seat.bot) bits.push("disconnected");
-      if (seat.id === lobby.youId) bits.push("you");
+      if (seat.id === youId()) bits.push("you");
       const label = document.createElement("span");
       label.textContent = bits.join(" · ");
       li.append(label);
-      if (seat.bot && lobby.youId === lobby.hostId) {
+      if (seat.bot && isHost()) {
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "secondary";
         remove.textContent = "Remove Bot";
-        remove.addEventListener("click", () =>
-          send({ type: "removeBot", botId: seat.id }),
-        );
+        remove.addEventListener("click", () => send({ type: "removeBot", botId: seat.id }));
         li.append(remove);
       }
       return li;
@@ -396,11 +357,12 @@ function renderLobby() {
   );
 
   els.lobbyActions.replaceChildren();
-  if (lobby.youId === lobby.hostId) {
+  if (isHost()) {
     const addBot = document.createElement("button");
     addBot.type = "button";
     addBot.id = "add-bot";
     addBot.textContent = "Add Bot";
+    addBot.disabled = snapshot.players.length >= 6;
     addBot.addEventListener("click", () => send({ type: "addBot" }));
     els.lobbyActions.append(addBot);
 
@@ -408,7 +370,7 @@ function renderLobby() {
     start.type = "button";
     start.id = "start-game";
     start.textContent = "Start Game";
-    start.disabled = !lobby.canStart;
+    start.disabled = snapshot.players.length < 2;
     start.addEventListener("click", () => send({ type: "start" }));
     els.lobbyActions.append(start);
   }
@@ -416,61 +378,69 @@ function renderLobby() {
   leave.type = "button";
   leave.className = "secondary";
   leave.textContent = "Leave";
-  leave.addEventListener("click", () => send({ type: "leave" }));
+  leave.addEventListener("click", leaveTable);
   els.lobbyActions.append(leave);
   els.status.textContent = "Connected";
 }
 
-function activePlayerId(game) {
-  const phase = game.phase;
-  if (phase.type === "AwaitingAction") return phase.playerId;
-  if (phase.type === "AwaitingInfluenceLoss") return phase.playerId;
-  if (phase.type === "AwaitingExchangeSelection") return phase.playerId;
-  if (phase.type === "AwaitingBlockResponse") return phase.blockerId;
-  if (phase.type === "AwaitingActionResponse") return phase.actorId;
-  return null;
+function leaveTable() {
+  sessionToken = "";
+  playerId = "";
+  localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(PLAYER_KEY);
+  localStorage.removeItem(ROOM_KEY);
+  snapshot = null;
+  prevSnapshot = null;
+  targeting = null;
+  dealtOnce = false;
+  if (ws) {
+    ws.close();
+    ws = null;
+  }
+  history.replaceState(null, "", "/");
+  els.status.textContent = "Create or join a room.";
+  render();
 }
 
 function renderGame() {
-  const game = latestGame;
-  const you = game.players.find((p) => p.id === game.youId);
-  els.phaseHeader.textContent = phaseText(game);
-  els.phaseKicker.textContent = phaseKicker(game);
-  els.turnChip.textContent = `Turn ${game.turn}`;
-  els.meta.textContent = `Court ${game.deckCount} · Treasury ${game.treasury}${
-    game.twoPlayerStartingCoinRule ? " · 2-player coins" : ""
+  const you = snapshot.players.find((p) => p.id === youId());
+  els.phaseHeader.textContent = snapshot.phaseLabel;
+  els.phaseKicker.textContent = phaseKicker(snapshot.phaseKind);
+  els.turnChip.textContent = `Turn ${snapshot.turn}`;
+  els.meta.textContent = `Court ${snapshot.deckCount} · Treasury ${snapshot.treasury}${
+    snapshot.players.length === 2 ? " · 2-player coins" : ""
   }`;
 
-  renderPiles(game);
-  renderOpponents(game);
-  renderSelf(game, you);
-  renderStack(game);
-  renderChoices(game);
-  renderLog(game);
+  renderPiles();
+  renderOpponents();
+  renderSelf(you);
+  renderStack();
+  renderChoices();
+  renderLog();
   els.game.classList.toggle("log-open", logOpen);
 
-  const over = game.phase.type === "GameOver";
+  const over = snapshot.phaseKind === "gameOver";
   els.game.classList.toggle("game-ended", over);
   els.gameOver.hidden = !over;
   if (over) {
-    els.winnerLine.textContent = `${playerName(game.phase.winnerId)} wins`;
-    els.seedLine.textContent =
-      game.seed != null ? `Replay seed ${game.seed}` : "";
+    els.winnerLine.textContent = `${playerName(snapshot.winnerId)} wins`;
+    els.seedLine.textContent = isHost() ? "" : "Waiting for the host to rematch.";
+    els.rematch.hidden = !isHost();
   }
   els.status.textContent = "Connected";
   requestAnimationFrame(updateArc);
 }
 
-function renderPiles(game) {
-  els.courtCount.textContent = String(game.deckCount);
-  els.treasuryCount.textContent = String(game.treasury);
-  const backs = Math.min(5, Math.max(1, game.deckCount));
+function renderPiles() {
+  els.courtCount.textContent = String(snapshot.deckCount);
+  els.treasuryCount.textContent = String(snapshot.treasury);
+  const backs = Math.min(5, Math.max(1, snapshot.deckCount));
   els.courtStack.replaceChildren(
-    ...Array.from({ length: game.deckCount > 0 ? backs : 0 }, () =>
+    ...Array.from({ length: snapshot.deckCount > 0 ? backs : 0 }, () =>
       makeCard({ faceDown: true, compact: true }),
     ),
   );
-  const coins = Math.min(4, Math.max(game.treasury > 0 ? 1 : 0, Math.ceil(game.treasury / 12)));
+  const coins = Math.min(4, Math.max(snapshot.treasury > 0 ? 1 : 0, Math.ceil(snapshot.treasury / 12)));
   els.treasuryWell.replaceChildren(
     ...Array.from({ length: coins }, () => {
       const span = document.createElement("span");
@@ -480,23 +450,20 @@ function renderPiles(game) {
   );
 }
 
-function targetIdsFor(game) {
+function targetIdsFor() {
   return new Set(
     targeting
-      ? game.legal
-          .filter(
-            (c) =>
-              c.type === "DeclareAction" && c.action.type === targeting,
-          )
-          .map((c) => c.action.targetId)
+      ? snapshot.legal
+          .filter((command) => command.kind === targeting && command.target)
+          .map((command) => command.target)
       : [],
   );
 }
 
-function renderOpponents(game) {
-  const others = game.players.filter((p) => p.id !== game.youId);
-  const active = activePlayerId(game);
-  const targetIds = targetIdsFor(game);
+function renderOpponents() {
+  const others = snapshot.players.filter((p) => p.id !== youId());
+  const active = snapshot.actorId;
+  const targetIds = targetIdsFor();
 
   els.opponents.dataset.count = String(others.length);
   const mid = (others.length - 1) / 2;
@@ -522,16 +489,13 @@ function renderOpponents(game) {
           updateArc();
         });
         seat.addEventListener("click", () => {
-          const choice = game.legal.find(
-            (c) =>
-              c.type === "DeclareAction" &&
-              c.action.type === targeting &&
-              c.action.targetId === p.id,
+          const choice = snapshot.legal.find(
+            (command) => command.kind === targeting && command.target === p.id,
           );
           if (choice) {
             targeting = null;
             aimedId = null;
-            sendChoice(choice);
+            playAction(choice);
           }
         });
       }
@@ -547,11 +511,11 @@ function renderOpponents(game) {
       coins.innerHTML = `<span class="coin-icon">${coinSvg()}</span><strong>${p.coins}</strong>`;
       const cards = document.createElement("div");
       cards.className = "opp-cards";
-      for (let i = 0; i < p.faceDownCount; i++) {
+      for (let i = 0; i < p.influenceCount; i++) {
         cards.append(makeCard({ faceDown: true, compact: true }));
       }
-      for (const character of p.revealed) {
-        cards.append(makeCard({ character, extraClass: "revealed-loss", compact: true }));
+      for (const card of p.revealed) {
+        cards.append(makeCard({ character: titleRole(card.role), extraClass: "revealed-loss", compact: true }));
       }
       seat.append(avatar, name, coins, cards);
       return seat;
@@ -559,44 +523,52 @@ function renderOpponents(game) {
   );
 }
 
-function renderSelf(game, you) {
+function renderSelf(you) {
   if (!you) return;
   fillAvatar(els.selfAvatar, you.id, you.name);
   els.selfName.textContent = you.name;
   els.selfCoins.textContent = String(you.coins);
   els.selfCoinIcon.innerHTML = coinSvg();
 
+  const ownCards = snapshot.you?.cards ?? [];
   els.selfRevealed.replaceChildren(
-    ...you.revealed.map((character) =>
-      makeCard({ character, extraClass: "revealed-loss", compact: true }),
+    ...you.revealed.map((card) =>
+      makeCard({ character: titleRole(card.role), extraClass: "revealed-loss", compact: true }),
     ),
   );
 
-  const loseChoices = game.legal.filter((c) => c.type === "LoseInfluence");
+  const revealChoices = snapshot.legal.filter((command) => command.kind === "reveal");
+  const proveChoices = snapshot.legal.filter((command) => command.kind === "prove");
   const canLose =
-    game.phase.type === "AwaitingInfluenceLoss" &&
-    game.phase.playerId === game.youId;
-  els.handPrompt.hidden = !canLose;
-  els.handPrompt.textContent = canLose ? "Choose a card to reveal" : "";
+    snapshot.phaseKind === "awaitLoseInfluence" && snapshot.influenceLossPlayerId === youId();
+  const canProve = snapshot.phaseKind === "awaitProve" && snapshot.proveClaimantId === youId();
+  els.handPrompt.hidden = !(canLose || canProve);
+  els.handPrompt.textContent = canLose
+    ? "Choose a card to reveal"
+    : canProve
+      ? "Prove the claim, or concede"
+      : "";
 
   const dealing = !dealtOnce;
-  if (you.influence?.length) {
+  if (ownCards.length) {
     els.hand.replaceChildren(
-      ...you.influence.map((character, index) => {
-        const lose = loseChoices.find((c) => c.cardIndex === index);
+      ...ownCards.map((card, index) => {
+        const reveal = revealChoices.find((command) => command.influenceIndex === index);
+        const prove = proveChoices.find((command) => command.influenceIndex === index);
+        const choice = reveal || prove;
         return makeCard({
-          character,
-          extraClass: canLose ? "selectable" : "",
+          character: titleRole(card.role),
+          extraClass: choice ? "selectable" : "",
           dealing,
-          onClick: lose ? () => sendChoice(lose) : undefined,
+          onClick: choice ? () => playAction(choice) : undefined,
         });
       }),
     );
     dealtOnce = true;
   } else if (you.revealed.length) {
     els.hand.replaceChildren(
-      ...you.revealed.map((character) =>
-        makeCard({ character, extraClass: "revealed-loss" }),
+      ...you.revealed.map((card) =>
+        makeCard({ character: titleRole(card.role), extraClass: "revealed-loss" }),
       ),
     );
     els.selfRevealed.replaceChildren();
@@ -604,81 +576,50 @@ function renderSelf(game, you) {
     els.hand.replaceChildren();
     const note = document.createElement("p");
     note.className = "note";
-    note.textContent = you.alive
-      ? "No influence remaining."
-      : "Spectating. Hidden cards stay hidden.";
+    note.textContent =
+      snapshot.you?.role === "spectator"
+        ? "Spectating. Hidden cards stay hidden."
+        : "No influence remaining.";
     els.hand.append(note);
   }
 }
 
-function stackEntries(game) {
-  const phase = game.phase;
+function stackEntries() {
   const entries = [];
+  const waiting = snapshot.waitingOn.length
+    ? `Waiting on ${snapshot.waitingOn.map(playerName).join(", ")}`
+    : "Resolving";
   if (
-    phase.type === "AwaitingActionResponse" ||
-    phase.type === "AwaitingBlockResponse"
+    snapshot.phaseKind === "awaitActionChallenge" ||
+    snapshot.phaseKind === "awaitBlock" ||
+    snapshot.phaseKind === "awaitBlockChallenge" ||
+    snapshot.phaseKind === "awaitProve"
   ) {
-    const claim = actionClaim(phase.action);
-    const claimBit = claim ? ` (${claim})` : "";
-    const target = phase.action.targetId
-      ? ` → ${playerName(phase.action.targetId)}`
-      : "";
     entries.push({
-      title: `${labelAction(phase.action.type)}${claimBit}`,
-      who: `${playerName(phase.actorId)}${target}`,
-      pending: phase.type === "AwaitingActionResponse",
-    });
-  }
-  if (phase.type === "AwaitingActionResponse" && phase.window === "challenge") {
-    entries.push({
-      title: "Challenge?",
-      who: waitingText(phase.waitingOn),
+      title: snapshot.phaseLabel,
+      who: waiting,
       pending: true,
     });
   }
-  if (phase.type === "AwaitingActionResponse" && phase.window === "block") {
-    entries.push({
-      title: "Block?",
-      who: waitingText(phase.waitingOn),
-      pending: true,
-    });
-  }
-  if (phase.type === "AwaitingBlockResponse") {
-    entries.push({
-      title: `Block (${phase.claim})`,
-      who: playerName(phase.blockerId),
-      pending: false,
-    });
-    entries.push({
-      title: "Challenge?",
-      who: waitingText(phase.waitingOn),
-      pending: true,
-    });
-  }
-  if (phase.type === "AwaitingInfluenceLoss") {
+  if (snapshot.phaseKind === "awaitLoseInfluence") {
     entries.push({
       title: "Lose influence",
-      who: `${playerName(phase.playerId)} · ${phase.reason}`,
+      who: playerName(snapshot.influenceLossPlayerId),
       pending: true,
     });
   }
-  if (phase.type === "AwaitingExchangeSelection") {
+  if (snapshot.phaseKind === "awaitExchange") {
     entries.push({
       title: "Exchange",
-      who: playerName(phase.playerId),
+      who: playerName(snapshot.exchangePlayerId),
       pending: true,
     });
   }
   return entries;
 }
 
-function waitingText(ids) {
-  if (!ids?.length) return "Resolving";
-  return `Waiting on ${ids.map(playerName).join(", ")}`;
-}
-
-function renderStack(game) {
-  const entries = stackEntries(game);
+function renderStack() {
+  const entries = stackEntries();
   const show = entries.length > 0;
   els.stackRail.hidden = !show;
   els.game.classList.toggle("stack-open", show);
@@ -699,54 +640,68 @@ function renderStack(game) {
   );
 }
 
-function groupedActions(game) {
+function groupedActions() {
   const groups = [];
   const seen = new Set();
-  for (const choice of game.legal) {
-    if (choice.type !== "DeclareAction") continue;
-    const type = choice.action.type;
-    if (seen.has(type)) continue;
-    seen.add(type);
-    const matches = game.legal.filter(
-      (c) => c.type === "DeclareAction" && c.action.type === type,
-    );
-    groups.push({ type, matches, label: untargetedLabel(type) });
+  for (const command of snapshot.legal) {
+    if (!ACTION_ORDER.includes(command.kind)) continue;
+    if (seen.has(command.kind)) continue;
+    seen.add(command.kind);
+    const matches = snapshot.legal.filter((entry) => entry.kind === command.kind);
+    groups.push({ kind: command.kind, matches, label: untargetedLabel(command.kind) });
   }
   return groups;
 }
 
-function untargetedLabel(type) {
-  switch (type) {
-    case "Income":
+function untargetedLabel(kind) {
+  switch (kind) {
+    case "income":
       return "1 · Income (+1)";
-    case "ForeignAid":
+    case "foreignAid":
       return "2 · Foreign Aid (+2)";
-    case "Coup":
+    case "coup":
       return "3 · Coup (7)";
-    case "Tax":
+    case "tax":
       return "4 · Tax as Duke (+3)";
-    case "Assassinate":
+    case "assassinate":
       return "5 · Assassinate (3)";
-    case "Steal":
+    case "steal":
       return "6 · Steal";
-    case "Exchange":
+    case "exchange":
       return "7 · Exchange as Ambassador";
     default:
-      return type;
+      return kind;
   }
 }
 
-function actionAvailability(game, you, type) {
-  const legal = game.legal.some(
-    (c) => c.type === "DeclareAction" && c.action.type === type,
-  );
+function actionAvailability(you, kind) {
+  const legal = snapshot.legal.some((command) => command.kind === kind);
   if (legal) return "legal";
-  if (type === "Coup" && (you?.coins ?? 0) < 7) return "unaffordable";
-  if (type === "Assassinate" && (you?.coins ?? 0) < 3) return "unaffordable";
+  if (kind === "coup" && (you?.coins ?? 0) < 7) return "unaffordable";
+  if (kind === "assassinate" && (you?.coins ?? 0) < 3) return "unaffordable";
   return "blocked-action";
 }
 
-function renderChoices(game) {
+function responseLabel(command) {
+  switch (command.kind) {
+    case "challenge":
+      return "Challenge";
+    case "pass":
+      return "Pass";
+    case "block":
+      return `Block as ${titleRole(command.role)}`;
+    case "concede":
+      return "Concede";
+    case "prove": {
+      const card = snapshot.you?.cards[command.influenceIndex];
+      return `Prove ${titleRole(card?.role ?? "claim")}`;
+    }
+    default:
+      return command.kind;
+  }
+}
+
+function renderChoices() {
   els.actionTray.replaceChildren();
   els.actionTray.hidden = true;
   els.exchange.hidden = true;
@@ -755,43 +710,45 @@ function renderChoices(game) {
   els.phasePass.disabled = true;
   els.phasePass.textContent = "Pass";
 
-  const pass = game.legal.find((c) => c.type === "Pass");
+  const pass = snapshot.legal.find((command) => command.kind === "pass");
   if (pass) {
     els.phasePass.disabled = false;
-    els.phasePass.onclick = () => sendChoice(pass);
-  } else if (game.phase.type === "AwaitingAction" && game.phase.playerId === game.youId) {
+    els.phasePass.onclick = () => playAction(pass);
+  } else if (snapshot.phaseKind === "awaitAction" && snapshot.actorId === youId()) {
     els.phasePass.textContent = "Your turn";
-  } else if (game.phase.type === "GameOver") {
+  } else if (snapshot.phaseKind === "gameOver") {
     els.phasePass.textContent = "Game over";
   } else {
     els.phasePass.textContent = "Waiting";
   }
 
-  if (game.phase.type !== "AwaitingExchangeSelection") {
+  if (snapshot.phaseKind !== "awaitExchange") {
     exchangeKeep = new Set();
   }
 
-  if (
-    game.phase.type === "AwaitingExchangeSelection" &&
-    game.phase.playerId === game.youId &&
-    game.phase.pool
-  ) {
+  const exchanging =
+    snapshot.phaseKind === "awaitExchange" &&
+    snapshot.exchangePlayerId === youId() &&
+    snapshot.you?.exchangeDrawn;
+  if (exchanging) {
     els.exchange.hidden = false;
-    const keepCount = game.phase.keepCount ?? 0;
+    const keepCount = snapshot.you.cards.length;
+    const pool = [...snapshot.you.cards, ...snapshot.you.exchangeDrawn];
+    if (exchangeKeep.size === 0) {
+      for (const card of snapshot.you.cards) exchangeKeep.add(card.id);
+    }
     els.exchangePrompt.textContent = `Keep exactly ${keepCount} card${keepCount === 1 ? "" : "s"}. Court draws are included.`;
     els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
     els.exchangePool.replaceChildren(
-      ...game.phase.pool.map((character, index) =>
+      ...pool.map((card) =>
         makeCard({
-          character,
-          extraClass: exchangeKeep.has(index) ? "kept selectable" : "selectable",
-          pressed: exchangeKeep.has(index),
+          character: titleRole(card.role),
+          extraClass: exchangeKeep.has(card.id) ? "kept selectable" : "selectable",
+          pressed: exchangeKeep.has(card.id),
           onClick: () => {
-            if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-            else if (exchangeKeep.size < keepCount) {
-              exchangeKeep.add(index);
-            }
-            renderChoices(game);
+            if (exchangeKeep.has(card.id)) exchangeKeep.delete(card.id);
+            else if (exchangeKeep.size < keepCount) exchangeKeep.add(card.id);
+            renderChoices();
           },
         }),
       ),
@@ -800,29 +757,30 @@ function renderChoices(game) {
     return;
   }
 
-  const responseChoices = game.legal.filter((c) =>
-    ["Challenge", "Pass", "Block"].includes(c.type),
+  const responseChoices = snapshot.legal.filter((command) =>
+    ["challenge", "pass", "block", "concede", "prove"].includes(command.kind),
   );
   if (responseChoices.length) {
-    for (const choice of responseChoices) {
+    for (const command of responseChoices) {
+      if (command.kind === "prove") continue;
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = choice.label;
-      if (choice.type === "Challenge") button.className = "challenge";
-      if (choice.type === "Block") button.className = "block";
-      if (choice.type === "Pass") button.className = "pass";
-      button.addEventListener("click", () => sendChoice(choice));
+      button.textContent = responseLabel(command);
+      if (command.kind === "challenge") button.className = "challenge";
+      if (command.kind === "block") button.className = "block";
+      if (command.kind === "pass" || command.kind === "concede") button.className = "pass";
+      button.addEventListener("click", () => playAction(command));
       els.stackActions.append(button);
     }
   }
 
-  if (game.phase.type === "AwaitingAction" && game.phase.playerId === game.youId) {
-    const you = game.players.find((p) => p.id === game.youId);
+  if (snapshot.phaseKind === "awaitAction" && snapshot.actorId === youId()) {
+    const you = snapshot.players.find((p) => p.id === youId());
     const forced = (you?.coins ?? 0) >= 10;
     els.actionTray.hidden = false;
     if (targeting) {
       els.targetHint.hidden = false;
-      els.targetHint.textContent = `Aim ${labelAction(targeting)} — choose a rival`;
+      els.targetHint.textContent = `Aim ${untargetedLabel(targeting).replace(/^\d · /, "")} — choose a rival`;
       const cancel = document.createElement("button");
       cancel.type = "button";
       cancel.className = "secondary";
@@ -834,16 +792,16 @@ function renderChoices(game) {
       });
       els.actionTray.append(cancel);
     }
-    const groups = groupedActions(game);
-    for (const type of ACTION_ORDER) {
-      const group = groups.find((g) => g.type === type);
+    const groups = groupedActions();
+    for (const kind of ACTION_ORDER) {
+      const group = groups.find((entry) => entry.kind === kind);
       const button = document.createElement("button");
       button.type = "button";
-      button.dataset.action = type;
-      button.textContent = untargetedLabel(type);
-      const avail = actionAvailability(game, you, type);
+      button.dataset.action = kind;
+      button.textContent = untargetedLabel(kind);
+      const avail = actionAvailability(you, kind);
       button.classList.add(avail);
-      if (forced && type === "Coup") button.classList.add("forced");
+      if (forced && kind === "coup") button.classList.add("forced");
       if (!group) {
         button.disabled = true;
         els.actionTray.append(button);
@@ -851,12 +809,12 @@ function renderChoices(game) {
       }
       button.addEventListener("click", () => {
         play("click");
-        if (!group.matches[0].action.targetId) {
-          sendChoice(group.matches[0]);
+        if (!group.matches[0].target) {
+          playAction(group.matches[0]);
           return;
         }
-        targeting = group.type;
-        aimedId = group.matches[0]?.action.targetId ?? null;
+        targeting = group.kind;
+        aimedId = group.matches[0]?.target ?? null;
         renderGame();
       });
       els.actionTray.append(button);
@@ -866,14 +824,14 @@ function renderChoices(game) {
   }
 }
 
-function renderLog(game) {
+function renderLog() {
   els.feed.hidden = !logOpen;
   els.logToggle.setAttribute("aria-expanded", logOpen ? "true" : "false");
   els.logToggle.textContent = logOpen ? "Hide log" : "Move log";
   els.feed.replaceChildren(
-    ...game.events.map((event) => {
+    ...snapshot.log.map((line) => {
       const li = document.createElement("li");
-      li.textContent = String(event.text).replaceAll("ForeignAid", "Foreign Aid");
+      li.textContent = line;
       return li;
     }),
   );
@@ -885,13 +843,11 @@ function hideArc() {
 }
 
 function updateArc() {
-  if (!latestGame || !targeting) {
+  if (!snapshot?.started || !targeting) {
     hideArc();
     return;
   }
-  const targetId =
-    aimedId ||
-    [...targetIdsFor(latestGame)][0];
+  const targetId = aimedId || [...targetIdsFor()][0];
   const seat = targetId
     ? els.opponents.querySelector(`[data-player-id="${CSS.escape(targetId)}"]`)
     : null;
@@ -917,68 +873,36 @@ function updateArc() {
   els.targetArcHead.setAttribute("cy", String(y2));
 }
 
-function sendChoice(choice) {
+function playAction(command) {
   targeting = null;
   aimedId = null;
   hideArc();
-  if (choice.type === "DeclareAction") {
-    if (choice.action.type === "Coup" || choice.action.type === "Assassinate") {
-      play("thump");
-    } else {
-      play("flick");
-    }
-    send({ type: "command", command: { type: "DeclareAction", action: choice.action } });
-    return;
-  }
-  if (choice.type === "Challenge") {
-    play("chime");
-    send({ type: "command", command: { type: "Challenge" } });
-    return;
-  }
-  if (choice.type === "Pass") {
-    send({ type: "command", command: { type: "Pass" } });
-    return;
-  }
-  if (choice.type === "Block") {
-    play("chime");
-    send({ type: "command", command: { type: "Block", claim: choice.claim } });
-    return;
-  }
-  if (choice.type === "LoseInfluence") {
-    play("flick");
-    send({
-      type: "command",
-      command: { type: "LoseInfluence", cardIndex: choice.cardIndex },
-    });
-    return;
-  }
-  if (choice.type === "Exchange") {
-    send({
-      type: "command",
-      command: { type: "Exchange", keepIndices: choice.keepIndices },
-    });
-  }
+  if (command.kind === "coup" || command.kind === "assassinate") play("thump");
+  else if (command.kind === "challenge" || command.kind === "block") play("chime");
+  else if (command.kind !== "pass" && command.kind !== "concede") play("flick");
+  sendCommand(command);
 }
 
 function confirmExchange() {
-  if (!latestGame || latestGame.phase.type !== "AwaitingExchangeSelection") return;
-  const keepCount = latestGame.phase.keepCount ?? 0;
+  if (!snapshot || snapshot.phaseKind !== "awaitExchange" || !snapshot.you?.exchangeDrawn) return;
+  const keepCount = snapshot.you.cards.length;
   if (exchangeKeep.size !== keepCount) {
     showError(`Keep exactly ${keepCount} card(s)`);
     return;
   }
-  send({
-    type: "command",
-    command: { type: "Exchange", keepIndices: [...exchangeKeep].sort((a, b) => a - b) },
-  });
+  const pool = [...snapshot.you.cards, ...snapshot.you.exchangeDrawn];
+  const returned = pool.filter((card) => !exchangeKeep.has(card.id)).map((card) => card.id);
+  if (returned.length !== 2) {
+    showError("Return exactly two cards.");
+    return;
+  }
+  sendCommand({ kind: "returnCards", cardIds: [returned[0], returned[1]] });
   exchangeKeep = new Set();
 }
 
 function fillRulesRoles() {
   els.rulesRoles.replaceChildren(
-    ...Object.keys(CHARACTERS).map((character) =>
-      makeCard({ character }),
-    ),
+    ...Object.keys(CHARACTERS).map((character) => makeCard({ character, compact: false })),
   );
 }
 
@@ -997,29 +921,34 @@ function displayName() {
 
 document.getElementById("create").addEventListener("click", () => {
   unlockAudio();
-  send({ type: "create", name: displayName() });
+  void post("/api/rooms", { name: displayName() })
+    .then(remember)
+    .catch((error) => showError(error instanceof Error ? error.message : "create failed"));
 });
 document.getElementById("join").addEventListener("click", () => {
   unlockAudio();
-  send({ type: "join", room: els.room.value, name: displayName() });
+  const code = els.room.value.trim().toUpperCase();
+  void post(`/api/rooms/${code}/join`, { name: displayName() })
+    .then(remember)
+    .catch((error) => showError(error instanceof Error ? error.message : "join failed"));
 });
 document.getElementById("copy-invite").addEventListener("click", async () => {
-  if (!latestLobby) return;
-  await navigator.clipboard.writeText(`${location.origin}${latestLobby.invitePath}`);
+  if (!snapshot) return;
+  await navigator.clipboard.writeText(`${location.origin}${snapshot.joinPath}`);
   play("click");
 });
 els.copyCode.addEventListener("click", async () => {
-  if (!latestLobby) return;
-  await navigator.clipboard.writeText(latestLobby.room);
+  if (!snapshot) return;
+  await navigator.clipboard.writeText(snapshot.roomCode);
   play("click");
 });
-els.leaveTop.addEventListener("click", () => send({ type: "leave" }));
+els.leaveTop.addEventListener("click", leaveTable);
 els.rematch.addEventListener("click", () => send({ type: "rematch" }));
 els.exchangeConfirm.addEventListener("click", confirmExchange);
 els.logToggle.addEventListener("click", () => {
   logOpen = !logOpen;
   els.game.classList.toggle("log-open", logOpen);
-  if (latestGame) renderLog(latestGame);
+  if (snapshot?.started) renderLog();
 });
 els.mute.addEventListener("click", () => {
   unlockAudio();
@@ -1046,55 +975,54 @@ document.addEventListener("keydown", (event) => {
     if (targeting) {
       targeting = null;
       aimedId = null;
-      if (latestGame) renderGame();
+      if (snapshot?.started) renderGame();
     }
     return;
   }
-  if (!latestGame) return;
+  if (!snapshot?.started) return;
   if (key >= "1" && key <= "7") {
     if (targeting) {
-      const targets = [...targetIdsFor(latestGame)];
+      const targets = [...targetIdsFor()];
       const id = targets[Number(key) - 1];
-      const choice = latestGame.legal.find(
-        (c) =>
-          c.type === "DeclareAction" &&
-          c.action.type === targeting &&
-          c.action.targetId === id,
+      const choice = snapshot.legal.find(
+        (command) => command.kind === targeting && command.target === id,
       );
-      if (choice) sendChoice(choice);
+      if (choice) playAction(choice);
       return;
     }
-    const type = ACTION_ORDER[Number(key) - 1];
-    const button = els.actionTray.querySelector(`[data-action="${type}"]`);
+    const kind = ACTION_ORDER[Number(key) - 1];
+    const button = els.actionTray.querySelector(`[data-action="${kind}"]`);
     if (button && !button.disabled) button.click();
     return;
   }
   if (key === "c") {
-    const challenge = latestGame.legal.find((c) => c.type === "Challenge");
-    if (challenge) sendChoice(challenge);
+    const challenge = snapshot.legal.find((command) => command.kind === "challenge");
+    if (challenge) playAction(challenge);
   }
   if (key === "p") {
-    const pass = latestGame.legal.find((c) => c.type === "Pass");
-    if (pass) sendChoice(pass);
+    const pass = snapshot.legal.find((command) => command.kind === "pass");
+    if (pass) playAction(pass);
   }
   if (key === "b") {
-    const block = latestGame.legal.find((c) => c.type === "Block");
-    if (block) sendChoice(block);
+    const block = snapshot.legal.find((command) => command.kind === "block");
+    if (block) playAction(block);
   }
   if (key === "enter") confirmExchange();
 });
 
-const params = new URLSearchParams(location.search);
-if (params.get("room")) {
-  els.room.value = params.get("room").toUpperCase();
+const pathCode = location.pathname.match(/^\/r\/([A-Za-z]{4})$/);
+if (pathCode?.[1]) {
+  els.room.value = pathCode[1].toUpperCase();
 }
-if (session?.name) {
-  els.name.value = session.name;
-} else {
-  els.name.value = "Player";
-}
+els.name.value = localStorage.getItem(NAME_KEY) || "Player";
+els.name.maxLength = 24;
+els.room.maxLength = 4;
 
 preloadArt();
 fillRulesRoles();
-connect();
+if (sessionToken && localStorage.getItem(ROOM_KEY)) {
+  connect();
+} else {
+  els.status.textContent = "Create or join a room.";
+}
 render();
