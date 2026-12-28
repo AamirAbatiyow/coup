@@ -177,7 +177,11 @@ button {
 button:hover,
 button:focus-visible {
   border-color: var(--gold);
-  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
 }
 
 button:disabled {
@@ -360,6 +364,18 @@ button:disabled {
   animation: pulse-ring 1.8s ease-in-out infinite;
 }
 
+.seat.active .avatar {
+  box-shadow:
+    0 0 0 3px rgba(240, 217, 160, 0.9),
+    0 0 18px var(--glow);
+}
+
+.seat.winner .seat-card,
+.seat.winner .avatar {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.55);
+}
+
 .seat.you .avatar {
   outline: 2px solid var(--gold-soft);
 }
@@ -379,7 +395,8 @@ button:disabled {
   font-family: Cinzel, serif;
   font-weight: 700;
   color: #140f0a;
-  background: hsl(var(--hue, 40) 42% 62%);
+  background: hsl(var(--hue, 40) 48% 52%);
+  color: #f7eed8;
   border: 2px solid rgba(244, 234, 215, 0.7);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
@@ -394,7 +411,7 @@ button:disabled {
 }
 
 .poker-table[data-seats="6"] {
-  height: min(540px, 62vh);
+  height: min(460px, 50vh);
   width: min(940px, 80vw);
 }
 
@@ -512,13 +529,13 @@ button:disabled {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  min-height: 128px;
+  min-height: 118px;
   perspective: 800px;
 }
 
 .play-card {
-  width: 100px;
-  height: 136px;
+  width: 96px;
+  height: 130px;
   margin: 0 -12px;
   border-radius: 10px;
   border: 1px solid #c4a46a;
@@ -651,7 +668,21 @@ button:disabled {
 
 #lobby .table-stage,
 #game .table-stage {
-  padding-top: 2.2rem;
+  padding-top: 1.5rem;
+}
+
+#game .scene-head h2 {
+  font-size: 1.05rem;
+  margin: 0.1rem 0;
+}
+
+#game #meta {
+  display: none;
+}
+
+#game .choices button {
+  padding: 0.4rem 0.7rem;
+  min-height: 2.15rem;
 }
 
 #lobby-actions {

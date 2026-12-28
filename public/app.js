@@ -296,8 +296,15 @@ function placeSeat(node, index, total) {
   const point = seatPoint(index, total);
   node.style.left = point.left;
   node.style.top = point.top;
-  const table = node.closest(".poker-table");
+}
+
+function markTableSeats(listEl, total) {
+  const table = listEl.closest(".poker-table");
   if (table) table.dataset.seats = String(total);
+}
+
+function seatHue(name, index) {
+  return (hashHue(name) + index * 53) % 360;
 }
 
 function renderLobby() {
@@ -309,6 +316,7 @@ function renderLobby() {
   els.lobbyNote.textContent = lobby.twoPlayerNote;
 
   const seats = orderedAroundYou(lobby.seats, lobby.youId);
+  markTableSeats(els.seatList, Math.max(seats.length, 2));
   els.seatList.replaceChildren(
     ...seats.map((seat, index) => {
       const li = document.createElement("li");
@@ -319,7 +327,7 @@ function renderLobby() {
       card.className = "seat-card";
       const avatar = document.createElement("div");
       avatar.className = "avatar";
-      avatar.style.setProperty("--hue", String(hashHue(seat.name)));
+      avatar.style.setProperty("--hue", String(seatHue(seat.name, index)));
       avatar.textContent = initials(seat.name);
       const name = document.createElement("div");
       name.className = "seat-name";
@@ -385,17 +393,26 @@ function renderGame() {
   els.potKicker.textContent =
     game.phase.type === "GameOver" ? "Hand over" : "On the felt";
   els.potTitle.textContent = phaseText(game);
-  els.potMeta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}`;
+  els.potMeta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
+    game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""
+  }`;
   els.potChips.replaceChildren(renderChipStacks(game.treasury, true));
 
   const seated = orderedAroundYou(game.players, game.youId);
+  markTableSeats(els.players, seated.length);
   els.players.replaceChildren(
     ...seated.map((p, index) => {
       const li = document.createElement("li");
       li.className = "seat";
       if (p.id === game.youId) li.classList.add("you");
       if (!p.alive) li.classList.add("dead");
-      if (glowing.has(p.id)) li.classList.add("active");
+      if (glowing.has(p.id) && game.phase.type !== "GameOver") {
+        li.classList.add("active");
+        li.setAttribute("aria-current", "true");
+      }
+      if (game.phase.type === "GameOver" && p.id === game.phase.winnerId) {
+        li.classList.add("winner");
+      }
       placeSeat(li, index, seated.length);
       li.setAttribute(
         "aria-label",
@@ -406,7 +423,7 @@ function renderGame() {
       card.className = "seat-card";
       const avatar = document.createElement("div");
       avatar.className = "avatar";
-      avatar.style.setProperty("--hue", String(hashHue(p.name)));
+      avatar.style.setProperty("--hue", String(seatHue(p.name, index)));
       avatar.textContent = initials(p.name);
       const name = document.createElement("div");
       name.className = "seat-name";
