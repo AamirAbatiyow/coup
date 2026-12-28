@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" width="120" height="168" role="img" aria-labelledby="cb-title cb-desc">
+  <title id="cb-title">Syndicate influence card back</title>
+  <desc id="cb-desc">Face-down Coup influence card. Holographic syndicate seal. No character identity is shown.</desc>
+  <defs>
+    <linearGradient id="cb-stock" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#141820"/>
+      <stop offset="0.42" stop-color="#090b11"/>
+      <stop offset="1" stop-color="#05060a"/>
+    </linearGradient>
+    <linearGradient id="cb-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9af8ff"/>
+      <stop offset="0.28" stop-color="#3ad4ff"/>
+      <stop offset="0.52" stop-color="#ff4adf"/>
+      <stop offset="0.78" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#7af7ff"/>
+    </linearGradient>
+    <linearGradient id="cb-inner" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1aa8c4"/>
+      <stop offset="0.5" stop-color="#7af7ff"/>
+      <stop offset="1" stop-color="#ff6ae6"/>
+    </linearGradient>
+    <linearGradient id="cb-holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3ef0ff" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#3ef0ff" stop-opacity="0.2"/>
+      <stop offset="0.4" stop-color="#ff2bd6" stop-opacity="0.16"/>
+      <stop offset="0.58" stop-color="#ffe08a" stop-opacity="0.14"/>
+      <stop offset="0.78" stop-color="#3ef0ff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ff2bd6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cb-sheen" x1="0" y1="0" x2="1" y2="0.18">
+      <stop offset="0.3" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="0.54" stop-color="#9af8ff" stop-opacity="0.1"/>
+      <stop offset="0.68" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cb-seal" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#e8ffff"/>
+      <stop offset="0.38" stop-color="#3ef0ff"/>
+      <stop offset="0.68" stop-color="#ff4adf"/>
+      <stop offset="1" stop-color="#ffe08a"/>
+    </linearGradient>
+    <radialGradient id="cb-core" cx="50%" cy="44%" r="52%">
+      <stop offset="0" stop-color="#1a3344"/>
+      <stop offset="0.5" stop-color="#0b121c"/>
+      <stop offset="1" stop-color="#07080d"/>
+    </radialGradient>
+    <radialGradient id="cb-bloom" cx="50%" cy="48%" r="46%">
+      <stop offset="0" stop-color="#3ef0ff" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#ff2bd6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cb-hex" width="14" height="24.248" patternUnits="userSpaceOnUse">
+      <path d="M7 0.6 L13.4 4.3 L13.4 11.7 L7 15.4 L0.6 11.7 L0.6 4.3 Z" fill="none" stroke="#1c4a58" stroke-width="0.45"/>
+      <path d="M7 12.7 L13.4 16.4 L13.4 23.8 L7 27.5 L0.6 23.8 L0.6 16.4 Z" fill="none" stroke="#1c4a58" stroke-width="0.45"/>
+    </pattern>
+    <pattern id="cb-scan" width="120" height="3" patternUnits="userSpaceOnUse">
+      <rect width="120" height="1" fill="#9ef6ff" opacity="0.05"/>
+    </pattern>
+    <pattern id="cb-foil" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="6" height="18" fill="#3ef0ff" opacity="0.06"/>
+      <rect x="6" width="5" height="18" fill="#ff4adf" opacity="0.045"/>
+      <rect x="11" width="7" height="18" fill="#ffe08a" opacity="0.035"/>
+    </pattern>
+    <clipPath id="cb-clip">
+      <rect x="3" y="3" width="114" height="162" rx="9"/>
+    </clipPath>
+    <filter id="cb-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.15" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="1.2" y="1.2" width="117.6" height="165.6" rx="10.2" fill="#030407"/>
+  <rect x="3" y="3" width="114" height="162" rx="9" fill="url(#cb-stock)"/>
+
+  <g clip-path="url(#cb-clip)">
+    <rect x="3" y="3" width="114" height="162" fill="url(#cb-hex)" opacity="0.9"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#cb-foil)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#cb-holo)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#cb-bloom)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#cb-scan)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#cb-sheen)"/>
+
+    <g fill="none" stroke="#2aa8b8" stroke-width="0.55" opacity="0.72">
+      <path d="M12 48 H18 V56 H14 V70 H18"/>
+      <path d="M108 48 H102 V56 H106 V70 H102"/>
+      <path d="M12 98 H18 V110 H14 V122 H18"/>
+      <path d="M108 98 H102 V110 H106 V122 H102"/>
+    </g>
+    <g fill="#3ef0ff">
+      <circle cx="18" cy="48" r="1.05"/>
+      <circle cx="102" cy="48" r="1.05"/>
+      <circle cx="18" cy="122" r="1.05"/>
+      <circle cx="102" cy="122" r="1.05"/>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+      <text x="60" y="20.6" fill="#7af7ff" font-size="5.1" letter-spacing="1.55">SYNDICATE</text>
+      <text x="60" y="148.6" fill="#ff8ae8" font-size="5.2" letter-spacing="1.4">SEALED</text>
+      <text x="60" y="157.4" fill="#6f93a0" font-size="3.8" letter-spacing="1.15">INFLUENCE</text>
+    </g>
+    <line x1="28" y1="24.4" x2="92" y2="24.4" stroke="#2f7380" stroke-width="0.55" opacity="0.85"/>
+    <line x1="30" y1="140.4" x2="90" y2="140.4" stroke="#2f7380" stroke-width="0.5" opacity="0.75"/>
+
+    <!-- Chromatic hologram ghosts -->
+    <circle cx="58.7" cy="81.2" r="34.2" fill="none" stroke="#3ef0ff" stroke-opacity="0.28" stroke-width="0.7"/>
+    <circle cx="61.3" cy="80.4" r="34.2" fill="none" stroke="#ff4adf" stroke-opacity="0.26" stroke-width="0.7"/>
+
+    <g filter="url(#cb-glow)">
+      <circle cx="60" cy="81" r="33.6" fill="url(#cb-core)" stroke="url(#cb-seal)" stroke-width="1.4"/>
+      <circle cx="60" cy="81" r="29.4" fill="none" stroke="#3ef0ff" stroke-width="0.45" opacity="0.55" stroke-dasharray="1.4 2.2"/>
+      <circle cx="60" cy="81" r="24.6" fill="none" stroke="#ff4adf" stroke-width="0.7" opacity="0.72"/>
+
+      <polygon points="60,55.2 82.4,68.1 82.4,93.9 60,106.8 37.6,93.9 37.6,68.1" fill="none" stroke="url(#cb-seal)" stroke-width="1.1"/>
+
+      <g fill="#081018" stroke="#7af7ff" stroke-width="0.9">
+        <circle cx="60" cy="55.2" r="3.15"/>
+        <circle cx="82.4" cy="68.1" r="3.15"/>
+        <circle cx="82.4" cy="93.9" r="3.15"/>
+        <circle cx="60" cy="106.8" r="3.15"/>
+        <circle cx="37.6" cy="93.9" r="3.15"/>
+        <circle cx="37.6" cy="68.1" r="3.15"/>
+      </g>
+      <g fill="#ff4adf">
+        <circle cx="60" cy="55.2" r="1.15"/>
+        <circle cx="82.4" cy="68.1" r="1.15"/>
+        <circle cx="82.4" cy="93.9" r="1.15"/>
+        <circle cx="60" cy="106.8" r="1.15"/>
+        <circle cx="37.6" cy="93.9" r="1.15"/>
+        <circle cx="37.6" cy="68.1" r="1.15"/>
+      </g>
+
+      <g stroke="#3ef0ff" stroke-width="0.55" opacity="0.78">
+        <line x1="60" y1="58.4" x2="60" y2="71.2"/>
+        <line x1="79.6" y1="69.7" x2="68.4" y2="76.2"/>
+        <line x1="79.6" y1="92.3" x2="68.4" y2="85.8"/>
+        <line x1="60" y1="103.6" x2="60" y2="90.8"/>
+        <line x1="40.4" y1="92.3" x2="51.6" y2="85.8"/>
+        <line x1="40.4" y1="69.7" x2="51.6" y2="76.2"/>
+      </g>
+
+      <polygon points="60,70.4 69.2,75.7 69.2,86.3 60,91.6 50.8,86.3 50.8,75.7" fill="#0a1520" stroke="#ffe08a" stroke-width="0.9"/>
+      <circle cx="60" cy="81" r="4.4" fill="none" stroke="#7af7ff" stroke-width="0.8"/>
+      <circle cx="60" cy="81" r="1.7" fill="#ff4adf"/>
+
+      <g stroke="#ffe08a" stroke-width="0.7" opacity="0.88">
+        <line x1="60" y1="45.2" x2="60" y2="49.4"/>
+        <line x1="60" y1="112.6" x2="60" y2="116.8"/>
+        <line x1="24.2" y1="81" x2="28.4" y2="81"/>
+        <line x1="91.6" y1="81" x2="95.8" y2="81"/>
+      </g>
+    </g>
+  </g>
+
+  <rect x="3.4" y="3.4" width="113.2" height="161.2" rx="8.6" fill="none" stroke="url(#cb-edge)" stroke-width="1.7"/>
+  <rect x="6.2" y="6.2" width="107.6" height="155.6" rx="6.6" fill="none" stroke="url(#cb-inner)" stroke-width="0.75" opacity="0.9"/>
+
+  <g fill="none" stroke="#7af7ff" stroke-width="1.25" stroke-linecap="square">
+    <path d="M10 20 V12 H18"/>
+    <path d="M102 12 H110 V20"/>
+    <path d="M10 148 V156 H18"/>
+    <path d="M102 156 H110 V148"/>
+  </g>
+  <g fill="#ff3ad4">
+    <rect x="12.4" y="14.4" width="2.1" height="2.1"/>
+    <rect x="105.5" y="14.4" width="2.1" height="2.1"/>
+    <rect x="12.4" y="151.5" width="2.1" height="2.1"/>
+    <rect x="105.5" y="151.5" width="2.1" height="2.1"/>
+  </g>
+</svg>
