@@ -12,6 +12,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/art/duke.jpg" as="image" />
+    <link rel="preload" href="/art/assassin.jpg" as="image" />
+    <link rel="preload" href="/art/ambassador.jpg" as="image" />
+    <link rel="preload" href="/art/captain.jpg" as="image" />
+    <link rel="preload" href="/art/contessa.jpg" as="image" />
+    <link rel="preload" href="/art/treasury.jpg" as="image" />
   </head>
   <body>
     <div class="room-light" aria-hidden="true"></div>
@@ -24,22 +30,22 @@
             <stop offset="1" stop-color="#2a1b12" />
           </linearGradient>
           <linearGradient id="felt" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a3238" />
-            <stop offset="1" stop-color="#1c2328" />
+            <stop offset="0" stop-color="#243028" />
+            <stop offset="1" stop-color="#17201c" />
           </linearGradient>
           <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
             <path d="M0 9 H18" stroke="#2a1b12" stroke-width="1" opacity="0.35" />
             <path d="M0 3 H18" stroke="#5a3e28" stroke-width="0.6" opacity="0.25" />
           </pattern>
           <pattern id="feltweave" width="8" height="8" patternUnits="userSpaceOnUse">
-            <path d="M0 4 H8" stroke="#161c20" stroke-width="0.7" opacity="0.28" />
-            <path d="M4 0 V8" stroke="#2a3338" stroke-width="0.5" opacity="0.18" />
+            <path d="M0 4 H8" stroke="#121814" stroke-width="0.7" opacity="0.28" />
+            <path d="M4 0 V8" stroke="#2a3830" stroke-width="0.5" opacity="0.18" />
           </pattern>
         </defs>
         <rect width="1600" height="900" fill="#0b0908" />
         <polygon points="40,28 1560,28 1600,900 0,900" fill="url(#walnut)" />
         <polygon points="40,28 1560,28 1600,900 0,900" fill="url(#grain)" />
-        <polygon points="168,96 1432,96 1592,868 8,868" fill="#0e1214" />
+        <polygon points="168,96 1432,96 1592,868 8,868" fill="#0e1210" />
         <polygon points="188,112 1412,112 1566,844 34,844" fill="url(#felt)" />
         <polygon points="188,112 1412,112 1566,844 34,844" fill="url(#feltweave)" />
         <polygon
@@ -50,7 +56,7 @@
           opacity="0.48"
         />
         <polygon points="8,868 1592,868 1600,900 0,900" fill="#24180f" />
-        <ellipse cx="800" cy="418" rx="250" ry="78" fill="#171d21" opacity="0.38" />
+        <ellipse cx="800" cy="418" rx="250" ry="78" fill="#141c18" opacity="0.38" />
       </svg>
     </div>
 
@@ -62,6 +68,8 @@
       <div class="topbar-meta">
         <span id="room-chip" hidden></span>
         <span id="turn-chip" hidden></span>
+        <button id="rules-open" class="ghost compact-btn" type="button">Rules</button>
+        <button id="mute" class="ghost compact-btn" type="button" aria-pressed="false">Sound</button>
       </div>
       <button id="leave-top" class="ghost" type="button" hidden>Leave</button>
     </header>
@@ -77,7 +85,7 @@
           </p>
           <label>
             Display name
-            <input id="name" maxlength="20" autocomplete="nickname" />
+            <input id="name" maxlength="20" autocomplete="nickname" placeholder="Your name" />
           </label>
           <div class="row">
             <button id="create" type="button">Create room</button>
@@ -96,12 +104,13 @@
       <section id="lobby" class="lobby-screen" hidden>
         <div class="lobby-seats" id="lobby-seats"></div>
         <div class="sit-panel lobby-panel">
-          <p class="eyebrow">Lobby</p>
-          <h2>Room <span id="lobby-code"></span></h2>
-          <p class="invite-line">
+          <p class="eyebrow">Friend table</p>
+          <h2>Room <span id="lobby-code" class="room-code"></span></h2>
+          <div class="invite-block">
+            <button id="copy-code" type="button">Copy room code</button>
             <a id="invite" href="#"></a>
-            <button id="copy-invite" class="secondary" type="button">Copy link</button>
-          </p>
+            <button id="copy-invite" class="secondary" type="button">Copy invite link</button>
+          </div>
           <p class="note" id="lobby-note"></p>
           <ul id="seat-list"></ul>
           <div class="row" id="lobby-actions"></div>
@@ -110,6 +119,16 @@
       </section>
 
       <section id="game" class="battlefield" hidden>
+        <svg id="target-arc" class="target-arc" hidden aria-hidden="true" width="100%" height="100%">
+          <defs>
+            <marker id="arc-head" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0 0 L9 4.5 L0 9 Z" fill="#e0c070"></path>
+            </marker>
+          </defs>
+          <path id="target-arc-path" marker-end="url(#arc-head)"></path>
+          <circle id="target-arc-head" r="4.5"></circle>
+        </svg>
+
         <div id="opponents" class="opponents" aria-label="Opponents"></div>
 
         <div class="center-piles">
@@ -144,7 +163,7 @@
         <div id="action-tray" class="action-tray" hidden></div>
 
         <aside id="stack-rail" class="stack-rail" hidden>
-          <div class="stack-head">Stack</div>
+          <div class="stack-head">Resolution</div>
           <p id="stack-chain" class="stack-chain"></p>
           <ol id="stack-list" class="stack-list"></ol>
           <div id="stack-actions" class="stack-actions"></div>
@@ -181,8 +200,34 @@
       </section>
     </main>
 
+    <div id="rules-modal" class="rules-modal" hidden>
+      <div class="rules-sheet" role="dialog" aria-labelledby="rules-title" aria-modal="true">
+        <div class="rules-head">
+          <h2 id="rules-title">Official Coup reference</h2>
+          <button id="rules-close" class="ghost" type="button">Close</button>
+        </div>
+        <div id="rules-roles" class="rules-roles"></div>
+        <table class="rules-table">
+          <thead>
+            <tr><th>Action</th><th>Cost</th><th>Effect</th><th>Blocked by</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Income</td><td>—</td><td>+1 coin</td><td>—</td></tr>
+            <tr><td>Foreign Aid</td><td>—</td><td>+2 coins</td><td>Duke</td></tr>
+            <tr><td>Coup</td><td>7 coins</td><td>Target loses influence. Mandatory at 10+ coins.</td><td>Cannot be blocked</td></tr>
+            <tr><td>Duke · Tax</td><td>—</td><td>+3 coins</td><td>Challenge only</td></tr>
+            <tr><td>Assassin</td><td>3 coins</td><td>Target loses influence</td><td>Contessa</td></tr>
+            <tr><td>Ambassador · Exchange</td><td>—</td><td>Draw 2 from Court, keep the same count</td><td>—</td></tr>
+            <tr><td>Captain · Steal</td><td>—</td><td>Take 2 coins from target</td><td>Captain or Ambassador</td></tr>
+            <tr><td>Contessa</td><td>—</td><td>Blocks Assassination</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="help">Keys: 1–7 actions · C challenge · B block · P pass · Esc cancel</p>
+      </div>
+    </div>
+
     <p id="sr-help" class="sr-only">
-      Keyboard: 1-9 choose, C challenge, P pass, B first block, Enter confirm exchange.
+      Keyboard: 1-7 actions, C challenge, P pass, B first block, Esc cancel, Enter confirm exchange.
     </p>
 
     <script type="module" src="/app.js"></script>

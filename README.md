@@ -24,7 +24,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo. The table is a first-person view: your influence sits in the foreground, opponents sit across the far arc, and pending claims resolve on the right-hand stack.
+Open `http://localhost:3000`. Create a room, share the invite link, or click **Add Bot** to fill a seat and test solo. The table is a first-person view: your influence sits in the foreground with the printed character portraits, opponents sit across the far arc, and pending claims resolve on the right-hand stack. Face-down cards and the Court deck use the treasury back.
 
 Reconnect uses a session token stored in the browser. The server never sends other players' face-down cards, Court order, or the seed until the game ends.
 
