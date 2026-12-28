@@ -584,20 +584,67 @@ function renderSelf(you) {
   }
 }
 
+function labelAction(kind) {
+  switch (kind) {
+    case "income":
+      return "Income";
+    case "foreignAid":
+      return "Foreign Aid";
+    case "coup":
+      return "Coup";
+    case "tax":
+      return "Tax";
+    case "assassinate":
+      return "Assassinate";
+    case "steal":
+      return "Steal";
+    case "exchange":
+      return "Exchange";
+    default:
+      return kind;
+  }
+}
+
+function pendingActionTitle(pending) {
+  const claim = pending.claimedRole ? ` (${titleRole(pending.claimedRole)})` : "";
+  const target = pending.targetId ? ` → ${playerName(pending.targetId)}` : "";
+  return `${labelAction(pending.actionKind)}${claim}${target}`;
+}
+
 function stackEntries() {
   const entries = [];
   const waiting = snapshot.waitingOn.length
     ? `Waiting on ${snapshot.waitingOn.map(playerName).join(", ")}`
     : "Resolving";
-  if (
-    snapshot.phaseKind === "awaitActionChallenge" ||
-    snapshot.phaseKind === "awaitBlock" ||
-    snapshot.phaseKind === "awaitBlockChallenge" ||
-    snapshot.phaseKind === "awaitProve"
-  ) {
+  const pending = snapshot.pending;
+  if (pending) {
     entries.push({
-      title: snapshot.phaseLabel,
-      who: waiting,
+      title: pendingActionTitle(pending),
+      who: playerName(pending.actorId),
+      pending:
+        snapshot.phaseKind === "awaitActionChallenge" || snapshot.phaseKind === "awaitBlock",
+    });
+  }
+  if (pending?.blockRole) {
+    entries.push({
+      title: `Block (${titleRole(pending.blockRole)})`,
+      who: playerName(pending.blockerId),
+      pending: snapshot.phaseKind === "awaitBlockChallenge",
+    });
+  }
+  if (snapshot.phaseKind === "awaitActionChallenge") {
+    entries.push({ title: "Challenge?", who: waiting, pending: true });
+  }
+  if (snapshot.phaseKind === "awaitBlock") {
+    entries.push({ title: "Block?", who: waiting, pending: true });
+  }
+  if (snapshot.phaseKind === "awaitBlockChallenge") {
+    entries.push({ title: "Challenge?", who: waiting, pending: true });
+  }
+  if (snapshot.phaseKind === "awaitProve") {
+    entries.push({
+      title: `Prove ${titleRole(pending?.blockRole || pending?.claimedRole || "")}?`,
+      who: playerName(snapshot.proveClaimantId),
       pending: true,
     });
   }
