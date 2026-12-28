@@ -1,0 +1,7 @@
+target
+node_modules
+.git
+public
+dist
+packages/coup-engine/dist
+*.log
