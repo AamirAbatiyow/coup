@@ -41,6 +41,12 @@ npm run fuzz
 
 `npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, spoofing, duplicate commands, hidden-card leak scans, reconnects, host transfer, a bot game, and 2, 4, and 6 player games with rematch. `npm run fuzz` plays 100,000 games and checks invariants after every transition.
 
+Alloy relational checks for roles, cards, claims, blocks, and room membership live in `formal/alloy`. After installing Java 17+:
+
+```bash
+bash formal/alloy/run.sh
+```
+
 ## Table rules on the wire
 
 - Each room applies commands on one serialized queue.
