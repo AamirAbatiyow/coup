@@ -1,0 +1,19 @@
+name: coup-bitpack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test -p coup-bitpack --release
+      - name: Verify 1e6 games
+        run: cargo run -p coup-bitpack --release --bin coup-bitpack-verify -- 1000000
+      - name: Bench
+        run: cargo run -p coup-bitpack --release --bin coup-bitpack-bench -- 50000 1000000
