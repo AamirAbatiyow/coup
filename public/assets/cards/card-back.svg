@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="350" viewBox="0 0 250 350" role="img" aria-labelledby="cb-title cb-desc">
+  <title id="cb-title">Face-down Coup card</title>
+  <desc id="cb-desc">Generic court card back: emerald velvet field, gold foil lattice, and a central C monogram. No character identity.</desc>
+  <defs>
+    <linearGradient id="cb-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6a2f"/>
+      <stop offset="0.18" stop-color="#e8d5a3"/>
+      <stop offset="0.38" stop-color="#c6a15b"/>
+      <stop offset="0.52" stop-color="#f4e7c2"/>
+      <stop offset="0.7" stop-color="#a7843d"/>
+      <stop offset="0.86" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <linearGradient id="cb-foil-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4e7c2"/>
+      <stop offset="0.22" stop-color="#c6a15b"/>
+      <stop offset="0.5" stop-color="#8a6a2f"/>
+      <stop offset="0.78" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#a7843d"/>
+    </linearGradient>
+    <linearGradient id="cb-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4e7c2"/>
+      <stop offset="0.25" stop-color="#c6a15b"/>
+      <stop offset="0.5" stop-color="#6e5424"/>
+      <stop offset="0.75" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <radialGradient id="cb-field" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#145c44"/>
+      <stop offset="0.45" stop-color="#0b3d2e"/>
+      <stop offset="1" stop-color="#06261c"/>
+    </radialGradient>
+    <radialGradient id="cb-medal" cx="42%" cy="36%" r="68%">
+      <stop offset="0" stop-color="#124a38"/>
+      <stop offset="0.55" stop-color="#0a3327"/>
+      <stop offset="1" stop-color="#041910"/>
+    </radialGradient>
+    <linearGradient id="cb-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f4e7c2" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cb-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c22"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <pattern id="cb-lattice" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M9 0.6 L17.4 9 L9 17.4 L0.6 9 Z" fill="none" stroke="url(#cb-foil)" stroke-width="0.7" opacity="0.72"/>
+      <path d="M9 4.4 L13.6 9 L9 13.6 L4.4 9 Z" fill="none" stroke="#e8d5a3" stroke-width="0.35" opacity="0.38"/>
+      <circle cx="9" cy="0.6" r="0.7" fill="#e8d5a3" opacity="0.7"/>
+      <circle cx="17.4" cy="9" r="0.7" fill="#c6a15b" opacity="0.65"/>
+    </pattern>
+    <pattern id="cb-grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.1" cy="1.4" r="0.35" fill="#ffffff" opacity="0.035"/>
+      <circle cx="4.2" cy="3.6" r="0.28" fill="#000000" opacity="0.08"/>
+      <circle cx="2.8" cy="5.1" r="0.22" fill="#e8d5a3" opacity="0.03"/>
+    </pattern>
+    <clipPath id="cb-card-clip">
+      <rect x="1.5" y="1.5" width="247" height="347" rx="12.5" ry="12.5"/>
+    </clipPath>
+    <clipPath id="cb-field-clip">
+      <rect x="16" y="16" width="218" height="318" rx="6" ry="6"/>
+    </clipPath>
+    <filter id="cb-felt" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.11  0 0 0 0 0.07  0 0 0 0.22 0" result="felt"/>
+      <feBlend in="SourceGraphic" in2="felt" mode="multiply"/>
+    </filter>
+    <filter id="cb-engrave" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0.6" dy="0.8" stdDeviation="0.4" flood-color="#041910" flood-opacity="0.7"/>
+    </filter>
+    <g id="cb-corner">
+      <path d="M0 16 V4 Q0 0 4 0 H16" fill="none" stroke="url(#cb-foil)" stroke-width="1.35" stroke-linecap="square"/>
+      <path d="M3.2 14.2 V6.2 Q3.2 3.2 6.2 3.2 H14.2" fill="none" stroke="#e8d5a3" stroke-width="0.45" opacity="0.7"/>
+      <path d="M8 1.6 L10.4 4 L8 6.4 L5.6 4 Z" fill="url(#cb-foil)"/>
+    </g>
+    <g id="cb-glyph-c">
+      <path d="M815 -20Q478 -20 289.0 159.0Q100 338 100 655Q100 999 280.5 1177.5Q461 1356 814 1356Q1047 1356 1297 1289L1303 967H1213L1185 1161Q1053 1251 878 1251Q646 1251 539.0 1106.5Q432 962 432 658Q432 377 544.0 230.0Q656 83 870 83Q983 83 1067.5 113.0Q1152 143 1200 184L1232 404H1323L1317 64Q1227 29 1083.0 4.5Q939 -20 815 -20Z"/>
+    </g>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="248.5" height="348.5" rx="13" ry="13" fill="url(#cb-edge)" stroke="url(#cb-rim)" stroke-width="1.5"/>
+
+  <g clip-path="url(#cb-card-clip)">
+    <rect x="4" y="4" width="242" height="342" rx="11" fill="url(#cb-foil-v)"/>
+    <rect x="7.5" y="7.5" width="235" height="335" rx="9" fill="#041910"/>
+    <rect x="10" y="10" width="230" height="330" rx="8" fill="url(#cb-field)" filter="url(#cb-felt)"/>
+    <rect x="10" y="10" width="230" height="330" rx="8" fill="url(#cb-grain)"/>
+
+    <g clip-path="url(#cb-field-clip)">
+      <rect x="16" y="16" width="218" height="318" fill="url(#cb-lattice)"/>
+      <rect x="16" y="16" width="218" height="318" fill="url(#cb-sheen)"/>
+    </g>
+
+    <rect x="16.5" y="16.5" width="217" height="317" rx="6" fill="none" stroke="url(#cb-foil)" stroke-width="1.6"/>
+    <rect x="20.5" y="20.5" width="209" height="309" rx="4.5" fill="none" stroke="#e8d5a3" stroke-width="0.55" opacity="0.75"/>
+    <rect x="23" y="23" width="204" height="304" rx="3.5" fill="none" stroke="#8a6a2f" stroke-width="0.4" opacity="0.55"/>
+
+    <use href="#cb-corner" x="22" y="22"/>
+    <use href="#cb-corner" transform="translate(228 22) scale(-1 1)"/>
+    <use href="#cb-corner" transform="translate(22 328) scale(1 -1)"/>
+    <use href="#cb-corner" transform="translate(228 328) scale(-1 -1)"/>
+
+    <circle cx="125" cy="175" r="63" fill="#041910" opacity="0.55"/>
+    <circle cx="125" cy="175" r="60.5" fill="url(#cb-medal)" stroke="url(#cb-foil)" stroke-width="2.4"/>
+    <circle cx="125" cy="175" r="55.2" fill="none" stroke="#e8d5a3" stroke-width="0.7" opacity="0.85"/>
+    <circle cx="125" cy="175" r="52.4" fill="none" stroke="#8a6a2f" stroke-width="0.45" opacity="0.7"/>
+    <circle cx="125" cy="175" r="49.5" fill="none" stroke="url(#cb-foil)" stroke-width="1.15"/>
+
+    <g fill="url(#cb-foil)">
+      <path d="M125 111.5 L128.4 116.2 L125 120.9 L121.6 116.2 Z"/>
+      <path d="M125 229.1 L128.4 233.8 L125 238.5 L121.6 233.8 Z"/>
+      <path d="M61.5 175 L66.2 178.4 L61.5 181.8 L56.8 178.4 Z"/>
+      <path d="M188.5 175 L193.2 178.4 L188.5 181.8 L183.8 178.4 Z"/>
+    </g>
+
+    <g filter="url(#cb-engrave)">
+      <use href="#cb-glyph-c" fill="#041910" transform="translate(126.1 176.4) scale(0.0523 -0.0523) translate(-711.5 -668)"/>
+      <use href="#cb-glyph-c" fill="url(#cb-foil)" transform="translate(125 175) scale(0.0523 -0.0523) translate(-711.5 -668)"/>
+    </g>
+    <use href="#cb-glyph-c" fill="none" stroke="#f4e7c2" stroke-width="18" opacity="0.28" transform="translate(125 175) scale(0.0523 -0.0523) translate(-711.5 -668)"/>
+
+    <rect x="10" y="10" width="230" height="330" rx="8" fill="url(#cb-sheen)" opacity="0.55"/>
+  </g>
+</svg>

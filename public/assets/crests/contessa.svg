@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="contessaCrestTitle contessaCrestDesc">
+  <title id="contessaCrestTitle">Contessa crest</title>
+  <desc id="contessaCrestDesc">Heraldic Contessa crest: engraved gold rose, veil, and fan on deep wine enamel. Blocks assassination.</desc>
+  <defs>
+    <linearGradient id="cGold" x1="18" y1="8" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6edd4"/>
+      <stop offset="0.22" stop-color="#e8d5a3"/>
+      <stop offset="0.48" stop-color="#c6a15b"/>
+      <stop offset="0.72" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#e0c888"/>
+    </linearGradient>
+    <linearGradient id="cGoldV" x1="64" y1="4" x2="64" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3e6c0"/>
+      <stop offset="0.35" stop-color="#c6a15b"/>
+      <stop offset="0.7" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#d4bc7a"/>
+    </linearGradient>
+    <linearGradient id="cGoldH" x1="8" y1="64" x2="120" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a6a2f"/>
+      <stop offset="0.28" stop-color="#e8d5a3"/>
+      <stop offset="0.5" stop-color="#f6edd4"/>
+      <stop offset="0.72" stop-color="#c6a15b"/>
+      <stop offset="1" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <radialGradient id="cEnamel" cx="64" cy="62" r="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a1428"/>
+      <stop offset="0.42" stop-color="#3a0c1a"/>
+      <stop offset="0.78" stop-color="#1c060e"/>
+      <stop offset="1" stop-color="#0a0406"/>
+    </radialGradient>
+    <radialGradient id="cEnamelSoft" cx="58" cy="54" r="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6e1a32"/>
+      <stop offset="0.55" stop-color="#3d0e1c"/>
+      <stop offset="1" stop-color="#14060a"/>
+    </radialGradient>
+    <radialGradient id="cRoseHeart" cx="64" cy="70" r="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6edd4"/>
+      <stop offset="0.45" stop-color="#c6a15b"/>
+      <stop offset="1" stop-color="#6e5224"/>
+    </radialGradient>
+    <linearGradient id="cVeil" x1="64" y1="28" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8d5a3" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#c6a15b" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8a6a2f" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="cBlade" x1="28" y1="108" x2="62" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a6a2f"/>
+      <stop offset="0.5" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#f6edd4"/>
+    </linearGradient>
+    <pattern id="cHatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0 V3.2" stroke="#5c4318" stroke-width="0.35" opacity="0.45"/>
+    </pattern>
+    <pattern id="cLace" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3 H6 M3 0 V6" stroke="#e8d5a3" stroke-width="0.28" opacity="0.55"/>
+      <circle cx="3" cy="3" r="0.45" fill="#f6edd4" opacity="0.5"/>
+    </pattern>
+    <pattern id="cGrain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1.4" r="0.28" fill="#000" opacity="0.18"/>
+      <circle cx="3.1" cy="2.8" r="0.22" fill="#7a1e36" opacity="0.16"/>
+    </pattern>
+    <clipPath id="cLozengeClip">
+      <path d="M64 27.2 L115.2 71.6 L64 122.4 L12.8 71.6 Z"/>
+    </clipPath>
+    <clipPath id="cFanClip">
+      <path d="M51.4 90.6 L18.8 76.2 Q18.4 69.2 24.6 65.8 Q25.8 58.8 32.6 56.6 Q35.2 50.2 42.2 49.6 Q46.2 43.8 53.2 44.8 Q58.2 40.2 64 43.2 Q69.8 40.2 74.8 44.8 Q81.8 43.8 85.8 49.6 Q92.8 50.2 95.4 56.6 Q102.2 58.8 103.4 65.8 Q109.6 69.2 109.2 76.2 L76.6 90.6 A13.2 13.2 0 0 0 51.4 90.6 Z"/>
+    </clipPath>
+    <filter id="cSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0.6" stdDeviation="0.7" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Mantling veil: distinct draped silhouette beyond the lozenge -->
+  <g id="veilMantling" filter="url(#cSoft)">
+    <path d="M64 29.4
+             C46 27.2 24 32.8 10.6 48.4
+             C3.2 57.2 2.4 70.6 6.8 82.8
+             C9.6 90.6 15.4 96.4 22.2 98.6
+             C16.8 90.2 14.6 80.4 16.4 71.2
+             C19.2 56.8 34.6 40.4 64 32.6 Z"
+          fill="#14060a" stroke="url(#cGold)" stroke-width="1.15" stroke-linejoin="round"/>
+    <path d="M64 29.4
+             C82 27.2 104 32.8 117.4 48.4
+             C124.8 57.2 125.6 70.6 121.2 82.8
+             C118.4 90.6 112.6 96.4 105.8 98.6
+             C111.2 90.2 113.4 80.4 111.6 71.2
+             C108.8 56.8 93.4 40.4 64 32.6 Z"
+          fill="#14060a" stroke="url(#cGold)" stroke-width="1.15" stroke-linejoin="round"/>
+    <path d="M18.4 58.2 C14.8 66.4 14.2 76.8 18.6 86.4" fill="none" stroke="#c6a15b" stroke-width="0.45" opacity="0.7"/>
+    <path d="M22.8 54.6 C18.6 64.2 18.2 75.6 23.4 86.8" fill="none" stroke="#e8d5a3" stroke-width="0.35" opacity="0.45"/>
+    <path d="M109.6 58.2 C113.2 66.4 113.8 76.8 109.4 86.4" fill="none" stroke="#c6a15b" stroke-width="0.45" opacity="0.7"/>
+    <path d="M105.2 54.6 C109.4 64.2 109.8 75.6 104.6 86.8" fill="none" stroke="#e8d5a3" stroke-width="0.35" opacity="0.45"/>
+    <!-- scalloped veil hem -->
+    <path d="M8.2 78.6 Q11.4 84.8 16.8 82.2 Q20.6 88.6 26.2 85.4" fill="none" stroke="url(#cGoldH)" stroke-width="0.7"/>
+    <path d="M119.8 78.6 Q116.6 84.8 111.2 82.2 Q107.4 88.6 101.8 85.4" fill="none" stroke="url(#cGoldH)" stroke-width="0.7"/>
+  </g>
+
+  <!-- Fan coronet: unique crown silhouette -->
+  <g id="fanCoronet" filter="url(#cSoft)">
+    <path d="M54.22 31.92 L36.61 28.18
+             Q34.81 22.99 39.59 20.28
+             Q39.41 14.79 44.79 13.63
+             Q46.25 8.34 51.73 8.83
+             Q54.70 4.22 59.78 6.32
+             Q64.00 2.80 68.22 6.32
+             Q73.30 4.22 76.27 8.83
+             Q81.75 8.34 83.21 13.63
+             Q88.59 14.79 88.41 20.28
+             Q93.19 22.99 91.39 28.18
+             L73.78 31.92
+             A10 10 0 0 0 54.22 31.92 Z"
+          fill="url(#cEnamelSoft)" stroke="url(#cGold)" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M53.24 31.71 L37.59 28.39 M54.62 28.25 L40.98 19.89 M57.08 25.45 L47.01 13.02 M60.33 23.63 L54.99 8.55 M64 23 L64 7 M67.67 23.63 L73.01 8.55 M70.92 25.45 L80.99 13.02 M73.38 28.25 L87.02 19.89 M74.76 31.71 L90.41 28.39"
+          fill="none" stroke="url(#cGoldV)" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M40.4 21.6 Q64 9.2 87.6 21.6" fill="none" stroke="#e8d5a3" stroke-width="0.4" opacity="0.55"/>
+    <circle cx="64" cy="31.4" r="3.1" fill="url(#cGold)" stroke="#5c4318" stroke-width="0.45"/>
+    <circle cx="64" cy="31.4" r="1.35" fill="#3a0c1a" stroke="#e8d5a3" stroke-width="0.35"/>
+  </g>
+
+  <!-- Lozenge shield: women's heraldry -->
+  <g id="lozenge" filter="url(#cSoft)">
+    <path d="M64 26.4 L116.4 71.6 L64 123.2 L11.6 71.6 Z" fill="url(#cGold)" />
+    <path d="M64 28.6 L113.6 71.6 L64 120.6 L14.4 71.6 Z" fill="#5c4318"/>
+    <path d="M64 30.2 L111.8 71.6 L64 118.8 L16.2 71.6 Z" fill="url(#cEnamel)"/>
+    <path d="M64 30.2 L111.8 71.6 L64 118.8 L16.2 71.6 Z" fill="url(#cGrain)"/>
+    <path d="M64 32.4 L109.4 71.6 L64 116.4 L18.6 71.6 Z" fill="none" stroke="url(#cGoldV)" stroke-width="0.7"/>
+    <path d="M64 34.6 L107.2 71.6 L64 114.2 L20.8 71.6 Z" fill="none" stroke="#8a6a2f" stroke-width="0.35" opacity="0.8"/>
+    <!-- corner pips -->
+    <circle cx="64" cy="30.2" r="1.15" fill="url(#cGoldH)"/>
+    <circle cx="111.8" cy="71.6" r="1.15" fill="url(#cGoldH)"/>
+    <circle cx="64" cy="118.8" r="1.15" fill="url(#cGoldH)"/>
+    <circle cx="16.2" cy="71.6" r="1.15" fill="url(#cGoldH)"/>
+  </g>
+
+  <g clip-path="url(#cLozengeClip)">
+    <!-- inner folding fan charge -->
+    <g id="fanCharge">
+      <path d="M51.4 90.6 L18.8 76.2
+               Q18.4 69.2 24.6 65.8
+               Q25.8 58.8 32.6 56.6
+               Q35.2 50.2 42.2 49.6
+               Q46.2 43.8 53.2 44.8
+               Q58.2 40.2 64 43.2
+               Q69.8 40.2 74.8 44.8
+               Q81.8 43.8 85.8 49.6
+               Q92.8 50.2 95.4 56.6
+               Q102.2 58.8 103.4 65.8
+               Q109.6 69.2 109.2 76.2
+               L76.6 90.6
+               A13.2 13.2 0 0 0 51.4 90.6 Z"
+            fill="#2a0812" stroke="url(#cGold)" stroke-width="1.05" stroke-linejoin="round"/>
+      <g clip-path="url(#cFanClip)">
+        <path d="M64 96 L22 78 M64 96 L26 68 M64 96 L34 58 M64 96 L44 50 M64 96 L54 45 M64 96 L64 43 M64 96 L74 45 M64 96 L84 50 M64 96 L94 58 M64 96 L102 68 M64 96 L106 78"
+              fill="none" stroke="#c6a15b" stroke-width="0.55" opacity="0.85"/>
+        <path d="M64 96 L22 78 M64 96 L34 58 M64 96 L54 45 M64 96 L74 45 M64 96 L94 58 M64 96 L106 78"
+              fill="none" stroke="#1a050c" stroke-width="3.4" opacity="0.28"/>
+        <path d="M28 72 Q64 52 100 72" fill="none" stroke="#e8d5a3" stroke-width="0.4" opacity="0.4"/>
+        <path d="M32 78 Q64 60 96 78" fill="none" stroke="#8a6a2f" stroke-width="0.35" opacity="0.45"/>
+      </g>
+      <circle cx="64" cy="96.2" r="3.4" fill="url(#cGold)" stroke="#5c4318" stroke-width="0.4"/>
+      <circle cx="64" cy="96.2" r="1.4" fill="#3a0c1a"/>
+    </g>
+
+    <!-- sheer veil over the fan -->
+    <g id="veilSheer">
+      <path d="M22 58 C36 46 50 42 64 44 C78 42 92 46 106 58 C98 70 86 78 64 80 C42 78 30 70 22 58 Z"
+            fill="url(#cVeil)"/>
+      <path d="M22 58 C36 46 50 42 64 44 C78 42 92 46 106 58 C98 70 86 78 64 80 C42 78 30 70 22 58 Z"
+            fill="url(#cLace)" opacity="0.55"/>
+      <path d="M26 56 C40 48 52 46 64 47.5 C76 46 88 48 102 56" fill="none" stroke="#f6edd4" stroke-width="0.4" opacity="0.5"/>
+      <path d="M30 64 C42 58 54 56 64 57 C74 56 86 58 98 64" fill="none" stroke="#e8d5a3" stroke-width="0.35" opacity="0.4"/>
+    </g>
+
+    <!-- blocked stiletto: assassination stopped -->
+    <g id="blockedBlade">
+      <path d="M24.6 112.4 L54.8 78.6" stroke="#1a050c" stroke-width="3.1" stroke-linecap="round"/>
+      <path d="M24.6 112.4 L54.8 78.6" stroke="url(#cBlade)" stroke-width="1.55" stroke-linecap="round"/>
+      <path d="M22.2 114.6 L27.4 109.6" stroke="url(#cGold)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20.4 111.2 L28.8 117.4" stroke="url(#cGoldH)" stroke-width="1.15" stroke-linecap="round"/>
+      <!-- guard bar of the fan stopping the point -->
+      <path d="M50.2 82.8 L60.6 73.2" stroke="#5c4318" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M50.2 82.8 L60.6 73.2" stroke="url(#cGoldH)" stroke-width="1.35" stroke-linecap="round"/>
+    </g>
+
+    <!-- heraldic rose -->
+    <g id="rose" transform="translate(64 70)">
+      <g fill="#4a1020" stroke="url(#cGold)" stroke-width="0.85" stroke-linejoin="round">
+        <path d="M0 -3.2 C-7.4 -8.6 -8.8 -18.4 0 -24.6 C8.8 -18.4 7.4 -8.6 0 -3.2 Z"/>
+        <path d="M0 -3.2 C-7.4 -8.6 -8.8 -18.4 0 -24.6 C8.8 -18.4 7.4 -8.6 0 -3.2 Z" transform="rotate(72)"/>
+        <path d="M0 -3.2 C-7.4 -8.6 -8.8 -18.4 0 -24.6 C8.8 -18.4 7.4 -8.6 0 -3.2 Z" transform="rotate(144)"/>
+        <path d="M0 -3.2 C-7.4 -8.6 -8.8 -18.4 0 -24.6 C8.8 -18.4 7.4 -8.6 0 -3.2 Z" transform="rotate(216)"/>
+        <path d="M0 -3.2 C-7.4 -8.6 -8.8 -18.4 0 -24.6 C8.8 -18.4 7.4 -8.6 0 -3.2 Z" transform="rotate(288)"/>
+      </g>
+      <g fill="#6a1830" stroke="url(#cGoldV)" stroke-width="0.7" stroke-linejoin="round">
+        <path d="M0 -2.2 C-5.2 -6.2 -6.2 -13.2 0 -17.6 C6.2 -13.2 5.2 -6.2 0 -2.2 Z" transform="rotate(36)"/>
+        <path d="M0 -2.2 C-5.2 -6.2 -6.2 -13.2 0 -17.6 C6.2 -13.2 5.2 -6.2 0 -2.2 Z" transform="rotate(108)"/>
+        <path d="M0 -2.2 C-5.2 -6.2 -6.2 -13.2 0 -17.6 C6.2 -13.2 5.2 -6.2 0 -2.2 Z" transform="rotate(180)"/>
+        <path d="M0 -2.2 C-5.2 -6.2 -6.2 -13.2 0 -17.6 C6.2 -13.2 5.2 -6.2 0 -2.2 Z" transform="rotate(252)"/>
+        <path d="M0 -2.2 C-5.2 -6.2 -6.2 -13.2 0 -17.6 C6.2 -13.2 5.2 -6.2 0 -2.2 Z" transform="rotate(324)"/>
+      </g>
+      <!-- engraved petal veins -->
+      <g fill="none" stroke="#e8d5a3" stroke-width="0.32" opacity="0.55">
+        <path d="M0 -6.2 L0 -20.4"/>
+        <path d="M0 -6.2 L0 -20.4" transform="rotate(72)"/>
+        <path d="M0 -6.2 L0 -20.4" transform="rotate(144)"/>
+        <path d="M0 -6.2 L0 -20.4" transform="rotate(216)"/>
+        <path d="M0 -6.2 L0 -20.4" transform="rotate(288)"/>
+      </g>
+      <circle r="6.1" fill="url(#cRoseHeart)" stroke="#5c4318" stroke-width="0.55"/>
+      <circle r="6.1" fill="url(#cHatch)" opacity="0.55"/>
+      <circle r="3.3" fill="#3a0c1a" stroke="#e8d5a3" stroke-width="0.45"/>
+      <circle r="1.35" fill="#f6edd4"/>
+      <!-- sepals -->
+      <g fill="none" stroke="url(#cGold)" stroke-width="0.7" stroke-linecap="round">
+        <path d="M-2.4 5.4 Q-8.6 10.2 -11.4 8.2"/>
+        <path d="M2.4 5.4 Q8.6 10.2 11.4 8.2"/>
+        <path d="M0 6.2 Q0 12.4 0 14.6"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- gold foil highlight on lozenge rim -->
+  <path d="M64 26.4 L116.4 71.6" fill="none" stroke="#f6edd4" stroke-width="0.45" opacity="0.55"/>
+  <path d="M64 26.4 L11.6 71.6" fill="none" stroke="#f6edd4" stroke-width="0.35" opacity="0.35"/>
+</svg>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="capTitle capDesc">
+  <title id="capTitle">Captain</title>
+  <desc id="capDesc">Heraldic crest of the Captain: crossed naval sabres behind a keel-pointed navy-emerald shield charged with a gold anchor and twin rank chevrons.</desc>
+  <defs>
+    <radialGradient id="cEnamel" cx="38%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#1a4a52"/>
+      <stop offset="38%" stop-color="#0d3a3a"/>
+      <stop offset="72%" stop-color="#0b3d2e"/>
+      <stop offset="100%" stop-color="#061820"/>
+    </radialGradient>
+    <linearGradient id="cGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a6a2f"/>
+      <stop offset="22%" stop-color="#e8d5a3"/>
+      <stop offset="48%" stop-color="#c6a15b"/>
+      <stop offset="74%" stop-color="#f3e6bc"/>
+      <stop offset="100%" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <linearGradient id="cGoldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0e2b8"/>
+      <stop offset="35%" stop-color="#c6a15b"/>
+      <stop offset="70%" stop-color="#8a6a2f"/>
+      <stop offset="100%" stop-color="#e8d5a3"/>
+    </linearGradient>
+    <linearGradient id="cGoldH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a6a2f"/>
+      <stop offset="40%" stop-color="#e8d5a3"/>
+      <stop offset="100%" stop-color="#8a6a2f"/>
+    </linearGradient>
+    <linearGradient id="cBlade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6e5424"/>
+      <stop offset="35%" stop-color="#e8d5a3"/>
+      <stop offset="55%" stop-color="#c6a15b"/>
+      <stop offset="100%" stop-color="#7a5c28"/>
+    </linearGradient>
+    <linearGradient id="cGrip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1208"/>
+      <stop offset="50%" stop-color="#3a2a14"/>
+      <stop offset="100%" stop-color="#120c06"/>
+    </linearGradient>
+    <radialGradient id="cBoss" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f3e6bc"/>
+      <stop offset="55%" stop-color="#c6a15b"/>
+      <stop offset="100%" stop-color="#6e5424"/>
+    </radialGradient>
+    <pattern id="cHatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="2.4" stroke="#5c461c" stroke-width="0.45" opacity="0.55"/>
+    </pattern>
+    <pattern id="cEnamelGrain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.6" r="0.35" fill="#1c5a4a" opacity="0.35"/>
+      <circle cx="4.4" cy="3.8" r="0.28" fill="#082018" opacity="0.4"/>
+    </pattern>
+    <filter id="cSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="cShieldClip">
+      <path d="M34 30.5 C34 22.2 40.4 17.2 49 17.2 H79 C87.6 17.2 94 22.2 94 30.5 V66.5 C94 84.2 80.6 100.4 64 116.8 C47.4 100.4 34 84.2 34 66.5 Z"/>
+    </clipPath>
+    <g id="cSabre">
+      <path d="M-2.35 9.2 C-2.7 -8 -1.9 -28 0.55 -54.2 C1.15 -50.4 2.55 -28.5 2.45 9.2 Z" fill="url(#cBlade)" stroke="#6e5424" stroke-width="0.35"/>
+      <path d="M0.15 -50.5 L0.2 6.5" fill="none" stroke="#f3e6bc" stroke-width="0.45" opacity="0.7"/>
+      <path d="M-1.7 -46 L-1.55 4" fill="none" stroke="#5c461c" stroke-width="0.28" opacity="0.55"/>
+      <path d="M-10.2 8.4 C-8.4 14.6 -3.2 16.8 0 16.6 C3.2 16.8 8.4 14.6 10.2 8.4 C7.2 11.2 3.4 12.2 0 12.1 C-3.4 12.2 -7.2 11.2 -10.2 8.4 Z" fill="url(#cGold)" stroke="#6e5424" stroke-width="0.35"/>
+      <path d="M-8.6 9.2 C-6.4 12.4 -2.6 13.4 0 13.3 C2.6 13.4 6.4 12.4 8.6 9.2" fill="none" stroke="#f3e6bc" stroke-width="0.4" opacity="0.65"/>
+      <rect x="-1.85" y="12.2" width="3.7" height="13.4" rx="1.15" fill="url(#cGrip)" stroke="#6e5424" stroke-width="0.3"/>
+      <path d="M-1.7 14.4 H1.7 M-1.7 16.6 H1.7 M-1.7 18.8 H1.7 M-1.7 21 H1.7 M-1.7 23.2 H1.7" stroke="#c6a15b" stroke-width="0.45" opacity="0.85"/>
+      <circle cx="0" cy="27.4" r="2.55" fill="url(#cBoss)" stroke="#6e5424" stroke-width="0.35"/>
+      <circle cx="-0.6" cy="26.7" r="0.7" fill="#f3e6bc" opacity="0.55"/>
+    </g>
+  </defs>
+
+  <!-- Distinct silhouette: sabre hilts and tips break the shield outline -->
+  <g filter="url(#cSoft)">
+    <use href="#cSabre" transform="translate(64 72) rotate(-41) translate(-11 6)"/>
+    <use href="#cSabre" transform="translate(64 72) rotate(41) translate(11 6)"/>
+  </g>
+
+  <!-- Keel-pointed naval escutcheon -->
+  <g filter="url(#cSoft)">
+    <path d="M31.2 29.6 C31.2 20.2 38.6 14.6 48.4 14.6 H79.6 C89.4 14.6 96.8 20.2 96.8 29.6 V67.2 C96.8 86.2 82.4 103.4 64 120.6 C45.6 103.4 31.2 86.2 31.2 67.2 Z" fill="url(#cGoldV)" stroke="#5c461c" stroke-width="0.7"/>
+    <path d="M34 30.5 C34 22.2 40.4 17.2 49 17.2 H79 C87.6 17.2 94 22.2 94 30.5 V66.5 C94 84.2 80.6 100.4 64 116.8 C47.4 100.4 34 84.2 34 66.5 Z" fill="url(#cEnamel)"/>
+    <path d="M34 30.5 C34 22.2 40.4 17.2 49 17.2 H79 C87.6 17.2 94 22.2 94 30.5 V66.5 C94 84.2 80.6 100.4 64 116.8 C47.4 100.4 34 84.2 34 66.5 Z" fill="url(#cEnamelGrain)"/>
+    <path d="M36.4 31.4 C36.4 24.2 42 20 49.6 20 H78.4 C86 20 91.6 24.2 91.6 31.4 V66 C91.6 82.2 79.2 97.2 64 112.4 C48.8 97.2 36.4 82.2 36.4 66 Z" fill="none" stroke="url(#cGoldH)" stroke-width="0.85"/>
+    <path d="M31.2 29.6 C31.2 20.2 38.6 14.6 48.4 14.6 H79.6 C89.4 14.6 96.8 20.2 96.8 29.6 V67.2 C96.8 86.2 82.4 103.4 64 120.6 C45.6 103.4 31.2 86.2 31.2 67.2 Z" fill="url(#cHatch)" opacity="0.28"/>
+  </g>
+
+  <!-- Rim rivets -->
+  <g fill="url(#cBoss)" stroke="#5c461c" stroke-width="0.3">
+    <circle cx="40.2" cy="22.4" r="1.35"/>
+    <circle cx="64" cy="18.6" r="1.45"/>
+    <circle cx="87.8" cy="22.4" r="1.35"/>
+    <circle cx="33.6" cy="48" r="1.25"/>
+    <circle cx="94.4" cy="48" r="1.25"/>
+    <circle cx="36.8" cy="74.5" r="1.2"/>
+    <circle cx="91.2" cy="74.5" r="1.2"/>
+  </g>
+
+  <g clip-path="url(#cShieldClip)">
+    <!-- Twin rank chevrons: steal 2 -->
+    <path d="M40.5 86.2 L64 68.6 L87.5 86.2 L87.5 91.4 L64 73.8 L40.5 91.4 Z" fill="url(#cGold)" stroke="#6e5424" stroke-width="0.4"/>
+    <path d="M40.5 95.4 L64 77.8 L87.5 95.4 L87.5 100.4 L64 82.8 L40.5 100.4 Z" fill="url(#cGoldV)" stroke="#6e5424" stroke-width="0.4"/>
+    <path d="M42.2 86.8 L64 70.6 L85.8 86.8" fill="none" stroke="#f3e6bc" stroke-width="0.45" opacity="0.55"/>
+    <path d="M42.2 96 L64 79.8 L85.8 96" fill="none" stroke="#f3e6bc" stroke-width="0.45" opacity="0.5"/>
+    <path d="M40.5 86.2 L64 68.6 L87.5 86.2 L87.5 91.4 L64 73.8 L40.5 91.4 Z" fill="url(#cHatch)" opacity="0.32"/>
+    <path d="M40.5 95.4 L64 77.8 L87.5 95.4 L87.5 100.4 L64 82.8 L40.5 100.4 Z" fill="url(#cHatch)" opacity="0.32"/>
+
+    <!-- Admiralty anchor -->
+    <g stroke="#5c461c" stroke-width="0.4" stroke-linejoin="round">
+      <circle cx="64" cy="36.2" r="5.15" fill="none" stroke="url(#cGold)" stroke-width="2.15"/>
+      <circle cx="64" cy="36.2" r="5.15" fill="none" stroke="#f3e6bc" stroke-width="0.45" opacity="0.55"/>
+      <rect x="50.2" y="43.4" width="27.6" height="3.5" rx="1.2" fill="url(#cGoldH)"/>
+      <circle cx="50.4" cy="45.15" r="2.15" fill="url(#cBoss)"/>
+      <circle cx="77.6" cy="45.15" r="2.15" fill="url(#cBoss)"/>
+      <rect x="62.15" y="41.2" width="3.7" height="36.6" rx="1.1" fill="url(#cGoldV)"/>
+      <path d="M64 76.6 C58.2 76.8 51.4 80.6 47.6 86.8 C50.8 84.4 55.2 83.2 58.6 84.6 L56.2 90.8 C60.4 86.6 62.6 85.4 64 85.2 C65.4 85.4 67.6 86.6 71.8 90.8 L69.4 84.6 C72.8 83.2 77.2 84.4 80.4 86.8 C76.6 80.6 69.8 76.8 64 76.6 Z" fill="url(#cGold)"/>
+      <path d="M47.6 86.8 L44.8 90.6 L50.6 88.4 Z" fill="url(#cGoldV)"/>
+      <path d="M80.4 86.8 L83.2 90.6 L77.4 88.4 Z" fill="url(#cGoldV)"/>
+    </g>
+    <path d="M62.7 48.5 V74.5" fill="none" stroke="#f3e6bc" stroke-width="0.4" opacity="0.45"/>
+    <circle cx="64" cy="36.2" r="2.15" fill="#0b3d2e" stroke="url(#cGold)" stroke-width="0.7"/>
+  </g>
+
+  <!-- Anchor ring breaks the top silhouette -->
+  <circle cx="64" cy="12.6" r="5.4" fill="none" stroke="url(#cGold)" stroke-width="2.2"/>
+  <circle cx="64" cy="12.6" r="5.4" fill="none" stroke="#f3e6bc" stroke-width="0.45" opacity="0.5"/>
+  <circle cx="64" cy="12.6" r="2.35" fill="#071820" stroke="url(#cGold)" stroke-width="0.7"/>
+  <rect x="62.3" y="16.6" width="3.4" height="4.2" rx="0.6" fill="url(#cGoldV)" stroke="#5c461c" stroke-width="0.3"/>
+</svg>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="assassinCrestTitle assassinCrestDesc">
+  <title id="assassinCrestTitle">Assassin crest</title>
+  <desc id="assassinCrestDesc">Heraldic heater shield in black enamel with engraved gold and silver: a veiled stiletto palewise, point to base, above three bezants. Coup Assassin: pay 3, force influence loss.</desc>
+  <defs>
+    <linearGradient id="asGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e5424"/>
+      <stop offset="0.18" stop-color="#c6a15b"/>
+      <stop offset="0.38" stop-color="#f0e0b0"/>
+      <stop offset="0.52" stop-color="#c6a15b"/>
+      <stop offset="0.72" stop-color="#8a6a2f"/>
+      <stop offset="0.88" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#6e5424"/>
+    </linearGradient>
+    <linearGradient id="asGoldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6c0"/>
+      <stop offset="0.35" stop-color="#c6a15b"/>
+      <stop offset="0.7" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#e8d5a3"/>
+    </linearGradient>
+    <linearGradient id="asSilver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6a7078"/>
+      <stop offset="0.22" stop-color="#d5d9de"/>
+      <stop offset="0.42" stop-color="#f4f6f8"/>
+      <stop offset="0.58" stop-color="#b8bec6"/>
+      <stop offset="0.8" stop-color="#8b9199"/>
+      <stop offset="1" stop-color="#5c6168"/>
+    </linearGradient>
+    <linearGradient id="asSilverV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1f4"/>
+      <stop offset="0.4" stop-color="#b4bac2"/>
+      <stop offset="1" stop-color="#6e747c"/>
+    </linearGradient>
+    <linearGradient id="asBlade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a6068"/>
+      <stop offset="0.28" stop-color="#c5cad1"/>
+      <stop offset="0.46" stop-color="#f7f8fa"/>
+      <stop offset="0.54" stop-color="#dfe3e8"/>
+      <stop offset="0.78" stop-color="#8e949c"/>
+      <stop offset="1" stop-color="#4e545c"/>
+    </linearGradient>
+    <radialGradient id="asEnamel" cx="38%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#1c1e26"/>
+      <stop offset="0.45" stop-color="#0e1014"/>
+      <stop offset="1" stop-color="#050506"/>
+    </radialGradient>
+    <radialGradient id="asBezant" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#f6e8bc"/>
+      <stop offset="0.4" stop-color="#c6a15b"/>
+      <stop offset="0.78" stop-color="#8a6a2f"/>
+      <stop offset="1" stop-color="#5c451c"/>
+    </radialGradient>
+    <linearGradient id="asVeil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9aa1aa"/>
+      <stop offset="0.35" stop-color="#d8dce1"/>
+      <stop offset="0.6" stop-color="#8d939b"/>
+      <stop offset="1" stop-color="#5a6068"/>
+    </linearGradient>
+    <linearGradient id="asVeilFold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eceff2" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#7a8088" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#2a2e34" stop-opacity="0.45"/>
+    </linearGradient>
+    <pattern id="asHatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="2.4" stroke="#e8d5a3" stroke-width="0.28" opacity="0.16"/>
+    </pattern>
+    <pattern id="asHatchSilver" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+      <line x1="0" y1="0" x2="0" y2="2.2" stroke="#f4f6f8" stroke-width="0.22" opacity="0.14"/>
+    </pattern>
+    <clipPath id="asShieldClip">
+      <path d="M64 7.5 L114.5 18.2 V56.4 C114.5 86.2 94.2 110.4 64 121.2 C33.8 110.4 13.5 86.2 13.5 56.4 V18.2 Z"/>
+    </clipPath>
+    <filter id="asSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="asInner" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+      <feOffset dy="1.2" result="o"/>
+      <feComposite in="o" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="i"/>
+      <feFlood flood-color="#000" flood-opacity="0.55"/>
+      <feComposite in2="i" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Shield body -->
+  <g filter="url(#asSoft)">
+    <path d="M64 7.5 L114.5 18.2 V56.4 C114.5 86.2 94.2 110.4 64 121.2 C33.8 110.4 13.5 86.2 13.5 56.4 V18.2 Z" fill="url(#asEnamel)"/>
+  </g>
+
+  <g clip-path="url(#asShieldClip)">
+    <!-- Enamel depth -->
+    <rect x="12" y="6" width="104" height="118" fill="url(#asHatch)"/>
+    <ellipse cx="48" cy="32" rx="28" ry="18" fill="#2a2d36" opacity="0.28"/>
+    <ellipse cx="64" cy="118" rx="40" ry="16" fill="#000" opacity="0.35"/>
+
+    <!-- Veil: hooded drape parted over the blade -->
+    <g>
+      <!-- Left panel -->
+      <path d="M28 22
+               C30 34 26 48 24 62
+               C22 76 28 86 38 90
+               C34 78 36 66 40 56
+               C42 48 40 36 38 26
+               C34 24 30 22 28 22 Z"
+            fill="url(#asVeil)" opacity="0.92"/>
+      <path d="M28 22
+               C30 34 26 48 24 62
+               C22 76 28 86 38 90
+               C34 78 36 66 40 56
+               C42 48 40 36 38 26
+               C34 24 30 22 28 22 Z"
+            fill="url(#asHatchSilver)"/>
+      <!-- Right panel -->
+      <path d="M100 22
+               C98 34 102 48 104 62
+               C106 76 100 86 90 90
+               C94 78 92 66 88 56
+               C86 48 88 36 90 26
+               C94 24 98 22 100 22 Z"
+            fill="url(#asVeil)" opacity="0.92"/>
+      <path d="M100 22
+               C98 34 102 48 104 62
+               C106 76 100 86 90 90
+               C94 78 92 66 88 56
+               C86 48 88 36 90 26
+               C94 24 98 22 100 22 Z"
+            fill="url(#asHatchSilver)"/>
+      <!-- Hood arch -->
+      <path d="M36 28
+               C40 16 88 16 92 28
+               C86 24 76 22 64 22
+               C52 22 42 24 36 28 Z"
+            fill="url(#asSilverV)"/>
+      <path d="M38 27
+               C44 18 84 18 90 27"
+            fill="none" stroke="#f4f6f8" stroke-width="0.7" opacity="0.55"/>
+      <!-- Fold highlights -->
+      <path d="M32 30 C30 46 28 62 30 78" fill="none" stroke="url(#asVeilFold)" stroke-width="1.4" opacity="0.7"/>
+      <path d="M96 30 C98 46 100 62 98 78" fill="none" stroke="url(#asVeilFold)" stroke-width="1.4" opacity="0.7"/>
+      <path d="M40 34 C38 50 39 66 42 80" fill="none" stroke="#2c3036" stroke-width="0.6" opacity="0.45"/>
+      <path d="M88 34 C90 50 89 66 86 80" fill="none" stroke="#2c3036" stroke-width="0.6" opacity="0.45"/>
+      <!-- Gold veil hems -->
+      <path d="M24 62 C22 76 28 86 38 90" fill="none" stroke="url(#asGold)" stroke-width="0.85"/>
+      <path d="M104 62 C106 76 100 86 90 90" fill="none" stroke="url(#asGold)" stroke-width="0.85"/>
+      <path d="M36 28 C40 16 88 16 92 28" fill="none" stroke="url(#asGold)" stroke-width="0.9"/>
+    </g>
+
+    <!-- Stiletto, palewise, point to base -->
+    <g filter="url(#asInner)">
+      <!-- Pommel -->
+      <circle cx="64" cy="29.2" r="4.1" fill="url(#asGold)"/>
+      <circle cx="64" cy="29.2" r="2.2" fill="none" stroke="#5c451c" stroke-width="0.45"/>
+      <circle cx="63.1" cy="28.2" r="0.7" fill="#f6e8bc" opacity="0.8"/>
+      <!-- Grip -->
+      <rect x="61.3" y="33.1" width="5.4" height="13.2" rx="1.1" fill="#1a140c"/>
+      <rect x="61.3" y="33.1" width="5.4" height="13.2" rx="1.1" fill="url(#asGold)" opacity="0.22"/>
+      <path d="M61.6 35.2 H66.4 M61.6 37.4 H66.4 M61.6 39.6 H66.4 M61.6 41.8 H66.4 M61.6 44 H66.4"
+            stroke="url(#asGold)" stroke-width="0.55"/>
+      <!-- Crossguard: thin, assassin-like, slightly down-curved -->
+      <path d="M48.5 47.6
+               C52 46.2 58 46.4 61.2 47.2
+               H66.8
+               C70 46.4 76 46.2 79.5 47.6
+               C76.4 49.6 70.2 50.2 66.8 49.6
+               H61.2
+               C57.8 50.2 51.6 49.6 48.5 47.6 Z"
+            fill="url(#asGold)"/>
+      <path d="M50 47.8 C56 47.1 72 47.1 78 47.8" fill="none" stroke="#f6e8bc" stroke-width="0.4" opacity="0.7"/>
+      <!-- Ricasso -->
+      <rect x="61.6" y="49.4" width="4.8" height="3.2" fill="url(#asSilver)"/>
+      <!-- Blade -->
+      <path d="M61.4 52.4
+               L66.6 52.4
+               L65.6 86.5
+               L64 94.8
+               L62.4 86.5
+               Z"
+            fill="url(#asBlade)"/>
+      <path d="M64 53.2 L64 93.2" stroke="#f7f8fa" stroke-width="0.55" opacity="0.55"/>
+      <path d="M62.6 54 L63.1 86" stroke="#3a4048" stroke-width="0.35" opacity="0.5"/>
+      <!-- Fuller -->
+      <path d="M63.55 54.2 L63.7 84.5" stroke="url(#asGoldV)" stroke-width="0.7" opacity="0.85"/>
+    </g>
+
+    <!-- Three bezants: pay 3 -->
+    <g>
+      <circle cx="48.5" cy="104.2" r="6.1" fill="url(#asBezant)" stroke="#5c451c" stroke-width="0.5"/>
+      <circle cx="64" cy="106.4" r="6.1" fill="url(#asBezant)" stroke="#5c451c" stroke-width="0.5"/>
+      <circle cx="79.5" cy="104.2" r="6.1" fill="url(#asBezant)" stroke="#5c451c" stroke-width="0.5"/>
+      <circle cx="48.5" cy="104.2" r="4.3" fill="none" stroke="#f0e0b0" stroke-width="0.45" opacity="0.7"/>
+      <circle cx="64" cy="106.4" r="4.3" fill="none" stroke="#f0e0b0" stroke-width="0.45" opacity="0.7"/>
+      <circle cx="79.5" cy="104.2" r="4.3" fill="none" stroke="#f0e0b0" stroke-width="0.45" opacity="0.7"/>
+      <circle cx="46.8" cy="102.4" r="1.1" fill="#f6e8bc" opacity="0.75"/>
+      <circle cx="62.3" cy="104.6" r="1.1" fill="#f6e8bc" opacity="0.75"/>
+      <circle cx="77.8" cy="102.4" r="1.1" fill="#f6e8bc" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- Bordure: engraved gold rim -->
+  <path d="M64 7.5 L114.5 18.2 V56.4 C114.5 86.2 94.2 110.4 64 121.2 C33.8 110.4 13.5 86.2 13.5 56.4 V18.2 Z"
+        fill="none" stroke="url(#asGold)" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M64 11.2 L110.6 20.8 V56.2 C110.6 83.6 91.8 106.2 64 116.4 C36.2 106.2 17.4 83.6 17.4 56.2 V20.8 Z"
+        fill="none" stroke="#3a2c12" stroke-width="0.7" opacity="0.7"/>
+  <path d="M64 12.6 L109.2 21.8 V56.1 C109.2 82.6 90.8 104.6 64 114.6 C37.2 104.6 18.8 82.6 18.8 56.1 V21.8 Z"
+        fill="none" stroke="url(#asSilverV)" stroke-width="0.85" opacity="0.85"/>
+
+  <!-- Engraved tick marks on the rim -->
+  <g fill="none" stroke="#5c451c" stroke-width="0.45" opacity="0.55">
+    <path d="M28 16.6 l1.6 2.4"/>
+    <path d="M40 14.4 l1.2 2.6"/>
+    <path d="M52 12.4 l0.8 2.6"/>
+    <path d="M76 12.4 l-0.8 2.6"/>
+    <path d="M88 14.4 l-1.2 2.6"/>
+    <path d="M100 16.6 l-1.6 2.4"/>
+    <path d="M18.6 32 h2.6"/>
+    <path d="M18.6 44 h2.6"/>
+    <path d="M18.8 56 h2.6"/>
+    <path d="M109.4 32 h-2.6"/>
+    <path d="M109.4 44 h-2.6"/>
+    <path d="M109.2 56 h-2.6"/>
+    <path d="M24 78 l2.2 1.6"/>
+    <path d="M32 92 l1.8 1.8"/>
+    <path d="M44 104 l1.4 1.8"/>
+    <path d="M104 78 l-2.2 1.6"/>
+    <path d="M96 92 l-1.8 1.8"/>
+    <path d="M84 104 l-1.4 1.8"/>
+  </g>
+</svg>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="ambTitle ambDesc">
+  <title id="ambTitle">Ambassador crest</title>
+  <desc id="ambDesc">Heraldic Ambassador badge: engraved gold on burgundy-black enamel, with unfurled scrolls, a wax seal, and an abstract handshake. Exchange and block steal.</desc>
+  <defs>
+    <radialGradient id="enamelField" cx="42%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#5a1c28"/>
+      <stop offset="38%" stop-color="#2a0e16"/>
+      <stop offset="72%" stop-color="#14080c"/>
+      <stop offset="100%" stop-color="#070406"/>
+    </radialGradient>
+    <radialGradient id="enamelWell" cx="50%" cy="40%" r="62%">
+      <stop offset="0%" stop-color="#3d141c"/>
+      <stop offset="55%" stop-color="#1a0a10"/>
+      <stop offset="100%" stop-color="#080406"/>
+    </radialGradient>
+    <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a6a2f"/>
+      <stop offset="18%" stop-color="#e8d5a3"/>
+      <stop offset="38%" stop-color="#c6a15b"/>
+      <stop offset="58%" stop-color="#f3e6bc"/>
+      <stop offset="78%" stop-color="#b8924a"/>
+      <stop offset="100%" stop-color="#6e5424"/>
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0e0b0"/>
+      <stop offset="45%" stop-color="#c6a15b"/>
+      <stop offset="100%" stop-color="#6a4e22"/>
+    </linearGradient>
+    <linearGradient id="goldShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5c4520"/>
+      <stop offset="40%" stop-color="#c6a15b"/>
+      <stop offset="70%" stop-color="#e8d5a3"/>
+      <stop offset="100%" stop-color="#7a5c28"/>
+    </linearGradient>
+    <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0e0b0"/>
+      <stop offset="35%" stop-color="#d4b36a"/>
+      <stop offset="70%" stop-color="#a78442"/>
+      <stop offset="100%" stop-color="#6e5424"/>
+    </linearGradient>
+    <linearGradient id="wax" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#8c2434"/>
+      <stop offset="45%" stop-color="#5a1420"/>
+      <stop offset="100%" stop-color="#2a0a10"/>
+    </linearGradient>
+    <linearGradient id="cardFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a121a"/>
+      <stop offset="100%" stop-color="#12080c"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#fff6d8" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="engraveHatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0 H3.2" stroke="#5a431c" stroke-width="0.35" opacity="0.45"/>
+    </pattern>
+    <pattern id="engraveHatchFine" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <path d="M0 0 H2.2" stroke="#f0e0b0" stroke-width="0.22" opacity="0.22"/>
+    </pattern>
+    <filter id="enamelGrain" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 0 0.05  0 0 0 0.22 0" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="multiply"/>
+    </filter>
+    <filter id="softLift" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.1" stdDeviation="1.1" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="silClip">
+      <path d="M22 18
+               C18 14 14 16 12 22
+               C8 20 4 26 6 34
+               C2 40 4 50 10 54
+               C6 60 8 70 14 74
+               C10 80 12 90 20 94
+               C24 100 34 104 44 106
+               C46 112 50 118 56 122
+               C58 126 62 128 64 128
+               C66 128 70 126 72 122
+               C78 118 82 112 84 106
+               C94 104 104 100 108 94
+               C116 90 118 80 114 74
+               C120 70 122 60 118 54
+               C124 50 126 40 122 34
+               C124 26 120 20 116 22
+               C114 16 110 14 106 18
+               C98 12 84 8 64 8
+               C44 8 30 12 22 18 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Distinct silhouette: scroll-winged cartouche with hanging seal drop -->
+  <g filter="url(#softLift)">
+    <path fill="url(#goldEdge)" d="M22 18
+               C18 14 14 16 12 22
+               C8 20 4 26 6 34
+               C2 40 4 50 10 54
+               C6 60 8 70 14 74
+               C10 80 12 90 20 94
+               C24 100 34 104 44 106
+               C46 112 50 118 56 122
+               C58 126 62 128 64 128
+               C66 128 70 126 72 122
+               C78 118 82 112 84 106
+               C94 104 104 100 108 94
+               C116 90 118 80 114 74
+               C120 70 122 60 118 54
+               C124 50 126 40 122 34
+               C124 26 120 20 116 22
+               C114 16 110 14 106 18
+               C98 12 84 8 64 8
+               C44 8 30 12 22 18 Z"/>
+    <path fill="url(#enamelField)" filter="url(#enamelGrain)" d="M24.2 20.2
+               C20.4 16.8 17.2 18.4 15.6 23.2
+               C12.2 21.6 9.2 26.4 10.8 32.6
+               C7.4 37.4 9.2 46.2 14.2 49.6
+               C10.8 54.6 12.4 63.4 17.6 66.8
+               C14.2 71.8 16 80.6 22.4 84.2
+               C26.2 89.4 35.2 93.2 44.6 95.2
+               C46.6 100.6 50.4 106.2 55.8 109.8
+               C57.6 113.2 61.2 115.6 64 115.6
+               C66.8 115.6 70.4 113.2 72.2 109.8
+               C77.6 106.2 81.4 100.6 83.4 95.2
+               C92.8 93.2 101.8 89.4 105.6 84.2
+               C112 80.6 113.8 71.8 110.4 66.8
+               C115.6 63.4 117.2 54.6 113.8 49.6
+               C118.8 46.2 120.6 37.4 117.2 32.6
+               C118.8 26.4 115.8 21.6 112.4 23.2
+               C110.8 18.4 107.6 16.8 103.8 20.2
+               C96.4 14.8 83.2 11.2 64 11.2
+               C44.8 11.2 31.6 14.8 24.2 20.2 Z"/>
+  </g>
+
+  <!-- Inner gold pinstripe following the well -->
+  <ellipse cx="64" cy="62" rx="40.5" ry="42" fill="none" stroke="url(#goldFoil)" stroke-width="1.15" opacity="0.9"/>
+  <ellipse cx="64" cy="62" rx="38.4" ry="39.8" fill="url(#enamelWell)"/>
+  <ellipse cx="64" cy="62" rx="38.4" ry="39.8" fill="none" stroke="#8a6a2f" stroke-width="0.45" opacity="0.7"/>
+
+  <!-- Top diploma roll -->
+  <g>
+    <rect x="30" y="14.5" width="68" height="9.2" rx="4.6" fill="url(#goldShade)" stroke="#5a431c" stroke-width="0.55"/>
+    <rect x="32.2" y="16.1" width="63.6" height="6" rx="3" fill="url(#parchment)"/>
+    <rect x="32.2" y="16.1" width="63.6" height="6" rx="3" fill="url(#engraveHatch)" opacity="0.35"/>
+    <path d="M36 17.4 H92" stroke="#f6ebc4" stroke-width="0.45" opacity="0.55"/>
+    <circle cx="30.4" cy="19.1" r="4.5" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.5"/>
+    <circle cx="30.4" cy="19.1" r="2.3" fill="#2a0e16" stroke="#c6a15b" stroke-width="0.45"/>
+    <circle cx="97.6" cy="19.1" r="4.5" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.5"/>
+    <circle cx="97.6" cy="19.1" r="2.3" fill="#2a0e16" stroke="#c6a15b" stroke-width="0.45"/>
+  </g>
+
+  <!-- Left unfurled scroll wing -->
+  <g>
+    <path d="M18 28
+             C10 30 8 40 12 48
+             C8 54 10 64 16 68
+             C12 74 14 84 22 88
+             C28 92 36 90 40 84
+             L38 78
+             C34 82 28 82 24 78
+             C20 74 20 68 24 64
+             C20 60 20 52 24 48
+             C20 44 20 36 24 32
+             C22 30 20 28 18 28 Z"
+          fill="url(#parchment)" stroke="#5a431c" stroke-width="0.55"/>
+    <path d="M18 28
+             C10 30 8 40 12 48
+             C8 54 10 64 16 68
+             C12 74 14 84 22 88
+             C28 92 36 90 40 84
+             L38 78
+             C34 82 28 82 24 78
+             C20 74 20 68 24 64
+             C20 60 20 52 24 48
+             C20 44 20 36 24 32
+             C22 30 20 28 18 28 Z"
+          fill="url(#engraveHatch)" opacity="0.28"/>
+    <path d="M16 36 C14 42 14 50 16 56 M15 60 C13 66 14 74 18 80" fill="none" stroke="#f6ebc4" stroke-width="0.4" opacity="0.45"/>
+    <path d="M22 40 H30 M21 50 H31 M22 60 H30 M23 70 H31" stroke="#6e5424" stroke-width="0.45" opacity="0.55"/>
+    <circle cx="20.5" cy="30.5" r="3.4" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.45"/>
+    <circle cx="20.5" cy="30.5" r="1.6" fill="#1a0a10"/>
+  </g>
+
+  <!-- Right unfurled scroll wing -->
+  <g>
+    <path d="M110 28
+             C118 30 120 40 116 48
+             C120 54 118 64 112 68
+             C116 74 114 84 106 88
+             C100 92 92 90 88 84
+             L90 78
+             C94 82 100 82 104 78
+             C108 74 108 68 104 64
+             C108 60 108 52 104 48
+             C108 44 108 36 104 32
+             C106 30 108 28 110 28 Z"
+          fill="url(#parchment)" stroke="#5a431c" stroke-width="0.55"/>
+    <path d="M110 28
+             C118 30 120 40 116 48
+             C120 54 118 64 112 68
+             C116 74 114 84 106 88
+             C100 92 92 90 88 84
+             L90 78
+             C94 82 100 82 104 78
+             C108 74 108 68 104 64
+             C108 60 108 52 104 48
+             C108 44 108 36 104 32
+             C106 30 108 28 110 28 Z"
+          fill="url(#engraveHatch)" opacity="0.28"/>
+    <path d="M112 36 C114 42 114 50 112 56 M113 60 C115 66 114 74 110 80" fill="none" stroke="#f6ebc4" stroke-width="0.4" opacity="0.45"/>
+    <path d="M106 40 H98 M107 50 H97 M106 60 H98 M105 70 H97" stroke="#6e5424" stroke-width="0.45" opacity="0.55"/>
+    <circle cx="107.5" cy="30.5" r="3.4" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.45"/>
+    <circle cx="107.5" cy="30.5" r="1.6" fill="#1a0a10"/>
+  </g>
+
+  <!-- Exchange: two court cards crossing behind the pact -->
+  <g opacity="0.95">
+    <g transform="rotate(-18 52 52)">
+      <rect x="44" y="38" width="16" height="22" rx="1.4" fill="url(#cardFace)" stroke="url(#goldFoil)" stroke-width="0.8"/>
+      <rect x="46" y="40.2" width="12" height="17.6" rx="0.8" fill="none" stroke="#8a6a2f" stroke-width="0.35"/>
+      <path d="M52 46.5 L54.2 50.5 L52 54.5 L49.8 50.5 Z" fill="url(#goldFoil)"/>
+    </g>
+    <g transform="rotate(18 76 52)">
+      <rect x="68" y="38" width="16" height="22" rx="1.4" fill="url(#cardFace)" stroke="url(#goldFoil)" stroke-width="0.8"/>
+      <rect x="70" y="40.2" width="12" height="17.6" rx="0.8" fill="none" stroke="#8a6a2f" stroke-width="0.35"/>
+      <path d="M76 46.5 L78.2 50.5 L76 54.5 L73.8 50.5 Z" fill="url(#goldFoil)"/>
+    </g>
+    <!-- swap arcs -->
+    <path d="M46 36 C52 30 60 28 64 32" fill="none" stroke="url(#goldFoil)" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M82 36 C76 30 68 28 64 32" fill="none" stroke="url(#goldFoil)" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M62.2 30.4 L64 32.6 L65.8 30.4" fill="none" stroke="#e8d5a3" stroke-width="0.6"/>
+  </g>
+
+  <!-- Abstract handshake / pact clasp -->
+  <g>
+    <!-- left cuff -->
+    <path d="M28 70
+             C30 64 36 60 44 60
+             L50 64
+             C46 66 44 70 44 74
+             L36 78
+             C30 78 26 74 28 70 Z"
+          fill="url(#goldShade)" stroke="#5a431c" stroke-width="0.55"/>
+    <path d="M31 71 C34 67 38 65 43 65" fill="none" stroke="#f6ebc4" stroke-width="0.45" opacity="0.5"/>
+    <path d="M30 74 H40" stroke="#6e5424" stroke-width="0.4"/>
+    <!-- right cuff -->
+    <path d="M100 70
+             C98 64 92 60 84 60
+             L78 64
+             C82 66 84 70 84 74
+             L92 78
+             C98 78 102 74 100 70 Z"
+          fill="url(#goldShade)" stroke="#5a431c" stroke-width="0.55"/>
+    <path d="M97 71 C94 67 90 65 85 65" fill="none" stroke="#f6ebc4" stroke-width="0.45" opacity="0.5"/>
+    <path d="M88 74 H98" stroke="#6e5424" stroke-width="0.4"/>
+
+    <!-- left fingers as engraved bars -->
+    <path d="M46 62.5 H60" stroke="url(#goldFoil)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M45 66.2 H61" stroke="url(#goldFoil)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M45.5 69.9 H60.5" stroke="url(#goldFoil)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M47 73.4 H59" stroke="url(#goldFoil)" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- right fingers interlocking -->
+    <path d="M68 64.3 H82" stroke="url(#parchment)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M67 68 H83" stroke="url(#parchment)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M67.5 71.7 H82.5" stroke="url(#parchment)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M69 75.2 H81" stroke="url(#parchment)" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- clasp diamond -->
+    <path d="M64 60.5 L70.5 68 L64 75.5 L57.5 68 Z" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.55"/>
+    <path d="M64 63.2 L67.6 68 L64 72.8 L60.4 68 Z" fill="#2a0e16" stroke="#e8d5a3" stroke-width="0.4"/>
+    <path d="M64 60.5 L70.5 68 L64 75.5 L57.5 68 Z" fill="url(#engraveHatchFine)"/>
+  </g>
+
+  <!-- Block steal: barred hook stopped beneath the clasp -->
+  <g>
+    <path d="M64 78 C64 84 60 88 54 90 C50 91.5 48 94 50 97" fill="none" stroke="#8a6a2f" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M50 97 C52 99.5 56 99 57 96.5" fill="none" stroke="#c6a15b" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M48 86 H80" stroke="url(#goldFoil)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M50 86 H78" stroke="#f6ebc4" stroke-width="0.4" opacity="0.45"/>
+    <circle cx="48" cy="86" r="1.5" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.35"/>
+    <circle cx="80" cy="86" r="1.5" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.35"/>
+  </g>
+
+  <!-- Ribbons to hanging wax seal -->
+  <path d="M56 92 C54 98 52 104 50 110" fill="none" stroke="url(#goldShade)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M72 92 C74 98 76 104 78 110" fill="none" stroke="url(#goldShade)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M56.4 93 C54.6 98.5 53 104 51.2 109.2" fill="none" stroke="#f0e0b0" stroke-width="0.45" opacity="0.4"/>
+  <path d="M71.6 93 C73.4 98.5 75 104 76.8 109.2" fill="none" stroke="#f0e0b0" stroke-width="0.45" opacity="0.4"/>
+
+  <!-- Wax seal with scalloped rim -->
+  <g>
+    <path d="M64 104.2
+             L66.6 105.4 L69.4 104.6 L71.2 106.8 L74 107.2 L74.4 110 L76.6 111.8 L75.2 114.4
+             L76.4 117 L74 118.6 L73.6 121.4 L70.8 122 L69.2 124.4 L66.4 123.6 L64 125.2
+             L61.6 123.6 L58.8 124.4 L57.2 122 L54.4 121.4 L54 118.6 L51.6 117 L52.8 114.4
+             L51.4 111.8 L53.6 110 L54 107.2 L56.8 106.8 L58.6 104.6 L61.4 105.4 Z"
+          fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.5"/>
+    <circle cx="64" cy="114.6" r="8.3" fill="url(#wax)" stroke="#c6a15b" stroke-width="0.7"/>
+    <circle cx="64" cy="114.6" r="6.5" fill="none" stroke="#e8d5a3" stroke-width="0.4" opacity="0.75"/>
+    <circle cx="64" cy="114.6" r="5.4" fill="none" stroke="#8a6a2f" stroke-width="0.3"/>
+    <!-- engraved A monogram -->
+    <path d="M64 109.6 L67.6 119.4 H65.8 L65.1 117.4 H62.9 L62.2 119.4 H60.4 Z M63.4 115.8 H64.6 L64 113.8 Z"
+          fill="url(#goldFoil)"/>
+    <path d="M61.2 111.2 C62.4 110.2 65.6 110.2 66.8 111.2" fill="none" stroke="#e8d5a3" stroke-width="0.35" opacity="0.5"/>
+  </g>
+
+  <!-- Corner studs on the cartouche -->
+  <circle cx="24" cy="22" r="1.35" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.3"/>
+  <circle cx="104" cy="22" r="1.35" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.3"/>
+  <circle cx="22" cy="90" r="1.2" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.3"/>
+  <circle cx="106" cy="90" r="1.2" fill="url(#goldFoil)" stroke="#5a431c" stroke-width="0.3"/>
+
+  <!-- Foil sheen across the enamel well -->
+  <ellipse cx="64" cy="62" rx="38.4" ry="39.8" fill="url(#sheen)" opacity="0.55" clip-path="url(#silClip)"/>
+</svg>
