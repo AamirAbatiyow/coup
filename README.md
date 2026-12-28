@@ -37,9 +37,10 @@ npm run typecheck
 npm test
 npm run harness
 npm run fuzz
+npm run test:parity
 ```
 
-`npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, spoofing, duplicate commands, hidden-card leak scans, reconnects, host transfer, a bot game, and 2, 4, and 6 player games with rematch. `npm run fuzz` plays 100,000 games and checks invariants after every transition.
+`npm test` builds the engine, runs the edge-case suite, and plays 2,000 seeded games. `npm run harness` boots the real server and drives WebSocket clients through races, spoofing, duplicate commands, hidden-card leak scans, reconnects, host transfer, a bot game, and 2, 4, and 6 player games with rematch. `npm run fuzz` plays 100,000 games and checks invariants after every transition. `npm run test:parity` replays `tests/parity/golden-traces.json` against the TypeScript engine, checks the official rules, and drives the WebSocket contract through races, idempotency, stale `turnId`/`windowId` rejection, reconnects, and 2 to 6 player games.
 
 ## Table rules on the wire
 

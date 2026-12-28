@@ -14,7 +14,9 @@
     "typecheck": "npm run build -w @coup/engine && tsc --noEmit",
     "test": "npm test -w @coup/engine",
     "harness": "npm run build -w @coup/engine && tsx test/harness.ts",
-    "fuzz": "npm run fuzz -w @coup/engine"
+    "fuzz": "npm run fuzz -w @coup/engine",
+    "test:parity": "npm run build -w @coup/engine && tsx tests/parity/run.ts",
+    "parity:generate": "npm run build -w @coup/engine && tsx tests/parity/generate.ts"
   },
   "engines": {
     "node": ">=20"
