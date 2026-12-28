@@ -1,8 +1,15 @@
 import type { Card, Rng } from "./types.js";
 
-export function createRng(seed: number): Rng {
+export type StatefulRng = Rng & {
+  readonly state: () => number;
+};
+
+export function createStatefulRng(seed: number): StatefulRng {
   let t = seed >>> 0;
   return {
+    state() {
+      return t;
+    },
     next() {
       t += 0x6d2b79f5;
       let r = Math.imul(t ^ (t >>> 15), 1 | t);
@@ -10,6 +17,10 @@ export function createRng(seed: number): Rng {
       return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
     },
   };
+}
+
+export function createRng(seed: number): Rng {
+  return createStatefulRng(seed);
 }
 
 export function randomInt(rng: Rng, maxExclusive: number): number {
