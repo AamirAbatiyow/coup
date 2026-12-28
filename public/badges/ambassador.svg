@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" width="120" height="168" role="img" aria-labelledby="ambTitle ambDesc">
+  <title id="ambTitle">Ambassador</title>
+  <desc id="ambDesc">Holographic diplomatic seal for Ambassador: Exchange with the Court, and block Steal.</desc>
+  <defs>
+    <linearGradient id="ambPlate" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#161022"/>
+      <stop offset="0.48" stop-color="#0a0812"/>
+      <stop offset="1" stop-color="#07060e"/>
+    </linearGradient>
+    <linearGradient id="ambFoil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22f0ff" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#22f0ff" stop-opacity="0.22"/>
+      <stop offset="0.4" stop-color="#f5d0fe" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#c084fc" stop-opacity="0.18"/>
+      <stop offset="0.74" stop-color="#67e8f9" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ambSheen" x1="0" y1="0" x2="1" y2="0.18">
+      <stop offset="0.28" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="0.54" stop-color="#a5f3fc" stop-opacity="0.1"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ambDual" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67f8ff"/>
+      <stop offset="0.42" stop-color="#22d3ee"/>
+      <stop offset="0.58" stop-color="#e9d5ff"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="ambCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="ambViolet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5d0fe"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="ambLabel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67f8ff"/>
+      <stop offset="0.5" stop-color="#f5f3ff"/>
+      <stop offset="1" stop-color="#d8b4fe"/>
+    </linearGradient>
+    <linearGradient id="ambCardL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e3a48"/>
+      <stop offset="1" stop-color="#155e75"/>
+    </linearGradient>
+    <linearGradient id="ambCardR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b0764"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <radialGradient id="ambGlow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#22f0ff" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#a855f7" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambSealFill" cx="0.38" cy="0.32" r="0.72">
+      <stop offset="0" stop-color="#1c1630"/>
+      <stop offset="1" stop-color="#090712"/>
+    </radialGradient>
+    <pattern id="ambScan" width="120" height="3" patternUnits="userSpaceOnUse">
+      <rect width="120" height="1" fill="#c4b5fd" opacity="0.07"/>
+    </pattern>
+    <pattern id="ambBands" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <rect width="5" height="16" fill="#22f0ff" opacity="0.06"/>
+      <rect x="5" width="5" height="16" fill="#c084fc" opacity="0.05"/>
+      <rect x="10" width="6" height="16" fill="#f5d0fe" opacity="0.035"/>
+    </pattern>
+    <clipPath id="ambClip">
+      <rect x="3" y="3" width="114" height="162" rx="9"/>
+    </clipPath>
+    <path id="ambArcTop" d="M29.2 70.5 A30.8 30.8 0 0 1 90.8 70.5"/>
+    <path id="ambArcBot" d="M29.2 70.5 A30.8 30.8 0 0 0 90.8 70.5"/>
+    <filter id="ambSoft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.15" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ambBloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Card body -->
+  <rect x="1.2" y="1.2" width="117.6" height="165.6" rx="10.2" fill="#03040a"/>
+  <rect x="3" y="3" width="114" height="162" rx="9" fill="url(#ambPlate)"/>
+
+  <g clip-path="url(#ambClip)">
+    <rect x="3" y="3" width="114" height="162" fill="url(#ambBands)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#ambFoil)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#ambScan)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#ambSheen)"/>
+    <ellipse cx="60" cy="70" rx="48" ry="52" fill="url(#ambGlow)"/>
+
+    <!-- Circuit traces -->
+    <g fill="none" stroke-width="0.7" opacity="0.4">
+      <path d="M12 22h14l6 6h10" stroke="#22f0ff"/>
+      <path d="M108 22H94l-6 6H78" stroke="#c084fc"/>
+      <path d="M12 146h16l5-5h12" stroke="#c084fc"/>
+      <path d="M108 146H92l-5-5H75" stroke="#22f0ff"/>
+    </g>
+    <circle cx="12" cy="22" r="1.3" fill="#22f0ff"/>
+    <circle cx="108" cy="22" r="1.3" fill="#c084fc"/>
+    <circle cx="12" cy="146" r="1.3" fill="#c084fc"/>
+    <circle cx="108" cy="146" r="1.3" fill="#22f0ff"/>
+  </g>
+
+  <!-- Dual-tone trim: cyan outer, violet inner -->
+  <rect x="3.4" y="3.4" width="113.2" height="161.2" rx="8.6" fill="none" stroke="url(#ambCyan)" stroke-width="1.7"/>
+  <rect x="6.2" y="6.2" width="107.6" height="155.6" rx="6.6" fill="none" stroke="url(#ambViolet)" stroke-width="0.9" opacity="0.92"/>
+
+  <!-- Corner brackets -->
+  <g fill="none" stroke-width="1.35" stroke-linecap="square">
+    <path d="M10 20V12h8" stroke="#22f0ff"/>
+    <path d="M110 20V12h-8" stroke="#c084fc"/>
+    <path d="M10 148v8h8" stroke="#c084fc"/>
+    <path d="M110 148v8h-8" stroke="#22f0ff"/>
+  </g>
+
+  <!-- Header -->
+  <text x="60" y="20.4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="5.1" font-weight="700" letter-spacing="1.55" fill="#a5f3fc">SYNDICATE</text>
+  <text x="16.5" y="20.4" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="4" fill="#22f0ff">04</text>
+  <text x="103.5" y="20.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="4" fill="#c084fc">III</text>
+  <line x1="28" y1="24.1" x2="92" y2="24.1" stroke="url(#ambDual)" stroke-width="0.55" opacity="0.75"/>
+
+  <!-- Diplomatic seal -->
+  <g filter="url(#ambBloom)" opacity="0.45">
+    <circle cx="60" cy="70.5" r="36.4" fill="none" stroke="#22f0ff" stroke-width="0.7"/>
+  </g>
+  <circle cx="59.35" cy="70.85" r="36.1" fill="none" stroke="#22f0ff" stroke-opacity="0.28" stroke-width="0.65"/>
+  <circle cx="60.65" cy="70.15" r="36.1" fill="none" stroke="#c084fc" stroke-opacity="0.28" stroke-width="0.65"/>
+  <circle cx="60" cy="70.5" r="36.2" fill="none" stroke="url(#ambDual)" stroke-width="1.55" filter="url(#ambSoft)"/>
+  <circle cx="60" cy="70.5" r="33.4" fill="url(#ambSealFill)" stroke="#67e8f9" stroke-opacity="0.4" stroke-width="0.45"/>
+  <circle cx="60" cy="70.5" r="31.8" fill="none" stroke="#c084fc" stroke-opacity="0.45" stroke-width="0.4" stroke-dasharray="1.15 1.55"/>
+
+  <!-- Tick ring: cyan left, violet right -->
+  <g stroke-linecap="round" stroke-width="0.75">
+    <g stroke="#22f0ff" opacity="0.85">
+      <line x1="60" y1="35.6" x2="60" y2="37.8"/>
+      <line x1="42.4" y1="40.2" x2="43.5" y2="42.1"/>
+      <line x1="32.6" y1="53.4" x2="34.6" y2="54.3"/>
+      <line x1="32.6" y1="87.6" x2="34.6" y2="86.7"/>
+      <line x1="42.4" y1="100.8" x2="43.5" y2="98.9"/>
+    </g>
+    <g stroke="#c084fc" opacity="0.88">
+      <line x1="77.6" y1="40.2" x2="76.5" y2="42.1"/>
+      <line x1="87.4" y1="53.4" x2="85.4" y2="54.3"/>
+      <line x1="87.4" y1="87.6" x2="85.4" y2="86.7"/>
+      <line x1="77.6" y1="100.8" x2="76.5" y2="98.9"/>
+      <line x1="60" y1="105.4" x2="60" y2="103.2"/>
+    </g>
+  </g>
+
+  <text fill="#a5f3fc" fill-opacity="0.92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="3.05" letter-spacing="1.05">
+    <textPath href="#ambArcTop" startOffset="50%" text-anchor="middle">DIPLOMATIC SEAL</textPath>
+  </text>
+  <text fill="#e9d5ff" fill-opacity="0.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="2.95" letter-spacing="0.95">
+    <textPath href="#ambArcBot" startOffset="50%" text-anchor="middle">COURT EXCHANGE</textPath>
+  </text>
+
+  <circle cx="60" cy="70.5" r="23.8" fill="#07060f" stroke="url(#ambDual)" stroke-width="0.7"/>
+
+  <!-- Exchange: two influence cards swapping -->
+  <g transform="rotate(-17 48.2 68.2)">
+    <rect x="41" y="57.4" width="14.4" height="20.8" rx="1.25" fill="url(#ambCardL)" stroke="#67f8ff" stroke-width="0.7"/>
+    <rect x="42.7" y="59.3" width="11" height="1.05" rx="0.4" fill="#67f8ff" opacity="0.75"/>
+    <circle cx="48.2" cy="68.3" r="2.2" fill="none" stroke="#a5f3fc" stroke-width="0.55"/>
+    <path d="M46.9 68.3 H49.5 M48.2 67 V69.6" stroke="#a5f3fc" stroke-width="0.45"/>
+  </g>
+  <g transform="rotate(17 71.8 68.2)">
+    <rect x="64.6" y="57.4" width="14.4" height="20.8" rx="1.25" fill="url(#ambCardR)" stroke="#e9d5ff" stroke-width="0.7"/>
+    <rect x="66.3" y="59.3" width="11" height="1.05" rx="0.4" fill="#e9d5ff" opacity="0.75"/>
+    <circle cx="71.8" cy="68.3" r="2.2" fill="none" stroke="#f5d0fe" stroke-width="0.55"/>
+    <path d="M70.5 68.3 H73.1 M71.8 67 V69.6" stroke="#f5d0fe" stroke-width="0.45"/>
+  </g>
+
+  <path d="M50.2 54.4 C54.4 50.6 65.6 50.6 69.8 54.4" fill="none" stroke="#22f0ff" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M67.6 53 L70.1 54.6 L67.4 56.1" fill="none" stroke="#22f0ff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69.8 84.2 C65.6 88 54.4 88 50.2 84.2" fill="none" stroke="#c084fc" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M52.4 85.6 L49.9 84 L52.6 82.5" fill="none" stroke="#c084fc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Block steal: diplomatic shield bars an inbound grab -->
+  <g filter="url(#ambSoft)">
+    <path d="M60 79.4 L66.6 81.8 V86 C66.6 89.2 63.7 91.5 60 92.7 C56.3 91.5 53.4 89.2 53.4 86 V81.8 Z" fill="#10081a" stroke="url(#ambDual)" stroke-width="0.8"/>
+    <path d="M56.5 85.6 H63.5" stroke="#f5d0fe" stroke-width="0.95" stroke-linecap="round"/>
+    <circle cx="60" cy="83.7" r="1.15" fill="#22f0ff"/>
+  </g>
+
+  <!-- Label plate -->
+  <rect x="12" y="112.4" width="96" height="22.6" rx="3" fill="#080712" stroke="url(#ambDual)" stroke-width="1.05"/>
+  <rect x="14.1" y="114.5" width="91.8" height="18.4" rx="2" fill="none" stroke="#67e8f9" stroke-width="0.45" opacity="0.55"/>
+  <text x="60" y="127.6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="800" letter-spacing="0.85" fill="url(#ambLabel)">AMBASSADOR</text>
+
+  <!-- Footer -->
+  <text x="60" y="146.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="5.3" font-weight="700" letter-spacing="0.55" fill="#67e8f9">EXCHANGE  ·  BLOCK STEAL</text>
+  <text x="60" y="156.6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="4.3" font-weight="600" letter-spacing="1.15" fill="#a78bfa">INFLUENCE</text>
+</svg>

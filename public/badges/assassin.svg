@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 168" width="120" height="168" role="img" aria-labelledby="asTitle asDesc">
+  <title id="asTitle">Assassin</title>
+  <desc id="asDesc">Holographic Coup influence badge for Assassin. Crimson neon trim and a downward blade sigil. Assassinate costs 3 coins and is blocked by Contessa.</desc>
+  <defs>
+    <linearGradient id="asObsidian" x1="0" y1="0" x2="0.32" y2="1">
+      <stop offset="0" stop-color="#161018"/>
+      <stop offset="0.46" stop-color="#0a0c12"/>
+      <stop offset="1" stop-color="#05060a"/>
+    </linearGradient>
+    <radialGradient id="asCore" cx="60" cy="72" r="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff2d55" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#8a102c" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#05060a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="asNeon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a93"/>
+      <stop offset="0.34" stop-color="#ff2d55"/>
+      <stop offset="0.7" stop-color="#c41840"/>
+      <stop offset="1" stop-color="#ff7a93"/>
+    </linearGradient>
+    <linearGradient id="asHolo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7af3ff" stop-opacity="0"/>
+      <stop offset="0.24" stop-color="#7af3ff" stop-opacity="0.22"/>
+      <stop offset="0.42" stop-color="#ff6ad5" stop-opacity="0.16"/>
+      <stop offset="0.58" stop-color="#f0c14a" stop-opacity="0.12"/>
+      <stop offset="0.76" stop-color="#ff7a93" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#7af3ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="asSheen" x1="0" y1="0" x2="1" y2="0.16">
+      <stop offset="0.26" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="0.56" stop-color="#7af3ff" stop-opacity="0.10"/>
+      <stop offset="0.70" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="asBlade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a1020"/>
+      <stop offset="0.28" stop-color="#ff2d55"/>
+      <stop offset="0.5" stop-color="#ffe8ee"/>
+      <stop offset="0.72" stop-color="#ff2d55"/>
+      <stop offset="1" stop-color="#4a0c18"/>
+    </linearGradient>
+    <linearGradient id="asLabel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0f3"/>
+      <stop offset="0.55" stop-color="#ff7a93"/>
+      <stop offset="1" stop-color="#ff2d55"/>
+    </linearGradient>
+    <pattern id="asScan" width="120" height="3" patternUnits="userSpaceOnUse">
+      <rect width="120" height="1" fill="#ff7a93" opacity="0.07"/>
+    </pattern>
+    <pattern id="asBands" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="5" height="16" fill="#ff2d55" opacity="0.07"/>
+      <rect x="5" width="5" height="16" fill="#7af3ff" opacity="0.045"/>
+      <rect x="10" width="6" height="16" fill="#ff6ad5" opacity="0.04"/>
+    </pattern>
+    <clipPath id="asClip">
+      <rect x="3" y="3" width="114" height="162" rx="9"/>
+    </clipPath>
+    <filter id="asGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.15" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Card body -->
+  <rect x="1.2" y="1.2" width="117.6" height="165.6" rx="10.2" fill="#030407"/>
+  <rect x="3" y="3" width="114" height="162" rx="9" fill="url(#asObsidian)"/>
+
+  <g clip-path="url(#asClip)">
+    <rect x="3" y="3" width="114" height="162" fill="url(#asBands)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#asHolo)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#asScan)"/>
+    <rect x="3" y="3" width="114" height="162" fill="url(#asSheen)"/>
+    <ellipse cx="60" cy="72" rx="44" ry="48" fill="url(#asCore)"/>
+
+    <!-- Circuit traces -->
+    <g fill="none" stroke="#ff2d55" stroke-width="0.7" opacity="0.38">
+      <path d="M12 22h14l6 6h10"/>
+      <path d="M108 22H94l-6 6H78"/>
+      <path d="M12 146h16l5-5h12"/>
+      <path d="M108 146H92l-5-5H75"/>
+    </g>
+    <g fill="#ff7a93">
+      <circle cx="12" cy="22" r="1.3"/>
+      <circle cx="108" cy="22" r="1.3"/>
+      <circle cx="12" cy="146" r="1.3"/>
+      <circle cx="108" cy="146" r="1.3"/>
+    </g>
+  </g>
+
+  <!-- Crimson neon trim -->
+  <rect x="3.4" y="3.4" width="113.2" height="161.2" rx="8.6" fill="none" stroke="url(#asNeon)" stroke-width="1.85" filter="url(#asGlow)"/>
+  <rect x="6.2" y="6.2" width="107.6" height="155.6" rx="6.6" fill="none" stroke="#ff7a93" stroke-width="0.7" opacity="0.85"/>
+  <rect x="7.4" y="7.4" width="105.2" height="153.2" rx="5.8" fill="none" stroke="#7af3ff" stroke-width="0.28" opacity="0.28"/>
+
+  <!-- Corner brackets -->
+  <g fill="none" stroke="#ff7a93" stroke-width="1.4" stroke-linecap="square">
+    <path d="M10 20V12h8"/>
+    <path d="M110 20V12h-8"/>
+    <path d="M10 148v8h8"/>
+    <path d="M110 148v8h-8"/>
+  </g>
+
+  <!-- Header -->
+  <text x="18.5" y="20.6" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="4.6" font-weight="700" fill="#ff7a93">II</text>
+  <text x="60" y="20.6" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif" font-size="5.4" font-weight="700" letter-spacing="1.6" fill="#ff7a93">SYNDICATE</text>
+  <text x="101.5" y="20.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="4.6" font-weight="700" fill="#ff7a93">III</text>
+  <line x1="28" y1="24.2" x2="92" y2="24.2" stroke="#ff2d55" stroke-width="0.6" opacity="0.7"/>
+
+  <!-- Blade / sigil -->
+  <g filter="url(#asGlow)">
+    <circle cx="60" cy="70.5" r="31.6" fill="none" stroke="#ff2d55" stroke-width="0.7"/>
+    <circle cx="60" cy="70.5" r="27.4" fill="none" stroke="#ff7a93" stroke-width="0.35" opacity="0.7" stroke-dasharray="1.35 2.15"/>
+    <circle cx="60" cy="70.5" r="22.6" fill="#0a070c" fill-opacity="0.72" stroke="#ff2d55" stroke-width="0.55"/>
+  </g>
+
+  <!-- Targeting ticks -->
+  <g stroke="#ff7a93" stroke-width="0.75" opacity="0.9">
+    <path d="M60 38.9V42.4"/>
+    <path d="M60 98.6V102.1"/>
+    <path d="M28.4 70.5H31.9"/>
+    <path d="M88.1 70.5H91.6"/>
+  </g>
+  <g fill="#ff2d55">
+    <circle cx="60" cy="38.9" r="0.85"/>
+    <circle cx="60" cy="102.1" r="0.85"/>
+    <circle cx="28.4" cy="70.5" r="0.85"/>
+    <circle cx="91.6" cy="70.5" r="0.85"/>
+  </g>
+
+  <!-- Downward stiletto -->
+  <g filter="url(#asGlow)">
+    <path d="M60 46.4 L64.8 78.6 L60 83.6 L55.2 78.6 Z" fill="url(#asBlade)" stroke="#ffe8ee" stroke-width="0.35"/>
+    <path d="M60 47.6 V82.2" stroke="#fff4f6" stroke-width="0.65" opacity="0.9"/>
+    <path d="M47.4 78.8 H72.6" stroke="#ff2d55" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M47.4 78.8 H72.6" stroke="#ffe8ee" stroke-width="0.65" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="47.4" cy="78.8" r="1.15" fill="#ff2d55" stroke="#ffe8ee" stroke-width="0.3"/>
+    <circle cx="72.6" cy="78.8" r="1.15" fill="#ff2d55" stroke="#ffe8ee" stroke-width="0.3"/>
+    <rect x="57.15" y="80.5" width="5.7" height="9.6" rx="1.05" fill="#1a070c" stroke="#ff7a93" stroke-width="0.45"/>
+    <path d="M57.6 82.4 H62.4 M57.6 84.5 H62.4 M57.6 86.6 H62.4" stroke="#ff7a93" stroke-width="0.4" opacity="0.85"/>
+    <polygon points="60,90.6 63.05,93.7 60,96.8 56.95,93.7" fill="#ff2d55" stroke="#ffe8ee" stroke-width="0.35"/>
+    <polygon points="60,91.8 61.65,93.7 60,95.6 58.35,93.7" fill="#fff0f3"/>
+  </g>
+
+  <!-- Role label plate -->
+  <rect x="12" y="110.4" width="96" height="24.4" rx="3" fill="#07090e" stroke="url(#asNeon)" stroke-width="1.1"/>
+  <rect x="14.1" y="112.5" width="91.8" height="20.2" rx="2" fill="none" stroke="#ff7a93" stroke-width="0.5" opacity="0.7"/>
+  <text x="60" y="127.2" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="800" letter-spacing="1.15" fill="url(#asLabel)">ASSASSIN</text>
+
+  <!-- Powers -->
+  <text x="60" y="146.6" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif" font-size="5.6" font-weight="700" letter-spacing="0.55" fill="#ff7a93">ASSASSINATE  ·  3</text>
+  <text x="60" y="156.4" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif" font-size="4.5" font-weight="600" letter-spacing="0.85" fill="#ff7a93">BLOCK  ·  CONTESSA</text>
+</svg>
