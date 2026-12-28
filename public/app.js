@@ -1,12 +1,12 @@
-const STORAGE_KEY = "coup.session";
+import {
+  avatarSvg,
+  cardBackSvg,
+  cardFaceSvg,
+  coinSvg,
+  hueFor,
+} from "./cards.js";
 
-const CARD_SRC = {
-  Duke: "/cards/duke.svg",
-  Assassin: "/cards/assassin.svg",
-  Captain: "/cards/captain.svg",
-  Ambassador: "/cards/ambassador.svg",
-  Contessa: "/cards/contessa.svg",
-};
+const STORAGE_KEY = "coup.session";
 
 const els = {
   status: document.getElementById("status"),
@@ -20,23 +20,41 @@ const els = {
   invite: document.getElementById("invite"),
   lobbyNote: document.getElementById("lobby-note"),
   seatList: document.getElementById("seat-list"),
+  lobbySeats: document.getElementById("lobby-seats"),
   lobbyActions: document.getElementById("lobby-actions"),
-  phaseBanner: document.getElementById("phase-banner"),
-  phaseKicker: document.getElementById("phase-kicker"),
+  roomChip: document.getElementById("room-chip"),
+  turnChip: document.getElementById("turn-chip"),
+  leaveTop: document.getElementById("leave-top"),
   phaseHeader: document.getElementById("phase-header"),
+  phaseKicker: document.getElementById("phase-kicker"),
   meta: document.getElementById("meta"),
-  players: document.getElementById("players"),
-  yourCards: document.getElementById("your-cards"),
-  choices: document.getElementById("choices"),
+  opponents: document.getElementById("opponents"),
+  courtStack: document.getElementById("court-stack"),
+  courtCount: document.getElementById("court-count"),
+  treasuryWell: document.getElementById("treasury-well"),
+  treasuryCount: document.getElementById("treasury-count"),
+  selfAvatar: document.getElementById("self-avatar"),
+  selfName: document.getElementById("self-name"),
+  selfCoins: document.getElementById("self-coins"),
+  selfCoinIcon: document.getElementById("self-coin-icon"),
+  selfRevealed: document.getElementById("self-revealed"),
+  hand: document.getElementById("hand"),
+  actionTray: document.getElementById("action-tray"),
+  targetHint: document.getElementById("target-hint"),
+  stackRail: document.getElementById("stack-rail"),
+  stackChain: document.getElementById("stack-chain"),
+  stackList: document.getElementById("stack-list"),
+  stackActions: document.getElementById("stack-actions"),
   exchange: document.getElementById("exchange"),
   exchangePool: document.getElementById("exchange-pool"),
   exchangeConfirm: document.getElementById("exchange-confirm"),
-  exchangeTally: document.getElementById("exchange-tally"),
   feed: document.getElementById("feed"),
+  logToggle: document.getElementById("log-toggle"),
   rematch: document.getElementById("rematch"),
-  courtCount: document.getElementById("court-count"),
-  treasuryCount: document.getElementById("treasury-count"),
-  actionPrompt: document.getElementById("action-prompt"),
+  gameOver: document.getElementById("game-over"),
+  winnerLine: document.getElementById("winner-line"),
+  seedLine: document.getElementById("seed-line"),
+  phasePass: document.getElementById("phase-pass"),
 };
 
 let ws;
@@ -44,6 +62,8 @@ let session = loadSession();
 let latestLobby = null;
 let latestGame = null;
 let exchangeKeep = new Set();
+let targeting = null;
+let logOpen = false;
 
 function loadSession() {
   try {
@@ -62,7 +82,7 @@ function saveSession(next) {
 function showError(message) {
   els.homeError.hidden = !message;
   els.homeError.textContent = message || "";
-  els.status.textContent = message || els.status.textContent;
+  if (message) els.status.textContent = message;
 }
 
 function connect() {
@@ -75,8 +95,7 @@ function connect() {
     }
   });
   ws.addEventListener("message", (event) => {
-    const message = JSON.parse(event.data);
-    onMessage(message);
+    onMessage(JSON.parse(event.data));
   });
   ws.addEventListener("close", () => {
     els.status.textContent = "Disconnected. Retrying…";
@@ -112,6 +131,7 @@ function onMessage(message) {
     saveSession(null);
     latestLobby = null;
     latestGame = null;
+    targeting = null;
     history.replaceState(null, "", "/");
     render();
     return;
@@ -119,12 +139,19 @@ function onMessage(message) {
   if (message.type === "lobby") {
     latestLobby = message.lobby;
     latestGame = null;
+    targeting = null;
     render();
     return;
   }
   if (message.type === "state") {
     latestLobby = message.lobby;
     latestGame = message.game;
+    if (
+      targeting &&
+      latestGame.phase.type !== "AwaitingAction"
+    ) {
+      targeting = null;
+    }
     render();
   }
 }
@@ -137,6 +164,33 @@ function playerName(id) {
   );
 }
 
+function actionClaim(action) {
+  switch (action.type) {
+    case "Tax":
+      return "Duke";
+    case "Assassinate":
+      return "Assassin";
+    case "Steal":
+      return "Captain";
+    case "Exchange":
+      return "Ambassador";
+    default:
+      return null;
+  }
+}
+
+function describeAction(action) {
+  const claim = actionClaim(action);
+  const target = action.targetId ? ` → ${playerName(action.targetId)}` : "";
+  const claimBit = claim ? ` (${claim})` : "";
+  return `${labelAction(action.type)}${claimBit}${target}`;
+}
+
+function labelAction(type) {
+  if (type === "ForeignAid") return "Foreign Aid";
+  return type;
+}
+
 function phaseText(game) {
   const phase = game.phase;
   switch (phase.type) {
@@ -144,14 +198,14 @@ function phaseText(game) {
       return `${playerName(phase.playerId)} to act`;
     case "AwaitingActionResponse":
       return phase.window === "challenge"
-        ? `Challenge window: ${describeAction(phase.action)} by ${playerName(phase.actorId)}`
-        : `Block window: ${describeAction(phase.action)} by ${playerName(phase.actorId)}`;
+        ? `Challenge window · ${describeAction(phase.action)}`
+        : `Block window · ${describeAction(phase.action)}`;
     case "AwaitingBlockResponse":
-      return `${playerName(phase.blockerId)} blocks with ${phase.claim}. Challenge or pass.`;
+      return `${playerName(phase.blockerId)} blocks with ${phase.claim}`;
     case "AwaitingInfluenceLoss":
-      return `${playerName(phase.playerId)} must lose influence (${phase.reason})`;
+      return `${playerName(phase.playerId)} must lose influence`;
     case "AwaitingExchangeSelection":
-      return `${playerName(phase.playerId)} is exchanging with the Court`;
+      return `${playerName(phase.playerId)} is exchanging`;
     case "GameOver":
       return `${playerName(phase.winnerId)} wins`;
     default:
@@ -162,87 +216,20 @@ function phaseText(game) {
 function phaseKicker(game) {
   switch (game.phase.type) {
     case "AwaitingAction":
-      return game.phase.playerId === game.youId ? "Your move" : "A courtier acts";
+      return "Action";
     case "AwaitingActionResponse":
-      return game.phase.window === "challenge" ? "Challenge proclamation" : "Block proclamation";
+      return game.phase.window === "challenge" ? "Challenge" : "Block";
     case "AwaitingBlockResponse":
-      return "The block is claimed";
+      return "Challenge block";
     case "AwaitingInfluenceLoss":
-      return "Influence falls";
+      return "Influence";
     case "AwaitingExchangeSelection":
-      return "Ambassador audience";
+      return "Exchange";
     case "GameOver":
-      return "The last influence stands";
+      return "Complete";
     default:
-      return "The table awaits";
+      return "Phase";
   }
-}
-
-function bannerClass(game) {
-  switch (game.phase.type) {
-    case "AwaitingActionResponse":
-      return game.phase.window === "challenge" ? "banner banner-challenge" : "banner banner-block";
-    case "AwaitingBlockResponse":
-      return "banner banner-block";
-    case "AwaitingInfluenceLoss":
-      return "banner banner-loss";
-    case "GameOver":
-      return "banner banner-win";
-    default:
-      return "banner banner-turn";
-  }
-}
-
-const ACTION_NAMES = {
-  Income: "Income",
-  ForeignAid: "Foreign Aid",
-  Coup: "Coup",
-  Tax: "Tax",
-  Assassinate: "Assassinate",
-  Steal: "Steal",
-  Exchange: "Exchange",
-};
-
-function actionName(type) {
-  return ACTION_NAMES[type] || type;
-}
-
-function describeAction(action) {
-  const name = actionName(action.type);
-  if (action.targetId) return `${name} → ${playerName(action.targetId)}`;
-  return name;
-}
-
-function coinLabel(count) {
-  return `${count} coin${count === 1 ? "" : "s"}`;
-}
-
-function ledgerText(text) {
-  return String(text).replaceAll("ForeignAid", "Foreign Aid");
-}
-
-function activePlayerId(game) {
-  const phase = game.phase;
-  if (phase.type === "AwaitingAction") return phase.playerId;
-  if (phase.type === "AwaitingInfluenceLoss") return phase.playerId;
-  if (phase.type === "AwaitingExchangeSelection") return phase.playerId;
-  if (phase.type === "AwaitingBlockResponse") return phase.blockerId;
-  if (phase.type === "AwaitingActionResponse") return phase.actorId;
-  return null;
-}
-
-function cardImage(character, className) {
-  const img = document.createElement("img");
-  img.className = className || "card";
-  if (character && CARD_SRC[character]) {
-    img.src = CARD_SRC[character];
-    img.alt = character;
-  } else {
-    img.src = "/cards/back.svg";
-    img.alt = "Face-down influence";
-    img.classList.add("back");
-  }
-  return img;
 }
 
 function render() {
@@ -251,19 +238,38 @@ function render() {
   els.home.hidden = inRoom;
   els.lobby.hidden = !inRoom || inGame;
   els.game.hidden = !inGame;
-  document.body.classList.toggle("in-lobby", inRoom && !inGame);
+  els.leaveTop.hidden = !inRoom;
+  els.roomChip.hidden = !inRoom;
+  els.turnChip.hidden = !inGame;
   document.body.classList.toggle("in-game", inGame);
 
   if (!inRoom) {
-    els.status.textContent = ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent;
+    els.status.textContent =
+      ws?.readyState === WebSocket.OPEN ? "Connected" : els.status.textContent;
     return;
   }
+
+  els.roomChip.textContent = `Room ${latestLobby.room}`;
 
   if (!inGame) {
     renderLobby();
     return;
   }
   renderGame();
+}
+
+function fillAvatar(node, id, name) {
+  node.innerHTML = avatarSvg(name, hueFor(id));
+}
+
+function makeCard({ character, faceDown, extraClass, onClick, pressed }) {
+  const btn = document.createElement(onClick ? "button" : "div");
+  if (onClick) btn.type = "button";
+  btn.className = `card${extraClass ? ` ${extraClass}` : ""}`;
+  btn.innerHTML = faceDown ? cardBackSvg() : cardFaceSvg(character);
+  if (pressed != null) btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+  if (onClick) btn.addEventListener("click", onClick);
+  return btn;
 }
 
 function renderLobby() {
@@ -273,28 +279,37 @@ function renderLobby() {
   els.invite.href = inviteUrl;
   els.invite.textContent = inviteUrl;
   els.lobbyNote.textContent = lobby.twoPlayerNote;
+
+  els.lobbySeats.replaceChildren(
+    ...lobby.seats.map((seat) => {
+      const wrap = document.createElement("div");
+      wrap.className = "lobby-seat";
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      fillAvatar(avatar, seat.id, seat.name);
+      const name = document.createElement("div");
+      name.className = "seat-name";
+      name.textContent = seat.name;
+      wrap.append(avatar, name);
+      return wrap;
+    }),
+  );
+
   els.seatList.replaceChildren(
     ...lobby.seats.map((seat) => {
       const li = document.createElement("li");
-      if (seat.id === lobby.youId) li.classList.add("you");
-      const name = document.createElement("p");
-      name.className = "seat-name";
-      name.textContent = seat.name;
-      li.append(name);
-      const tags = [];
-      if (seat.host) tags.push("host");
-      if (seat.bot) tags.push("bot");
-      if (!seat.connected && !seat.bot) tags.push("disconnected");
-      if (seat.id === lobby.youId) tags.push("you");
-      if (tags.length) {
-        const meta = document.createElement("p");
-        meta.className = "note";
-        meta.textContent = tags.join(" · ");
-        li.append(meta);
-      }
+      const bits = [seat.name];
+      if (seat.host) bits.push("host");
+      if (seat.bot) bits.push("bot");
+      if (!seat.connected && !seat.bot) bits.push("disconnected");
+      if (seat.id === lobby.youId) bits.push("you");
+      const label = document.createElement("span");
+      label.textContent = bits.join(" · ");
+      li.append(label);
       if (seat.bot && lobby.youId === lobby.hostId) {
         const remove = document.createElement("button");
         remove.type = "button";
+        remove.className = "secondary";
         remove.textContent = "Remove";
         remove.addEventListener("click", () =>
           send({ type: "removeBot", botId: seat.id }),
@@ -317,7 +332,6 @@ function renderLobby() {
     const start = document.createElement("button");
     start.type = "button";
     start.id = "start-game";
-    start.className = "btn-brass";
     start.textContent = "Start game";
     start.disabled = !lobby.canStart;
     start.addEventListener("click", () => send({ type: "start" }));
@@ -325,146 +339,316 @@ function renderLobby() {
   }
   const leave = document.createElement("button");
   leave.type = "button";
+  leave.className = "secondary";
   leave.textContent = "Leave";
   leave.addEventListener("click", () => send({ type: "leave" }));
   els.lobbyActions.append(leave);
   els.status.textContent = "Connected";
 }
 
+function activePlayerId(game) {
+  const phase = game.phase;
+  if (phase.type === "AwaitingAction") return phase.playerId;
+  if (phase.type === "AwaitingInfluenceLoss") return phase.playerId;
+  if (phase.type === "AwaitingExchangeSelection") return phase.playerId;
+  if (phase.type === "AwaitingBlockResponse") return phase.blockerId;
+  if (phase.type === "AwaitingActionResponse") return phase.actorId;
+  return null;
+}
+
 function renderGame() {
   const game = latestGame;
   const you = game.players.find((p) => p.id === game.youId);
-  const activeId = activePlayerId(game);
-  els.phaseBanner.className = bannerClass(game);
-  els.phaseKicker.textContent = phaseKicker(game);
   els.phaseHeader.textContent = phaseText(game);
-  els.actionPrompt.textContent = phaseText(game);
-  els.meta.textContent = `Turn ${game.turn} · Court ${game.deckCount} · Treasury ${game.treasury}${
-    game.seed != null ? ` · Seed ${game.seed}` : ""
-  }${game.twoPlayerStartingCoinRule ? " · 2-player starting-coin rule" : ""}`;
-  els.courtCount.textContent = String(game.deckCount);
-  els.treasuryCount.textContent = String(game.treasury);
+  els.phaseKicker.textContent = phaseKicker(game);
+  els.turnChip.textContent = `Turn ${game.turn}`;
+  els.meta.textContent = `Court ${game.deckCount} · Treasury ${game.treasury}${
+    game.twoPlayerStartingCoinRule ? " · 2-player coins" : ""
+  }`;
 
-  els.players.replaceChildren(
-    ...game.players.map((p) => {
-      const li = document.createElement("li");
-      li.className = "seat";
-      if (p.id === game.youId) li.classList.add("you");
-      if (!p.alive) li.classList.add("dead");
-      if (p.id === activeId) li.classList.add("active");
-
-      const name = document.createElement("p");
-      name.className = "seat-name";
-      name.textContent = p.name;
-      if (p.id === game.youId) {
-        const tag = document.createElement("span");
-        tag.className = "seat-tag";
-        tag.textContent = "you";
-        name.append(tag);
-      }
-      if (!p.alive) {
-        const tag = document.createElement("span");
-        tag.className = "seat-tag";
-        tag.textContent = "eliminated";
-        name.append(tag);
-      }
-      li.append(name);
-
-      const coins = document.createElement("p");
-      coins.className = "seat-coins";
-      const coinIcon = document.createElement("img");
-      coinIcon.src = "/art/coin.svg";
-      coinIcon.alt = "";
-      coins.append(coinIcon, document.createTextNode(coinLabel(p.coins)));
-      li.append(coins);
-
-      const influence = document.createElement("div");
-      influence.className = "seat-influence";
-      influence.setAttribute(
-        "aria-label",
-        `${p.faceDownCount} face-down influence`,
-      );
-      for (let i = 0; i < p.faceDownCount; i += 1) {
-        const seal = document.createElement("img");
-        seal.className = "seal";
-        seal.src = "/art/seal-intact.svg";
-        seal.alt = "";
-        influence.append(seal);
-      }
-      if (p.faceDownCount === 0) {
-        const broken = document.createElement("img");
-        broken.className = "seal";
-        broken.src = "/art/seal-broken.svg";
-        broken.alt = "";
-        influence.append(broken);
-      }
-      li.append(influence);
-
-      if (p.id !== game.youId) {
-        const cards = document.createElement("div");
-        cards.className = "seat-cards";
-        for (let i = 0; i < p.faceDownCount; i += 1) {
-          cards.append(cardImage(null, "card back"));
-        }
-        li.append(cards);
-      }
-
-      const revealed = document.createElement("div");
-      revealed.className = "revealed-row";
-      if (p.revealed.length) {
-        p.revealed.forEach((character) => {
-          revealed.append(cardImage(character, "card mini"));
-        });
-      } else {
-        const none = document.createElement("p");
-        none.className = "note";
-        none.textContent = "revealed none";
-        revealed.append(none);
-      }
-      li.append(revealed);
-      return li;
-    }),
-  );
-
-  els.yourCards.replaceChildren();
-  if (you?.influence?.length) {
-    you.influence.forEach((character) => {
-      els.yourCards.append(cardImage(character, "card"));
-    });
-  } else {
-    const empty = document.createElement("p");
-    empty.className = "waiting";
-    empty.textContent = you?.alive
-      ? "(none)"
-      : "You are spectating. Hidden cards stay hidden.";
-    els.yourCards.append(empty);
-  }
-
+  renderPiles(game);
+  renderOpponents(game);
+  renderSelf(game, you);
+  renderStack(game);
   renderChoices(game);
-  els.feed.replaceChildren(
-    ...game.events.map((event) => {
-      const li = document.createElement("li");
-      li.textContent = ledgerText(event.text);
-      return li;
-    }),
-  );
-  els.feed.scrollTop = els.feed.scrollHeight;
-  els.rematch.hidden = game.phase.type !== "GameOver";
+  renderLog(game);
+
+  const over = game.phase.type === "GameOver";
+  els.gameOver.hidden = !over;
+  if (over) {
+    els.winnerLine.textContent = `${playerName(game.phase.winnerId)} wins`;
+    els.seedLine.textContent =
+      game.seed != null ? `Replay seed ${game.seed}` : "";
+  }
   els.status.textContent = "Connected";
 }
 
-function choiceClass(choice) {
-  if (choice.type === "Challenge") return "choice-challenge";
-  if (choice.type === "DeclareAction" && choice.action.type === "Coup") return "choice-coup";
-  if (choice.type === "Pass") return "choice-pass";
-  if (choice.type === "Block") return "choice-block";
-  return "";
+function renderPiles(game) {
+  els.courtCount.textContent = String(game.deckCount);
+  els.treasuryCount.textContent = String(game.treasury);
+  const backs = Math.min(5, Math.max(1, game.deckCount));
+  els.courtStack.replaceChildren(
+    ...Array.from({ length: game.deckCount > 0 ? backs : 0 }, () =>
+      makeCard({ faceDown: true }),
+    ),
+  );
+  const coins = Math.min(4, Math.max(game.treasury > 0 ? 1 : 0, Math.ceil(game.treasury / 12)));
+  els.treasuryWell.replaceChildren(
+    ...Array.from({ length: coins }, () => {
+      const span = document.createElement("span");
+      span.innerHTML = coinSvg();
+      return span.firstElementChild;
+    }),
+  );
+}
+
+function renderOpponents(game) {
+  const others = game.players.filter((p) => p.id !== game.youId);
+  const active = activePlayerId(game);
+  const targetIds = new Set(
+    targeting
+      ? game.legal
+          .filter(
+            (c) =>
+              c.type === "DeclareAction" && c.action.type === targeting,
+          )
+          .map((c) => c.action.targetId)
+      : [],
+  );
+
+  els.opponents.replaceChildren(
+    ...others.map((p) => {
+      const seat = document.createElement("div");
+      seat.className = "opponent";
+      if (!p.alive) seat.classList.add("dead");
+      if (p.id === active) seat.classList.add("active");
+      if (targetIds.has(p.id)) {
+        seat.classList.add("targetable");
+        seat.addEventListener("click", () => {
+          const choice = game.legal.find(
+            (c) =>
+              c.type === "DeclareAction" &&
+              c.action.type === targeting &&
+              c.action.targetId === p.id,
+          );
+          if (choice) {
+            targeting = null;
+            sendChoice(choice);
+          }
+        });
+      }
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      fillAvatar(avatar, p.id, p.name);
+      const name = document.createElement("div");
+      name.className = "seat-name";
+      name.textContent = p.name;
+      const coins = document.createElement("div");
+      coins.className = "coin-readout";
+      coins.innerHTML = `<span class="coin-icon">${coinSvg()}</span><strong>${p.coins}</strong>`;
+      const cards = document.createElement("div");
+      cards.className = "opp-cards";
+      for (let i = 0; i < p.faceDownCount; i++) {
+        cards.append(makeCard({ faceDown: true }));
+      }
+      const revealed = document.createElement("div");
+      revealed.className = "revealed-row";
+      for (const character of p.revealed) {
+        revealed.append(
+          makeCard({ character, extraClass: "revealed-loss" }),
+        );
+      }
+      seat.append(avatar, name, coins, cards, revealed);
+      return seat;
+    }),
+  );
+}
+
+function renderSelf(game, you) {
+  if (!you) return;
+  fillAvatar(els.selfAvatar, you.id, you.name);
+  els.selfName.textContent = you.name;
+  els.selfCoins.textContent = String(you.coins);
+  els.selfCoinIcon.innerHTML = coinSvg();
+
+  els.selfRevealed.replaceChildren(
+    ...you.revealed.map((character) =>
+      makeCard({ character, extraClass: "revealed-loss" }),
+    ),
+  );
+
+  const loseChoices = game.legal.filter((c) => c.type === "LoseInfluence");
+  const canLose =
+    game.phase.type === "AwaitingInfluenceLoss" &&
+    game.phase.playerId === game.youId;
+
+  if (you.influence?.length) {
+    els.hand.replaceChildren(
+      ...you.influence.map((character, index) => {
+        const lose = loseChoices.find((c) => c.cardIndex === index);
+        return makeCard({
+          character,
+          extraClass: canLose ? "selectable" : "",
+          onClick: lose
+            ? () => sendChoice(lose)
+            : undefined,
+        });
+      }),
+    );
+  } else {
+    els.hand.replaceChildren();
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = you.alive
+      ? "No influence remaining."
+      : "Spectating. Hidden cards stay hidden.";
+    els.hand.append(note);
+  }
+}
+
+function stackEntries(game) {
+  const phase = game.phase;
+  const entries = [];
+  if (
+    phase.type === "AwaitingActionResponse" ||
+    phase.type === "AwaitingBlockResponse"
+  ) {
+    entries.push({
+      title: describeAction(phase.action),
+      who: playerName(phase.actorId),
+      pending: phase.type === "AwaitingActionResponse",
+    });
+  }
+  if (phase.type === "AwaitingActionResponse" && phase.window === "challenge") {
+    entries.push({
+      title: "Challenge?",
+      who: waitingText(phase.waitingOn),
+      pending: true,
+    });
+  }
+  if (phase.type === "AwaitingActionResponse" && phase.window === "block") {
+    entries.push({
+      title: "Block?",
+      who: waitingText(phase.waitingOn),
+      pending: true,
+    });
+  }
+  if (phase.type === "AwaitingBlockResponse") {
+    entries.push({
+      title: `Block (${phase.claim})`,
+      who: playerName(phase.blockerId),
+      pending: false,
+    });
+    entries.push({
+      title: "Challenge?",
+      who: waitingText(phase.waitingOn),
+      pending: true,
+    });
+  }
+  if (phase.type === "AwaitingInfluenceLoss") {
+    entries.push({
+      title: "Lose influence",
+      who: `${playerName(phase.playerId)} · ${phase.reason}`,
+      pending: true,
+    });
+  }
+  if (phase.type === "AwaitingExchangeSelection") {
+    entries.push({
+      title: "Exchange",
+      who: playerName(phase.playerId),
+      pending: true,
+    });
+  }
+  return entries;
+}
+
+function waitingText(ids) {
+  if (!ids?.length) return "Resolving";
+  return `Waiting on ${ids.map(playerName).join(", ")}`;
+}
+
+function renderStack(game) {
+  const entries = stackEntries(game);
+  const show = entries.length > 0;
+  els.stackRail.hidden = !show;
+  els.stackChain.textContent = entries.map((entry) => entry.title).join(" → ");
+  els.stackList.replaceChildren(
+    ...entries.map((entry) => {
+      const li = document.createElement("li");
+      li.className = `stack-item${entry.pending ? " pending" : ""}`;
+      const title = document.createElement("strong");
+      title.textContent = entry.title;
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = entry.who;
+      li.append(title, who);
+      return li;
+    }),
+  );
+}
+
+function groupedActions(game) {
+  const groups = [];
+  const seen = new Set();
+  for (const choice of game.legal) {
+    if (choice.type !== "DeclareAction") continue;
+    const type = choice.action.type;
+    if (seen.has(type)) continue;
+    seen.add(type);
+    const matches = game.legal.filter(
+      (c) => c.type === "DeclareAction" && c.action.type === type,
+    );
+    groups.push({ type, matches, label: untargetedLabel(type, matches[0]) });
+  }
+  return groups;
+}
+
+function untargetedLabel(type, sample) {
+  switch (type) {
+    case "Income":
+      return "Income (+1)";
+    case "ForeignAid":
+      return "Foreign Aid (+2)";
+    case "Tax":
+      return "Tax as Duke (+3)";
+    case "Exchange":
+      return "Exchange as Ambassador";
+    case "Coup":
+      return "Coup (7)";
+    case "Assassinate":
+      return "Assassinate (3)";
+    case "Steal":
+      return "Steal";
+    default:
+      return sample.label;
+  }
 }
 
 function renderChoices(game) {
-  els.choices.replaceChildren();
+  els.actionTray.replaceChildren();
+  els.actionTray.hidden = true;
   els.exchange.hidden = true;
-  exchangeKeep = new Set();
+  els.stackActions.replaceChildren();
+  els.targetHint.hidden = true;
+  els.phasePass.disabled = true;
+  els.phasePass.textContent = "Pass";
+
+  const pass = game.legal.find((c) => c.type === "Pass");
+  if (pass) {
+    els.phasePass.disabled = false;
+    els.phasePass.onclick = () => sendChoice(pass);
+  } else if (game.phase.type === "AwaitingAction" && game.phase.playerId === game.youId) {
+    els.phasePass.textContent = "Your turn";
+  } else if (game.phase.type === "GameOver") {
+    els.phasePass.textContent = "Game over";
+  } else {
+    els.phasePass.textContent = "Waiting";
+  }
+
+  if (game.phase.type !== "AwaitingExchangeSelection") {
+    exchangeKeep = new Set();
+  }
 
   if (
     game.phase.type === "AwaitingExchangeSelection" &&
@@ -472,67 +656,103 @@ function renderChoices(game) {
     game.phase.pool
   ) {
     els.exchange.hidden = false;
-    const keepCount = game.phase.keepCount ?? 0;
-    els.exchangeTally.textContent = `Keep 0 of ${keepCount}`;
-    els.exchangeConfirm.disabled = true;
     els.exchangePool.replaceChildren(
-      ...game.phase.pool.map((character, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "exchange-card";
-        button.append(cardImage(character, "card"));
-        const caption = document.createElement("span");
-        caption.textContent = `${index + 1}. ${character}`;
-        button.append(caption);
-        button.addEventListener("click", () => {
-          if (exchangeKeep.has(index)) exchangeKeep.delete(index);
-          else if (exchangeKeep.size < keepCount) exchangeKeep.add(index);
-          syncExchangeButtons(keepCount);
-        });
-        return button;
-      }),
+      ...game.phase.pool.map((character, index) =>
+        makeCard({
+          character,
+          extraClass: exchangeKeep.has(index) ? "kept selectable" : "selectable",
+          pressed: exchangeKeep.has(index),
+          onClick: () => {
+            if (exchangeKeep.has(index)) exchangeKeep.delete(index);
+            else if (exchangeKeep.size < game.phase.keepCount) {
+              exchangeKeep.add(index);
+            }
+            renderChoices(game);
+          },
+        }),
+      ),
     );
-    syncExchangeButtons(keepCount);
     return;
   }
 
-  game.legal.forEach((choice, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    const extra = choiceClass(choice);
-    if (extra) button.classList.add(extra);
-    const badge = document.createElement("span");
-    badge.className = "choice-index";
-    badge.textContent = String(index + 1);
-    button.append(badge, document.createTextNode(choice.label));
-    button.addEventListener("click", () => sendChoice(choice));
-    els.choices.append(button);
-  });
+  const responseChoices = game.legal.filter((c) =>
+    ["Challenge", "Pass", "Block"].includes(c.type),
+  );
+  if (responseChoices.length) {
+    for (const choice of responseChoices) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = choice.label;
+      if (choice.type === "Challenge") button.className = "challenge";
+      if (choice.type === "Block") button.className = "block";
+      if (choice.type === "Pass") button.className = "pass";
+      button.addEventListener("click", () => sendChoice(choice));
+      els.stackActions.append(button);
+    }
+  }
 
-  if (game.legal.length === 0) {
+  if (game.phase.type === "AwaitingAction" && game.phase.playerId === game.youId) {
+    els.actionTray.hidden = false;
+    if (targeting) {
+      els.targetHint.hidden = false;
+      els.targetHint.textContent = `Choose a target for ${labelAction(targeting)}`;
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "secondary";
+      cancel.textContent = "Cancel target";
+      cancel.addEventListener("click", () => {
+        targeting = null;
+        renderGame();
+      });
+      els.actionTray.append(cancel);
+    }
+    for (const group of groupedActions(game)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = group.label;
+      button.addEventListener("click", () => {
+        if (group.matches.length === 1 && !group.matches[0].action.targetId) {
+          sendChoice(group.matches[0]);
+          return;
+        }
+        if (group.matches.length === 1 && group.matches[0].action.targetId) {
+          sendChoice(group.matches[0]);
+          return;
+        }
+        targeting = group.type;
+        renderGame();
+      });
+      els.actionTray.append(button);
+    }
+  } else if (
+    game.legal.length === 0 &&
+    game.phase.type !== "GameOver" &&
+    game.phase.type !== "AwaitingExchangeSelection"
+  ) {
+    els.actionTray.hidden = false;
     const wait = document.createElement("p");
-    wait.className = "waiting";
-    wait.textContent =
-      game.phase.type === "GameOver"
-        ? `${playerName(game.phase.winnerId)} wins.`
-        : "Waiting for other players.";
-    els.choices.append(wait);
+    wait.className = "wait";
+    wait.textContent = "Waiting for other players.";
+    els.actionTray.append(wait);
   }
 }
 
-function syncExchangeButtons(keepCount) {
-  [...els.exchangePool.children].forEach((button, index) => {
-    const kept = exchangeKeep.has(index);
-    button.setAttribute("aria-pressed", kept ? "true" : "false");
-    const caption = button.querySelector("span");
-    const character = caption?.textContent?.replace(/^\d+\.\s*/, "") || "";
-    if (caption) caption.textContent = `${index + 1}. ${character}`;
-  });
-  els.exchangeTally.textContent = `Keep ${exchangeKeep.size} of ${keepCount}`;
-  els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
+function renderLog(game) {
+  els.feed.hidden = !logOpen;
+  els.logToggle.setAttribute("aria-expanded", logOpen ? "true" : "false");
+  els.logToggle.textContent = logOpen ? "Hide log" : "Move log";
+  els.feed.replaceChildren(
+    ...game.events.map((event) => {
+      const li = document.createElement("li");
+      li.textContent = event.text;
+      return li;
+    }),
+  );
+  els.feed.scrollTop = els.feed.scrollHeight;
 }
 
 function sendChoice(choice) {
+  targeting = null;
   if (choice.type === "DeclareAction") {
     send({ type: "command", command: { type: "DeclareAction", action: choice.action } });
     return;
@@ -575,6 +795,7 @@ function confirmExchange() {
     type: "command",
     command: { type: "Exchange", keepIndices: [...exchangeKeep].sort((a, b) => a - b) },
   });
+  exchangeKeep = new Set();
 }
 
 document.getElementById("create").addEventListener("click", () => {
@@ -587,24 +808,19 @@ document.getElementById("copy-invite").addEventListener("click", async () => {
   if (!latestLobby) return;
   await navigator.clipboard.writeText(`${location.origin}${latestLobby.invitePath}`);
 });
-document.getElementById("leave").addEventListener("click", () => send({ type: "leave" }));
+els.leaveTop.addEventListener("click", () => send({ type: "leave" }));
 els.rematch.addEventListener("click", () => send({ type: "rematch" }));
 els.exchangeConfirm.addEventListener("click", confirmExchange);
+els.logToggle.addEventListener("click", () => {
+  logOpen = !logOpen;
+  if (latestGame) renderLog(latestGame);
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
   if (!latestGame) return;
   const key = event.key.toLowerCase();
   if (key >= "1" && key <= "9") {
-    if (
-      latestGame.phase.type === "AwaitingExchangeSelection" &&
-      latestGame.phase.playerId === latestGame.youId
-    ) {
-      const index = Number(key) - 1;
-      const button = els.exchangePool.children[index];
-      if (button) button.click();
-      return;
-    }
     const choice = latestGame.legal[Number(key) - 1];
     if (choice) sendChoice(choice);
     return;
