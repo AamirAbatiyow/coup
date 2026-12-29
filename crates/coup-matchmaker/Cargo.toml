@@ -1,0 +1,19 @@
+[package]
+name = "coup-matchmaker"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+description = "Sharded room registry, quick-match queue, and lobby directory for Coup"
+license = "MIT"
+publish = false
+
+[dependencies]
+crossbeam-queue = "0.3"
+dashmap = "6"
+rand = "0.8"
+
+[dev-dependencies]
+
+[[example]]
+name = "stress"
+path = "examples/stress.rs"
