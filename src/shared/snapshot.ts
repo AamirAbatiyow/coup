@@ -60,37 +60,11 @@ export type TableSnapshot = {
   treasury: number;
   deckCount: number;
   turn: number;
-  turnId: string | null;
-  windowId: string | null;
+  turnId: number | null;
+  windowId: number | null;
   log: string[];
   legal: Command[];
 };
-
-export function turnIdOf(game: GameState): string {
-  return String(game.turn);
-}
-
-export function windowIdOf(game: GameState): string {
-  const phase = game.phase;
-  switch (phase.kind) {
-    case "awaitAction":
-      return `${game.turn}:awaitAction:${phase.actor}`;
-    case "awaitActionChallenge":
-      return `${game.turn}:awaitActionChallenge:${phase.actor}:${phase.claimedRole}:${phase.pending.join(",")}`;
-    case "awaitProve":
-      return `${game.turn}:awaitProve:${phase.claimant}:${phase.challenger}:${phase.claimedRole}:${phase.source}`;
-    case "awaitBlock":
-      return `${game.turn}:awaitBlock:${phase.actor}:${phase.action.kind}:${phase.pending.join(",")}`;
-    case "awaitBlockChallenge":
-      return `${game.turn}:awaitBlockChallenge:${phase.blocker}:${phase.claimedRole}:${phase.pending.join(",")}`;
-    case "awaitLoseInfluence":
-      return `${game.turn}:awaitLoseInfluence:${phase.player}`;
-    case "awaitExchange":
-      return `${game.turn}:awaitExchange:${phase.actor}`;
-    case "gameOver":
-      return `${game.turn}:gameOver:${phase.winner}`;
-  }
-}
 
 export type RoomView = {
   code: string;
@@ -104,6 +78,7 @@ export type RoomView = {
   }>;
   game: GameState | null;
   log: string[];
+  windowId: number;
 };
 
 function namesOf(room: RoomView): Map<string, string> {
@@ -272,8 +247,8 @@ export function buildSnapshot(
     treasury: game?.treasury ?? 0,
     deckCount: game?.deck.length ?? 0,
     turn: game?.turn ?? 0,
-    turnId: game ? turnIdOf(game) : null,
-    windowId: game ? windowIdOf(game) : null,
+    turnId: game ? game.turn : null,
+    windowId: game ? room.windowId : null,
     log: room.log.length > 0 ? [...room.log] : ["Waiting in lobby."],
     legal:
       role === "player" && viewerId && game && isPlayerId(viewerId)

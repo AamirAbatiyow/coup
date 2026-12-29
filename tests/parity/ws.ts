@@ -34,8 +34,8 @@ export type Snapshot = {
   legal: Command[];
   log: string[];
   turn: number;
-  turnId: string | null;
-  windowId: string | null;
+  turnId: number | null;
+  windowId: number | null;
 };
 
 export type Frame = {
@@ -107,7 +107,7 @@ export class Client {
   command(
     command: unknown,
     commandId: string = crypto.randomUUID(),
-    extra: { turnId?: string; windowId?: string; playerId?: string } = {},
+    extra: { turnId?: number; windowId?: number; playerId?: string } = {},
   ): void {
     this.send({ type: "command", commandId, command, ...extra });
   }

@@ -2,7 +2,7 @@
   "name": "coup",
   "version": "0.1.0",
   "private": true,
-  "description": "Online multiplayer Coup with a verified engine, race-safe server, bots, and a text-first UI",
+  "description": "Online multiplayer Coup with a first-person table, Rust server, and formal checks",
   "type": "module",
   "workspaces": [
     "packages/coup-engine"
@@ -10,13 +10,15 @@
   "scripts": {
     "build": "npm run build -w @coup/engine && node scripts/build.mjs",
     "start": "npm run build && tsx src/server/index.ts",
+    "serve": "tsx src/server/index.ts",
     "dev": "npm run start",
     "typecheck": "npm run build -w @coup/engine && tsc --noEmit",
     "test": "npm test -w @coup/engine",
     "harness": "npm run build -w @coup/engine && tsx test/harness.ts",
     "fuzz": "npm run fuzz -w @coup/engine",
     "test:parity": "npm run build -w @coup/engine && tsx tests/parity/run.ts",
-    "parity:generate": "npm run build -w @coup/engine && tsx tests/parity/generate.ts"
+    "parity:generate": "npm run build -w @coup/engine && tsx tests/parity/generate.ts",
+    "verify:formal": "./scripts/verify-formal.sh"
   },
   "engines": {
     "node": ">=20"

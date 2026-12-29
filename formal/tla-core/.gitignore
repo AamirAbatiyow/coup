@@ -1,0 +1,9 @@
+tla2tools.jar
+tools/
+out/
+states/
+scratch/
+*.st
+*.fp
+Coup_TTrace_*.tla
+Coup_TTrace_*.bin

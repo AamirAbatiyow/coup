@@ -9,3 +9,15 @@ coverage/
 target/
 tests/parity/rust/target/
 tests/parity/rust/vendor/coup-engine-r01/target/
+formal/.cache/
+formal/**/.lake/
+formal/**/out/
+formal/**/states/
+formal/**/__pycache__/
+formal/z3-smt/out/
+*_TTrace_*.tla
+*_TTrace_*.bin
+*.olean
+*.ilean
+playwright-report/
+test-results/

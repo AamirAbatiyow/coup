@@ -26,8 +26,6 @@ import { narrateCommand } from "../shared/narrate.ts";
 import {
   assertNoHiddenLeak,
   buildSnapshot,
-  turnIdOf,
-  windowIdOf,
   type RoomView,
 } from "../shared/snapshot.ts";
 
@@ -83,6 +81,7 @@ type Room = {
   queue: Promise<void>;
   botTimer: ReturnType<typeof setTimeout> | null;
   responseTimer: ReturnType<typeof setTimeout> | null;
+  windowId: number;
 };
 
 export type ServerOptions = {
@@ -125,7 +124,21 @@ function roomView(room: Room): RoomView {
     })),
     game: room.game,
     log: room.log,
+    windowId: room.windowId,
   };
+}
+
+function windowKey(game: GameState | null): string {
+  if (!game) {
+    return "lobby";
+  }
+  return `${game.turn}:${game.phase.kind}:${game.actor}`;
+}
+
+function syncWindow(room: Room, previousKey: string): void {
+  if (windowKey(room.game) !== previousKey) {
+    room.windowId += 1;
+  }
 }
 
 function send(socket: WebSocket, payload: unknown): void {
@@ -330,11 +343,13 @@ export function startServer(
       return { ok: false, code: "unknown_player", message: "Unknown player" };
     }
     const prev = room.game;
+    const previousKey = windowKey(prev);
     const result = apply(prev, playerId, command, room.rng);
     if (!result.ok) {
       return { ok: false, code: result.error.code, message: result.error.message };
     }
     room.game = result.state;
+    syncWindow(room, previousKey);
     room.log.push(...narrateCommand(namesOf(room), playerId, command, prev, result.state));
     return { ok: true };
   }
@@ -432,6 +447,7 @@ export function startServer(
       rng: room.rng,
     });
     room.started = true;
+    room.windowId = 1;
     room.processed.clear();
     const first = room.seats.find((seat) => seat.id === room.game?.actor);
     room.log = [`Game started. ${first?.name ?? "A player"} acts first.`];
@@ -460,6 +476,7 @@ export function startServer(
       queue: Promise.resolve(),
       botTimer: null,
       responseTimer: null,
+      windowId: 0,
     };
     rooms.set(code, room);
     sessions.set(token, {
@@ -792,15 +809,15 @@ export function startServer(
         send(socket, { type: "snapshot", snapshot });
         return;
       }
-      if (data.turnId !== undefined && data.turnId !== turnIdOf(room.game)) {
+      if (data.turnId !== undefined && data.turnId !== room.game.turn) {
         send(socket, {
           type: "error",
-          code: "stale_turn",
+          code: "stale_window",
           message: "turnId does not match the current turn",
         });
         return;
       }
-      if (data.windowId !== undefined && data.windowId !== windowIdOf(room.game)) {
+      if (data.windowId !== undefined && data.windowId !== room.windowId) {
         send(socket, {
           type: "error",
           code: "stale_window",

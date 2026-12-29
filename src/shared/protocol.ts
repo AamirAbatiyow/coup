@@ -65,8 +65,8 @@ export const ClientMessageSchema = z.discriminatedUnion("type", [
       commandId: z.string().min(8).max(80),
       command: CommandSchema,
       playerId: PlayerIdSchema.optional(),
-      turnId: z.string().min(1).max(32).optional(),
-      windowId: z.string().min(1).max(160).optional(),
+      turnId: z.number().int().nonnegative().optional(),
+      windowId: z.number().int().nonnegative().optional(),
     })
     .strict(),
   z.object({ type: z.literal("start") }).strict(),

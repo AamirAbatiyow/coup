@@ -130,7 +130,7 @@ async function testStaleIds(base: string): Promise<string> {
   const current = actor(clients);
   const staleTurn = current.snapshot?.turnId;
   const staleWindow = current.snapshot?.windowId;
-  if (!staleTurn || !staleWindow) {
+  if (staleTurn == null || staleWindow == null) {
     throw new Error("snapshot missing turnId/windowId");
   }
   current.command({ kind: "income" }, "fresh-income-01", { turnId: staleTurn, windowId: staleWindow });
@@ -150,11 +150,11 @@ async function testStaleIds(base: string): Promise<string> {
   await next.waitFor(() => next.snapshot?.phaseKind === "awaitActionChallenge", "tax window");
   const windowNow = next.snapshot?.windowId;
   const challenger = clients.find((client) => client.playerId !== next.playerId);
-  if (!challenger || !windowNow) {
+  if (!challenger || windowNow == null) {
     throw new Error("missing challenger or window");
   }
   challenger.command({ kind: "pass" }, "stale-window-pass", {
-    turnId: next.snapshot?.turnId ?? "",
+    turnId: next.snapshot?.turnId ?? 0,
     windowId: staleWindow,
   });
   await challenger.waitFor(() => challenger.errors.some((error) => error.code === "stale_window"), "stale window");
