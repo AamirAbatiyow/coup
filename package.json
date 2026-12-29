@@ -9,7 +9,8 @@
   ],
   "scripts": {
     "build": "npm run build -w @coup/engine && node scripts/build.mjs",
-    "start": "npm run build && tsx src/server/index.ts",
+    "start": "npm run build && cargo run -p coup-server --release",
+    "start:ts": "npm run build && tsx src/server/index.ts",
     "serve": "tsx src/server/index.ts",
     "dev": "npm run start",
     "typecheck": "npm run build -w @coup/engine && tsc --noEmit",
@@ -18,7 +19,9 @@
     "fuzz": "npm run fuzz -w @coup/engine",
     "test:parity": "npm run build -w @coup/engine && tsx tests/parity/run.ts",
     "parity:generate": "npm run build -w @coup/engine && tsx tests/parity/generate.ts",
-    "verify:formal": "./scripts/verify-formal.sh"
+    "verify:formal": "./scripts/verify-formal.sh",
+    "test:e2e": "npm run build && playwright test",
+    "start:rust": "npm run build && cargo run -p coup-server --release"
   },
   "engines": {
     "node": ">=20"
@@ -29,6 +32,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.10.2",
     "@types/ws": "^8.18.1",
     "esbuild": "^0.25.0",

@@ -98,6 +98,10 @@ pub enum RoomMsg {
         spectator: Spectator,
         reply: oneshot::Sender<()>,
     },
+    QuickStart {
+        occupant_id: String,
+        reply: oneshot::Sender<Result<(), String>>,
+    },
 }
 
 #[derive(Clone)]
@@ -408,7 +412,7 @@ pub async fn run_room(
                             "playerId": occupant_id,
                             "roomCode": room.code,
                             "role": role.as_str(),
-                            "joinPath": format!("/r/{}", room.code),
+                            "joinPath": format!("/?room={}", room.code),
                         }));
                         room.broadcast(&metrics);
                         let _ = reply.send(());
@@ -439,6 +443,41 @@ pub async fn run_room(
                         room.spectators.push(spectator);
                         room.broadcast(&metrics);
                         let _ = reply.send(());
+                    }
+                    RoomMsg::QuickStart { occupant_id, reply } => {
+                        if occupant_id != room.host_id {
+                            let _ = reply.send(Err("only the host can start".into()));
+                        } else if room.started {
+                            let _ = reply.send(Err("already started".into()));
+                        } else {
+                            let (sink, _) = mpsc::unbounded_channel();
+                            while room.seats.len() < 4 {
+                                handle_client(
+                                    &mut room,
+                                    &occupant_id,
+                                    Role::Player,
+                                    ClientMessage::AddBot { difficulty: None },
+                                    &sink,
+                                    &metrics,
+                                    &config,
+                                );
+                            }
+                            handle_client(
+                                &mut room,
+                                &occupant_id,
+                                Role::Player,
+                                ClientMessage::Start,
+                                &sink,
+                                &metrics,
+                                &config,
+                            );
+                            room.broadcast(&metrics);
+                            if room.started {
+                                let _ = reply.send(Ok(()));
+                            } else {
+                                let _ = reply.send(Err("quick start failed".into()));
+                            }
+                        }
                     }
                     RoomMsg::Client { occupant_id, role, message, tx } => {
                         handle_client(&mut room, &occupant_id, role, message, &tx, &metrics, &config);

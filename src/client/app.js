@@ -71,6 +71,7 @@ const els = {
   gameOver: document.getElementById("game-over"),
   winnerLine: document.getElementById("winner-line"),
   seedLine: document.getElementById("seed-line"),
+  bluffRecap: document.getElementById("bluff-recap"),
   phasePass: document.getElementById("phase-pass"),
   mute: document.getElementById("mute"),
   rulesOpen: document.getElementById("rules-open"),
@@ -426,6 +427,16 @@ function renderGame() {
     els.winnerLine.textContent = `${playerName(snapshot.winnerId)} wins`;
     els.seedLine.textContent = isHost() ? "" : "Waiting for the host to rematch.";
     els.rematch.hidden = !isHost();
+    const recap = snapshot.log.filter((line) =>
+      /challenge|block|prove|concede|reveals/i.test(line),
+    );
+    els.bluffRecap.replaceChildren(
+      ...(recap.length > 0 ? recap : ["No challenges or blocks this game."]).map((line) => {
+        const item = document.createElement("li");
+        item.textContent = line;
+        return item;
+      }),
+    );
   }
   els.status.textContent = "Connected";
   requestAnimationFrame(updateArc);
@@ -972,6 +983,12 @@ document.getElementById("create").addEventListener("click", () => {
     .then(remember)
     .catch((error) => showError(error instanceof Error ? error.message : "create failed"));
 });
+document.getElementById("solo-quick").addEventListener("click", () => {
+  unlockAudio();
+  void post("/api/quick", { name: displayName() })
+    .then(remember)
+    .catch((error) => showError(error instanceof Error ? error.message : "quick play failed"));
+});
 document.getElementById("join").addEventListener("click", () => {
   unlockAudio();
   const code = els.room.value.trim().toUpperCase();
@@ -1057,9 +1074,18 @@ document.addEventListener("keydown", (event) => {
   if (key === "enter") confirmExchange();
 });
 
-const pathCode = location.pathname.match(/^\/r\/([A-Za-z]{4})$/);
-if (pathCode?.[1]) {
-  els.room.value = pathCode[1].toUpperCase();
+function roomFromLocation() {
+  const query = new URLSearchParams(location.search).get("room");
+  if (query && /^[A-Za-z]{4}$/.test(query)) {
+    return query.toUpperCase();
+  }
+  const path = location.pathname.match(/^\/r\/([A-Za-z]{4})$/);
+  return path?.[1]?.toUpperCase() ?? "";
+}
+
+const invited = roomFromLocation();
+if (invited) {
+  els.room.value = invited;
 }
 els.name.value = localStorage.getItem(NAME_KEY) || "Player";
 els.name.maxLength = 24;
@@ -1067,9 +1093,9 @@ els.room.maxLength = 4;
 
 preloadArt();
 fillRulesRoles();
-if (sessionToken && localStorage.getItem(ROOM_KEY)) {
+if (sessionToken && localStorage.getItem(ROOM_KEY) && (!invited || invited === localStorage.getItem(ROOM_KEY))) {
   connect();
 } else {
-  els.status.textContent = "Create or join a room.";
+  els.status.textContent = invited ? `Join room ${invited}.` : "Create or join a room.";
 }
 render();

@@ -5,6 +5,7 @@ members = [
     "crates/coup-bot",
     "crates/coup-server",
 ]
+exclude = ["tests/parity/rust"]
 
 [workspace.package]
 version = "0.1.0"

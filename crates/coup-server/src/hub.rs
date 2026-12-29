@@ -119,6 +119,7 @@ pub async fn start_server(options: ServerOptions) -> Result<RunningServer, Strin
         .route("/api/health", get(healthz))
         .route("/favicon.ico", get(favicon))
         .route("/api/rooms", post(create_room))
+        .route("/api/quick", post(create_quick_room))
         .route("/api/rooms/:code/join", post(join_room))
         .route("/api/rooms/:code/spectate", post(spectate_room))
         .route("/ws", get(ws_upgrade))
@@ -233,7 +234,69 @@ async fn create_room(State(hub): State<Hub>, Json(body): Json<NameBody>) -> Resp
             "roomCode": code,
             "playerId": player_id,
             "sessionToken": token,
-            "joinPath": format!("/r/{code}"),
+            "joinPath": format!("/?room={code}"),
+        })),
+    )
+        .into_response()
+}
+
+async fn create_quick_room(State(hub): State<Hub>, Json(body): Json<NameBody>) -> Response {
+    if hub.draining.load(Ordering::SeqCst) {
+        return json_error(StatusCode::SERVICE_UNAVAILABLE, "server draining");
+    }
+    if !valid_name(&body.name) {
+        return json_error(StatusCode::BAD_REQUEST, "invalid name");
+    }
+    let name = body.name.trim().to_string();
+    let code = new_room_code(&hub).await;
+    let player_id = new_id("pl");
+    let token = new_token();
+    let host = Seat {
+        id: player_id.clone(),
+        name,
+        token: token.clone(),
+        connected: false,
+        bot: false,
+        difficulty: None,
+    };
+    let room = Room::new(code.clone(), host);
+    spawn_room(&hub, room).await;
+    hub.sessions.write().await.insert(
+        token.clone(),
+        Session {
+            room_code: code.clone(),
+            occupant_id: player_id.clone(),
+            role: Role::Player,
+        },
+    );
+    hub.metrics.rooms.fetch_add(1, Ordering::Relaxed);
+    let Some(handle) = hub.rooms.read().await.get(&code).cloned() else {
+        return json_error(StatusCode::INTERNAL_SERVER_ERROR, "quick room missing");
+    };
+    let (reply_tx, reply_rx) = oneshot::channel();
+    if handle
+        .tx
+        .send(RoomMsg::QuickStart {
+            occupant_id: player_id.clone(),
+            reply: reply_tx,
+        })
+        .await
+        .is_err()
+    {
+        return json_error(StatusCode::NOT_FOUND, "room gone");
+    }
+    match reply_rx.await {
+        Ok(Ok(())) => {}
+        Ok(Err(message)) => return json_error(StatusCode::CONFLICT, &message),
+        Err(_) => return json_error(StatusCode::NOT_FOUND, "room gone"),
+    }
+    (
+        StatusCode::CREATED,
+        Json(json!({
+            "roomCode": code,
+            "playerId": player_id,
+            "sessionToken": token,
+            "joinPath": format!("/?room={code}"),
         })),
     )
         .into_response()
@@ -310,7 +373,7 @@ async fn join_or_spectate(hub: Hub, code: String, body: NameBody, role: Role) ->
                 "roomCode": code,
                 "playerId": player_id,
                 "sessionToken": token,
-                "joinPath": format!("/r/{code}"),
+                "joinPath": format!("/?room={code}"),
                 "role": "player",
             })),
         )
@@ -350,7 +413,7 @@ async fn join_or_spectate(hub: Hub, code: String, body: NameBody, role: Role) ->
                 "roomCode": code,
                 "playerId": spectator_id,
                 "sessionToken": token,
-                "joinPath": format!("/r/{code}"),
+                "joinPath": format!("/?room={code}"),
                 "role": "spectator",
             })),
         )

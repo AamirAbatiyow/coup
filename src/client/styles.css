@@ -782,6 +782,19 @@ input {
   padding: 1.3rem 1.5rem 1.2rem;
 }
 
+.bluff-recap {
+  margin: 0.6rem 0 0.9rem;
+  padding: 0 0 0 1.1rem;
+  text-align: left;
+  color: var(--muted);
+  max-height: 9rem;
+  overflow: auto;
+}
+
+.bluff-recap li {
+  margin: 0.2rem 0;
+}
+
 .battlefield.game-ended .center-piles,
 .battlefield.game-ended .opponents {
   opacity: 0.45;

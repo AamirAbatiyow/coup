@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2021"
 publish = false
 
+[workspace]
+
 [dependencies]
 coup-engine = { path = "vendor/coup-engine-r01" }
 rand = { version = "0.8", features = ["small_rng"] }

@@ -205,7 +205,7 @@ async function serveStatic(urlPath: string, res: ServerResponse): Promise<void> 
     res.writeHead(200, { "content-type": contentType(resolved) });
     res.end(data);
   } catch {
-    if (urlPath.startsWith("/r/")) {
+    if (urlPath.startsWith("/r/") || urlPath === "/" || urlPath === "/index.html") {
       const data = await readFile(join(PUBLIC_DIR, "index.html"));
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       res.end(data);
@@ -489,8 +489,45 @@ export function startServer(
       roomCode: code,
       playerId,
       sessionToken: token,
-      joinPath: `/r/${code}`,
+      joinPath: `/?room=${code}`,
     };
+  }
+
+  function addBotSeat(room: Room): void {
+    const botCount = room.seats.filter((seat) => seat.bot).length + 1;
+    let name = `Bot ${botCount}`;
+    let n = botCount;
+    while (room.seats.some((seat) => seat.name.toLowerCase() === name.toLowerCase())) {
+      n += 1;
+      name = `Bot ${n}`;
+    }
+    room.seats.push({
+      id: newId("bot"),
+      name,
+      token: newToken(),
+      connected: true,
+      bot: true,
+    });
+    room.log.push(`${name} joined.`);
+  }
+
+  function createQuickRoom(name: string): {
+    roomCode: string;
+    playerId: string;
+    sessionToken: string;
+    joinPath: string;
+  } {
+    const created = createRoom(name);
+    const room = rooms.get(created.roomCode);
+    if (!room) {
+      throw new Error("quick room missing");
+    }
+    while (room.seats.length < 4) {
+      addBotSeat(room);
+    }
+    const seed = seedBase ?? randomBytes(4).readUInt32BE(0);
+    startMatch(room, seed);
+    return created;
   }
 
   function joinRoom(
@@ -530,7 +567,7 @@ export function startServer(
         roomCode: code,
         playerId,
         sessionToken: token,
-        joinPath: `/r/${code}`,
+        joinPath: `/?room=${code}`,
         role: "player",
       };
     }
@@ -552,7 +589,7 @@ export function startServer(
       roomCode: code,
       playerId: spectatorId,
       sessionToken: token,
-      joinPath: `/r/${code}`,
+      joinPath: `/?room=${code}`,
       role: "spectator",
     };
   }
@@ -572,6 +609,15 @@ export function startServer(
       try {
         const body = CreateRoomSchema.parse(parseJson(await readBody(req)));
         json(res, 201, createRoom(body.name));
+      } catch (error) {
+        json(res, 400, { error: error instanceof Error ? error.message : "bad request" });
+      }
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/api/quick") {
+      try {
+        const body = CreateRoomSchema.parse(parseJson(await readBody(req)));
+        json(res, 201, createQuickRoom(body.name));
       } catch (error) {
         json(res, 400, { error: error instanceof Error ? error.message : "bad request" });
       }
@@ -660,7 +706,7 @@ export function startServer(
           playerId: session.occupantId,
           roomCode: room.code,
           role: session.role,
-          joinPath: `/r/${room.code}`,
+          joinPath: `/?room=${room.code}`,
         });
         broadcast(room);
       });
@@ -701,21 +747,7 @@ export function startServer(
           send(socket, { type: "error", code: "illegal_action", message: "Room is full" });
           return;
         }
-        const botCount = room.seats.filter((seat) => seat.bot).length + 1;
-        let name = `Bot ${botCount}`;
-        let n = botCount;
-        while (room.seats.some((seat) => seat.name.toLowerCase() === name.toLowerCase())) {
-          n += 1;
-          name = `Bot ${n}`;
-        }
-        room.seats.push({
-          id: newId("bot"),
-          name,
-          token: newToken(),
-          connected: true,
-          bot: true,
-        });
-        room.log.push(`${name} joined.`);
+        addBotSeat(room);
         broadcast(room);
         return;
       }

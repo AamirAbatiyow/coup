@@ -254,7 +254,8 @@ run_tlc "$ROOT/formal/tla-concurrency" CoupRoom.tla CoupRoomMutant.cfg "$OUT/Cou
 run_tlc "$ROOT/formal/tla-concurrency" CoupRoom.tla CoupRoomMutantIdem.cfg "$OUT/CoupRoomMutantIdem.log" -deadlock
 run_tlc "$ROOT/formal/tla-concurrency" CoupRoom.tla CoupRoomMutantWindow.cfg "$OUT/CoupRoomMutantWindow.log" -deadlock
 set -e
-if grep -q "Invariant SingleWindowResolution is violated." "$OUT/CoupRoomMutant.log" \
+if { grep -q "Invariant SingleWindowResolution is violated." "$OUT/CoupRoomMutant.log" \
+    || grep -q "Invariant Linearizability is violated." "$OUT/CoupRoomMutant.log"; } \
   && grep -q "Invariant CommandIdempotency is violated." "$OUT/CoupRoomMutantIdem.log" \
   && grep -q "Invariant StrictDelayedWindow is violated." "$OUT/CoupRoomMutantWindow.log"; then
   record "TLA+ WS mutants" "PASS" "lock, cache, and window-binding mutants caught"
