@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: coup
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PUBLIC_DIR
+        value: /public
+      - key: BOT_DELAY_MS
+        value: "850"
+      - key: RESPONSE_TIMEOUT_MS
+        value: "90000"
+      - key: RUST_LOG
+        value: info

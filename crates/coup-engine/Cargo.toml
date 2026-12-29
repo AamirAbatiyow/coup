@@ -1,0 +1,12 @@
+[package]
+name = "coup-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure Coup rules engine for 2 to 6 players"
+
+[dependencies]
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
