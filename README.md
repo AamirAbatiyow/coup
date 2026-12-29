@@ -96,7 +96,7 @@ A character claim opens a challenge window. Any other living player may challeng
   <a href="docs/media/challenge.mp4">Full challenge video</a>
 </p>
 
-Ambassador exchange draws two Court cards. You keep the same number of hidden cards you had, and you return the rest.
+Ambassador exchange draws two Court cards. Tap a card to keep it. A full hand returns the oldest kept card, and you send the rest back to the Court.
 
 <p align="center">
   <img src="docs/media/exchange.gif" alt="Choosing which cards to keep during an Ambassador exchange" width="860">

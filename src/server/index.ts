@@ -27,6 +27,7 @@ import {
   assertNoHiddenLeak,
   buildSnapshot,
   type RoomView,
+  type TableEvent,
 } from "../shared/snapshot.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -82,6 +83,8 @@ type Room = {
   botTimer: ReturnType<typeof setTimeout> | null;
   responseTimer: ReturnType<typeof setTimeout> | null;
   windowId: number;
+  tableSeq: number;
+  tableEvents: TableEvent[];
 };
 
 export type ServerOptions = {
@@ -125,7 +128,49 @@ function roomView(room: Room): RoomView {
     game: room.game,
     log: room.log,
     windowId: room.windowId,
+    tableEvents: room.tableEvents,
   };
+}
+
+function recordTableEvents(
+  room: Room,
+  playerId: string,
+  command: Command,
+  prev: GameState,
+  next: GameState,
+): void {
+  const events: TableEvent[] = [];
+  if (command.kind === "prove") {
+    const card = prev.players.find((player) => player.id === playerId)?.influences[
+      command.influenceIndex
+    ];
+    if (card) {
+      room.tableSeq += 1;
+      events.push({
+        seq: room.tableSeq,
+        kind: "proveShuffle",
+        playerId,
+        role: card.role,
+      });
+    }
+  }
+  if (prev.phase.kind !== "awaitExchange" && next.phase.kind === "awaitExchange") {
+    room.tableSeq += 1;
+    events.push({
+      seq: room.tableSeq,
+      kind: "exchangeDraw",
+      playerId: next.phase.actor,
+    });
+  }
+  if (command.kind === "returnCards") {
+    room.tableSeq += 1;
+    events.push({
+      seq: room.tableSeq,
+      kind: "exchangeReturn",
+      playerId,
+    });
+  }
+  room.tableEvents = events;
 }
 
 function windowKey(game: GameState | null): string {
@@ -351,6 +396,7 @@ export function startServer(
     room.game = result.state;
     syncWindow(room, previousKey);
     room.log.push(...narrateCommand(namesOf(room), playerId, command, prev, result.state));
+    recordTableEvents(room, playerId, command, prev, result.state);
     return { ok: true };
   }
 
@@ -449,6 +495,8 @@ export function startServer(
     room.started = true;
     room.windowId = 1;
     room.processed.clear();
+    room.tableSeq = 0;
+    room.tableEvents = [];
     const first = room.seats.find((seat) => seat.id === room.game?.actor);
     room.log = [`Game started. ${first?.name ?? "A player"} acts first.`];
   }
@@ -477,6 +525,8 @@ export function startServer(
       botTimer: null,
       responseTimer: null,
       windowId: 0,
+      tableSeq: 0,
+      tableEvents: [],
     };
     rooms.set(code, room);
     sessions.set(token, {

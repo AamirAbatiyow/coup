@@ -474,6 +474,10 @@ input {
   visibility: hidden;
 }
 
+.battlefield.exchanging .table-cue {
+  display: none;
+}
+
 .card.dealing {
   animation: deal-in 420ms cubic-bezier(0.2, 1.2, 0.36, 1) both;
 }
@@ -543,6 +547,69 @@ input {
 }
 
 .pile-label strong { color: var(--ink); }
+
+.court-flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.court-flyer {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  z-index: 12;
+  --card-w: auto;
+}
+
+.court-flyer.proving {
+  filter: drop-shadow(0 0 10px rgba(224, 192, 112, 0.55));
+}
+
+.pile-stack.shuffling .card {
+  animation: court-riffle 340ms ease-in-out;
+}
+
+.pile-stack.shuffling .card:nth-child(odd) { animation-direction: alternate; }
+.pile-stack.shuffling .card:nth-child(even) { animation-direction: alternate-reverse; }
+
+@keyframes court-riffle {
+  0% { translate: 0 0; }
+  35% { translate: 14px -8px; }
+  70% { translate: -12px -4px; }
+  100% { translate: 0 0; }
+}
+
+.table-cue {
+  position: absolute;
+  left: 50%;
+  top: auto;
+  bottom: 31%;
+  transform: translateX(-50%);
+  z-index: 14;
+  margin: 0;
+  max-width: min(34rem, 86vw);
+  padding: 0.45rem 0.75rem;
+  background: rgba(14, 12, 10, 0.92);
+  border: 1px solid var(--brass);
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card.dealing,
+  .pile-stack.shuffling .card,
+  .court-flyer {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 .coin-well {
   width: 6.4rem;
@@ -904,12 +971,6 @@ input {
   filter: grayscale(0.18) brightness(0.86);
 }
 
-.exchange-card.incoming {
-  outline: 2px solid #e0c070;
-  outline-offset: 2px;
-  filter: none;
-}
-
 .exchange-card:hover,
 .exchange-card:focus-visible {
   transform: translateY(-8px) scale(1.03);
@@ -1116,6 +1177,12 @@ input {
   }
 
   .pile-stack { width: 4.6rem; height: 6.6rem; }
+
+  .table-cue {
+    bottom: 36%;
+    font-size: 0.8rem;
+    max-width: calc(100% - 1.2rem);
+  }
 
   .self-zone,
   .action-tray,

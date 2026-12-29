@@ -17,6 +17,15 @@ export type PublicCard = {
   role: Role;
 };
 
+export type TableEventKind = "proveShuffle" | "exchangeDraw" | "exchangeReturn";
+
+export type TableEvent = {
+  seq: number;
+  kind: TableEventKind;
+  playerId: string;
+  role?: Role;
+};
+
 export type SnapshotPlayer = {
   id: string;
   name: string;
@@ -64,6 +73,7 @@ export type TableSnapshot = {
   windowId: number | null;
   log: string[];
   legal: Command[];
+  tableEvents: TableEvent[];
 };
 
 export type RoomView = {
@@ -79,6 +89,7 @@ export type RoomView = {
   game: GameState | null;
   log: string[];
   windowId: number;
+  tableEvents: TableEvent[];
 };
 
 function namesOf(room: RoomView): Map<string, string> {
@@ -250,6 +261,7 @@ export function buildSnapshot(
     turnId: game ? game.turn : null,
     windowId: game ? room.windowId : null,
     log: room.log.length > 0 ? [...room.log] : ["Waiting in lobby."],
+    tableEvents: [...(room.tableEvents ?? [])],
     legal:
       role === "player" && viewerId && game && isPlayerId(viewerId)
         ? legalMovesForPlayer(game, viewerId)

@@ -8,6 +8,12 @@ import {
   preloadArt,
 } from "./cards.js";
 import { isMuted, play, setMuted, unlockAudio } from "./audio.js";
+import {
+  captureCourtAnchors,
+  playTableEvents,
+  replacementAnchor,
+  resetCourtMotion,
+} from "./court.js";
 
 const SESSION_KEY = "coup.session";
 const PLAYER_KEY = "coup.player";
@@ -94,13 +100,15 @@ let snapshot = null;
 let prevSnapshot = null;
 let sessionToken = localStorage.getItem(SESSION_KEY) ?? "";
 let playerId = localStorage.getItem(PLAYER_KEY) ?? "";
-let exchangeKeep = new Set();
-let exchangeIncoming = null;
+let exchangeKeep = [];
 let exchangeOpen = false;
 let targeting = null;
 let aimedId = null;
 let logOpen = false;
 let dealtOnce = false;
+let seenTableSeq = 0;
+let primedTableEvents = false;
+let pendingProveIndex = null;
 
 function titleRole(role) {
   if (!role) return "";
@@ -152,6 +160,7 @@ function remember(data) {
 
 function connect() {
   if (!sessionToken) return;
+  primedTableEvents = false;
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
     ws.close();
   }
@@ -201,10 +210,43 @@ function onMessage(message) {
       targeting = null;
       aimedId = null;
     }
+    const freshEvents = takeFreshTableEvents(snapshot);
+    const anchors = captureCourtAnchors({
+      proveIndex: pendingProveIndex,
+      prevCards: prevSnapshot?.you?.cards ?? [],
+    });
     cueFromState(prevSnapshot, snapshot);
     showError("");
     render();
+    if (freshEvents.length) {
+      const replacement = replacementAnchor(
+        anchors.prevCardIds,
+        snapshot.you?.cards ?? [],
+      );
+      anchors.replacement = replacement.rect;
+      playTableEvents(freshEvents, {
+        snapshot,
+        youId: youId(),
+        anchors,
+        play,
+        replacementRole: replacement.role,
+      });
+    }
+    pendingProveIndex = null;
   }
+}
+
+function takeFreshTableEvents(next) {
+  const events = next.tableEvents ?? [];
+  const maxSeq = events.reduce((max, event) => Math.max(max, event.seq ?? 0), seenTableSeq);
+  if (!primedTableEvents) {
+    primedTableEvents = true;
+    seenTableSeq = maxSeq;
+    return [];
+  }
+  const fresh = events.filter((event) => (event.seq ?? 0) > seenTableSeq);
+  seenTableSeq = Math.max(seenTableSeq, maxSeq);
+  return fresh;
 }
 
 function cueFromState(prev, next) {
@@ -325,9 +367,12 @@ function exchangeCards() {
 }
 
 function resetExchangeChoice() {
-  exchangeKeep = new Set();
-  exchangeIncoming = null;
+  exchangeKeep = [];
   exchangeOpen = false;
+}
+
+function keeping(cardId) {
+  return exchangeKeep.includes(cardId);
 }
 
 function keepWord(count) {
@@ -344,10 +389,9 @@ function exchangeEmpty(text) {
 function renderExchangeCard(card, kept) {
   const wrap = document.createElement("div");
   wrap.className = "exchange-slot";
-  const incoming = exchangeIncoming === card.id;
   const node = makeCard({
     character: titleRole(card.role),
-    extraClass: `exchange-card ${kept ? "keep" : "return"}${incoming ? " incoming" : ""}`,
+    extraClass: `exchange-card ${kept ? "keep" : "return"}`,
     pressed: kept,
     compact: true,
     cardId: card.id,
@@ -367,35 +411,16 @@ function renderExchangeCard(card, kept) {
 
 function chooseExchangeCard(cardId) {
   const keepCount = snapshot.you.cards.length;
-  if (exchangeKeep.has(cardId)) {
-    if (exchangeIncoming) {
-      exchangeKeep.delete(cardId);
-      exchangeKeep.add(exchangeIncoming);
-      exchangeIncoming = null;
-    } else {
-      exchangeKeep.delete(cardId);
-    }
+  const keptAt = exchangeKeep.indexOf(cardId);
+  if (keptAt >= 0) {
+    exchangeKeep.splice(keptAt, 1);
     renderChoices();
     return;
   }
-  if (exchangeIncoming === cardId) {
-    exchangeIncoming = null;
-    renderChoices();
-    return;
+  if (exchangeKeep.length >= keepCount) {
+    exchangeKeep.shift();
   }
-  if (exchangeKeep.size < keepCount) {
-    exchangeKeep.add(cardId);
-    exchangeIncoming = null;
-    renderChoices();
-    return;
-  }
-  if (keepCount === 1) {
-    exchangeKeep = new Set([cardId]);
-    exchangeIncoming = null;
-    renderChoices();
-    return;
-  }
-  exchangeIncoming = cardId;
+  exchangeKeep.push(cardId);
   renderChoices();
 }
 
@@ -487,6 +512,10 @@ function leaveTable() {
   prevSnapshot = null;
   targeting = null;
   dealtOnce = false;
+  seenTableSeq = 0;
+  primedTableEvents = false;
+  pendingProveIndex = null;
+  resetCourtMotion();
   if (ws) {
     ws.close();
     ws = null;
@@ -887,17 +916,19 @@ function renderChoices() {
     const keepCount = snapshot.you.cards.length;
     const pool = exchangeCards();
     if (!exchangeOpen) {
-      exchangeKeep = new Set(snapshot.you.cards.map((card) => card.id));
-      exchangeIncoming = null;
+      exchangeKeep = snapshot.you.cards.map((card) => card.id);
       exchangeOpen = true;
     }
-    const kept = pool.filter((card) => exchangeKeep.has(card.id));
-    const returned = pool.filter((card) => !exchangeKeep.has(card.id));
-    const ready = exchangeKeep.size === keepCount && !exchangeIncoming;
-    els.exchangePrompt.textContent = exchangeIncoming
-      ? "Tap a kept card to swap."
-      : `You drew 2 cards. Keep ${keepCount} ${keepWord(keepCount)}. Return the rest.`;
-    els.exchangeCount.textContent = `Keeping ${exchangeKeep.size} of ${keepCount}`;
+    const kept = exchangeKeep
+      .map((id) => pool.find((card) => card.id === id))
+      .filter(Boolean);
+    const returned = pool.filter((card) => !keeping(card.id));
+    const ready = exchangeKeep.length === keepCount;
+    els.exchangePrompt.textContent =
+      keepCount === 1
+        ? "Tap a card to keep it. The other cards return to the Court."
+        : "Tap a card to keep it. A full hand returns the oldest kept card.";
+    els.exchangeCount.textContent = `Keeping ${exchangeKeep.length} of ${keepCount}`;
     els.exchangeKeepLabel.textContent = `Keep in hand · ${kept.length}/${keepCount}`;
     els.exchangeReturnLabel.textContent = `Return to Court · ${returned.length}`;
     els.exchangeKeep.replaceChildren(
@@ -916,9 +947,7 @@ function renderChoices() {
       ? keepCount === 1
         ? "Keep this card"
         : `Keep these ${keepCount}`
-      : exchangeIncoming
-        ? "Choose a card to swap"
-        : `Keep ${keepCount - exchangeKeep.size} more`;
+      : `Keep ${keepCount - exchangeKeep.length} more`;
     hideArc();
     return;
   }
@@ -1043,6 +1072,7 @@ function playAction(command) {
   targeting = null;
   aimedId = null;
   hideArc();
+  if (command.kind === "prove") pendingProveIndex = command.influenceIndex;
   if (command.kind === "coup" || command.kind === "assassinate") play("thump");
   else if (command.kind === "challenge" || command.kind === "block") play("chime");
   else if (command.kind !== "pass" && command.kind !== "concede") play("flick");
@@ -1052,12 +1082,12 @@ function playAction(command) {
 function confirmExchange() {
   if (!snapshot || snapshot.phaseKind !== "awaitExchange" || !snapshot.you?.exchangeDrawn) return;
   const keepCount = snapshot.you.cards.length;
-  if (exchangeKeep.size !== keepCount || exchangeIncoming) {
+  if (exchangeKeep.length !== keepCount) {
     showError(`Keep exactly ${keepCount} ${keepWord(keepCount)}`);
     return;
   }
   const pool = exchangeCards();
-  const returned = pool.filter((card) => !exchangeKeep.has(card.id)).map((card) => card.id);
+  const returned = pool.filter((card) => !keeping(card.id)).map((card) => card.id);
   if (returned.length !== 2) {
     showError("Return exactly two cards.");
     return;
