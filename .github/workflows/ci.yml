@@ -13,10 +13,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: dtolnay/rust-toolchain@stable
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run harness
+      - run: npm run test:parity
 
   rust:
     runs-on: ubuntu-latest

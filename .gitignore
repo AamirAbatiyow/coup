@@ -7,4 +7,5 @@ packages/coup-engine/dist/
 .DS_Store
 coverage/
 target/
-
+tests/parity/rust/target/
+tests/parity/rust/vendor/coup-engine-r01/target/
