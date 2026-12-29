@@ -70,6 +70,18 @@ pub struct TableSnapshot {
     pub window_id: u64,
     pub log: Vec<String>,
     pub legal: Vec<Command>,
+    #[serde(rename = "tableEvents")]
+    pub table_events: Vec<TableEvent>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct TableEvent {
+    pub seq: u64,
+    pub kind: String,
+    #[serde(rename = "playerId")]
+    pub player_id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub role: Option<Role>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -106,6 +118,7 @@ pub struct RoomView {
     pub game: Option<GameState>,
     pub log: Vec<String>,
     pub window_id: u64,
+    pub table_events: Vec<TableEvent>,
 }
 
 fn visible_cards(cards: &[ProjectedCard]) -> Vec<PublicCard> {
@@ -327,6 +340,7 @@ pub fn build_snapshot(room: &RoomView, viewer_id: Option<&str>, role: &str) -> T
         } else {
             room.log.clone()
         },
+        table_events: room.table_events.clone(),
         legal: match (role, viewer_id, game) {
             ("player", Some(viewer), Some(game))
                 if game.players.iter().any(|player| player.id == viewer) =>

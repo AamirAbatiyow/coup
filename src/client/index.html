@@ -132,6 +132,9 @@
 
         <div id="opponents" class="opponents" aria-label="Opponents"></div>
 
+        <div id="court-flight" class="court-flight" aria-hidden="true"></div>
+        <p id="table-cue" class="table-cue" hidden aria-live="polite"></p>
+
         <div class="center-piles">
           <div class="pile" id="court-pile">
             <div class="pile-stack" id="court-stack"></div>
@@ -173,7 +176,7 @@
         <div id="exchange" class="exchange-layer" hidden>
           <p class="eyebrow">Ambassador</p>
           <h2 id="exchange-title">Exchange with the Court</h2>
-          <p id="exchange-prompt">You drew 2 cards. Keep 2. Return the rest.</p>
+          <p id="exchange-prompt">Tap a card to keep it. A full hand returns the oldest kept card.</p>
           <p id="exchange-count" class="exchange-count" aria-live="polite">Keeping 2 of 2</p>
           <div id="exchange-pool" class="exchange-pool">
             <section class="exchange-tray" aria-labelledby="exchange-keep-label">
@@ -241,7 +244,7 @@
     </div>
 
     <p id="sr-help" class="sr-only">
-      Keyboard: 1-7 actions, C challenge, P pass, B first block, Esc cancel, Enter confirm exchange. During exchange, tap a card to move it between Keep and Return.
+      Keyboard: 1-7 actions, C challenge, P pass, B first block, Esc cancel, Enter confirm exchange. During exchange, tap a card to keep it. A full hand returns the oldest kept card.
     </p>
 
     <script type="module" src="/app.js"></script>

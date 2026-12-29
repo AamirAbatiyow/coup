@@ -224,6 +224,7 @@ function roomOf(state: Record<string, Json>, game: GameState | null): RoomView {
     game,
     log: game ? ["table"] : ["Waiting in lobby."],
     windowId: game ? game.turn : 0,
+    tableEvents: [],
   };
 }
 

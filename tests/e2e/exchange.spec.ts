@@ -18,6 +18,8 @@ for (const surface of surfaces) {
 
     const overlay = page.locator("#exchange");
     await expect(overlay).toBeVisible();
+    await expect(page.locator("#exchange-return .exchange-card")).toHaveCount(2);
+    await expect(page.locator("#exchange-prompt")).toContainText("Tap a card to keep it");
     await expect(page.locator("#exchange-count")).toHaveText(/Keeping \d of [12]/);
     await expect(page.locator("#exchange-keep .exchange-card")).toHaveCount(
       Number((await page.locator("#exchange-count").textContent())?.match(/of (\d)/)?.[1] ?? "0"),
@@ -39,19 +41,26 @@ for (const surface of surfaces) {
     await expect(page.locator("#exchange-count")).toHaveText(`Keeping ${keepCount} of ${keepCount}`);
     await expect(page.locator("#exchange-confirm")).toBeEnabled();
 
-    const keptBeforeSwap = await page.locator("#exchange-keep .exchange-card").first().getAttribute("data-card-id");
+    const oldestKept = await page.locator("#exchange-keep .exchange-card").first().getAttribute("data-card-id");
+    const incomingId = await page.locator("#exchange-return .exchange-card").first().getAttribute("data-card-id");
     await page.locator("#exchange-return .exchange-card").first().click();
+    await expect(page.locator("#exchange-confirm")).toBeEnabled();
+    await expect(page.locator("#exchange-keep .exchange-card").last()).toHaveAttribute(
+      "data-card-id",
+      incomingId ?? "",
+    );
+    await expect(page.locator("#exchange-return")).toContainText("Return");
+    await expect(page.locator(`#exchange-return [data-card-id="${oldestKept}"]`)).toHaveCount(1);
     if (keepCount === 1) {
-      await expect(page.locator("#exchange-confirm")).toBeEnabled();
       await expect(page.locator("#exchange-keep .exchange-card").first()).not.toHaveAttribute(
         "data-card-id",
-        keptBeforeSwap ?? "",
+        oldestKept ?? "",
       );
     } else {
-      await expect(page.locator("#exchange-prompt")).toHaveText("Tap a kept card to swap.");
-      await expect(page.locator("#exchange-confirm")).toBeDisabled();
-      await page.locator("#exchange-keep .exchange-card").first().click();
-      await expect(page.locator("#exchange-confirm")).toBeEnabled();
+      await expect(page.locator("#exchange-keep .exchange-card")).toHaveCount(2);
+      await expect(page.locator("#exchange-return .exchange-card")).toHaveCount(2);
+      await expect(page.locator("#exchange-keep")).not.toContainText("Tap a kept card to swap.");
+      await expect(page.locator("#exchange-prompt")).not.toHaveText("Tap a kept card to swap.");
     }
 
     await page.locator("#exchange-confirm").click();
@@ -71,6 +80,10 @@ test("one-influence ambassador exchange draws two and keeps one", async ({ page 
   await reachOneInfluenceExchange(page);
 
   await expect(page.locator("#exchange")).toBeVisible();
+  await expect(page.locator("#exchange-return .exchange-card")).toHaveCount(2);
+  await expect(page.locator("#exchange-prompt")).toHaveText(
+    "Tap a card to keep it. The other cards return to the Court.",
+  );
   await expect(page.locator("#exchange-count")).toHaveText("Keeping 1 of 1");
   await expect(page.locator("#exchange-keep .exchange-card")).toHaveCount(1);
   await expect(page.locator("#exchange-return .exchange-card")).toHaveCount(2);

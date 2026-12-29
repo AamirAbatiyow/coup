@@ -34,11 +34,11 @@ export function unlockAudio() {
   }
 }
 
-function envGain(duration, peak = 1) {
+function envGain(duration, peak = 1, attack = 0.012) {
   const g = ctx.createGain();
   const now = ctx.currentTime;
   g.gain.setValueAtTime(0.0001, now);
-  g.gain.exponentialRampToValueAtTime(peak, now + 0.012);
+  g.gain.exponentialRampToValueAtTime(peak, now + attack);
   g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   g.connect(master);
   return g;
@@ -52,12 +52,14 @@ function noiseBuffer(seconds) {
   return buffer;
 }
 
-function playNoise({ duration, peak, filterFreq, filterType = "bandpass", q = 1.2 }) {
+function playNoise({ duration, peak, filterFreq, filterType = "bandpass", q = 1.2, slideTo }) {
   const src = ctx.createBufferSource();
   src.buffer = noiseBuffer(duration);
   const filter = ctx.createBiquadFilter();
   filter.type = filterType;
-  filter.frequency.value = filterFreq;
+  const now = ctx.currentTime;
+  filter.frequency.setValueAtTime(filterFreq, now);
+  if (slideTo) filter.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
   filter.Q.value = q;
   const gain = envGain(duration, peak);
   src.connect(filter);
@@ -77,6 +79,28 @@ function playTone({ freq, duration, peak, type = "sine", slideTo }) {
   osc.stop(now + duration + 0.02);
 }
 
+function playShuffle() {
+  for (let i = 0; i < 7; i++) {
+    const delay = i * 0.038;
+    window.setTimeout(() => {
+      if (!ctx || muted) return;
+      playNoise({
+        duration: 0.045,
+        peak: 0.28 + (i % 2) * 0.08,
+        filterFreq: 1600 + i * 180,
+        q: 0.9,
+      });
+      playTone({
+        freq: 240 + i * 18,
+        duration: 0.04,
+        peak: 0.05,
+        type: "triangle",
+        slideTo: 140,
+      });
+    }, delay * 1000);
+  }
+}
+
 export function play(name) {
   if (muted) return;
   const audio = ensure();
@@ -89,7 +113,20 @@ export function play(name) {
       playTone({ freq: 920, duration: 0.05, peak: 0.12, type: "triangle", slideTo: 420 });
       break;
     case "deal":
-      playNoise({ duration: 0.12, peak: 0.4, filterFreq: 1800, q: 0.7 });
+      playNoise({ duration: 0.11, peak: 0.46, filterFreq: 1900, q: 0.7, slideTo: 900 });
+      playTone({ freq: 180, duration: 0.08, peak: 0.08, type: "sine", slideTo: 90 });
+      break;
+    case "reveal":
+      playNoise({ duration: 0.16, peak: 0.38, filterFreq: 1200, q: 0.6, slideTo: 2800 });
+      playTone({ freq: 420, duration: 0.18, peak: 0.14, type: "triangle", slideTo: 760 });
+      playTone({ freq: 980, duration: 0.12, peak: 0.08, type: "sine" });
+      break;
+    case "slide":
+      playNoise({ duration: 0.2, peak: 0.42, filterFreq: 2600, q: 0.7, slideTo: 700 });
+      playTone({ freq: 310, duration: 0.16, peak: 0.07, type: "sine", slideTo: 140 });
+      break;
+    case "shuffle":
+      playShuffle();
       break;
     case "clink":
       playTone({ freq: 1860, duration: 0.18, peak: 0.28, type: "triangle" });

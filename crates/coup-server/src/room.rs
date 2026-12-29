@@ -1,7 +1,9 @@
 use crate::metrics::Metrics;
 use crate::narrate::narrate_command;
 use crate::protocol::{parse_difficulty, ClientMessage};
-use crate::snapshot::{build_snapshot, find_leaked_card_ids, hidden_ids_for_viewer, RoomView, SeatView};
+use crate::snapshot::{
+    build_snapshot, find_leaked_card_ids, hidden_ids_for_viewer, RoomView, SeatView, TableEvent,
+};
 use coup_bot::{act, timeout_command, Difficulty};
 use coup_engine::{
     apply, create_game, create_rng, legal_moves, ApplyResult, Command, CreateGameInput, GameState,
@@ -69,6 +71,8 @@ pub struct Room {
     pub log: Vec<String>,
     pub processed: HashMap<String, Processed>,
     pub window_id: u64,
+    pub table_seq: u64,
+    pub table_events: Vec<TableEvent>,
     pub sockets: HashMap<String, (u64, mpsc::UnboundedSender<String>)>,
 }
 
@@ -126,6 +130,8 @@ impl Room {
             log: Vec::new(),
             processed: HashMap::new(),
             window_id: 0,
+            table_seq: 0,
+            table_events: Vec::new(),
             sockets: HashMap::new(),
         }
     }
@@ -156,6 +162,7 @@ impl Room {
             game: self.game.clone(),
             log: self.log.clone(),
             window_id: self.window_id,
+            table_events: self.table_events.clone(),
         }
     }
 
@@ -234,7 +241,58 @@ impl Room {
         self.started = true;
         self.processed.clear();
         self.window_id = self.window_id.saturating_add(1);
+        self.table_seq = 0;
+        self.table_events.clear();
         self.log = vec![format!("Game started. {first} acts first.")];
+    }
+
+    fn record_table_events(
+        &mut self,
+        player_id: &str,
+        command: &Command,
+        prev: &GameState,
+        next: &GameState,
+    ) {
+        let mut events = Vec::new();
+        if let Command::Prove { influence_index } = command {
+            if let Some(card) = prev
+                .players
+                .iter()
+                .find(|player| player.id == player_id)
+                .and_then(|player| player.influences.get(*influence_index))
+            {
+                self.table_seq = self.table_seq.saturating_add(1);
+                events.push(TableEvent {
+                    seq: self.table_seq,
+                    kind: "proveShuffle".into(),
+                    player_id: player_id.to_string(),
+                    role: Some(card.role),
+                });
+            }
+        }
+        let opened_exchange = !matches!(prev.phase, Phase::AwaitExchange { .. })
+            && matches!(next.phase, Phase::AwaitExchange { .. });
+        if opened_exchange {
+            if let Phase::AwaitExchange { actor, .. } = &next.phase {
+                self.table_seq = self.table_seq.saturating_add(1);
+                events.push(TableEvent {
+                    seq: self.table_seq,
+                    kind: "exchangeDraw".into(),
+                    player_id: actor.clone(),
+                    role: None,
+                });
+            }
+        }
+        if matches!(command, Command::ReturnCards { .. }) {
+            self.table_seq = self.table_seq.saturating_add(1);
+            events.push(TableEvent {
+                seq: self.table_seq,
+                kind: "exchangeReturn".into(),
+                player_id: player_id.to_string(),
+                role: None,
+            });
+        }
+        self.table_events = events;
     }
 
     fn apply_seat_command(&mut self, player_id: &str, command: &Command) -> Processed {
@@ -257,6 +315,7 @@ impl Room {
             ApplyResult::Ok(next) => {
                 self.log
                     .extend(narrate_command(&self.names(), player_id, command, &prev, &next));
+                self.record_table_events(player_id, command, &prev, &next);
                 self.game = Some(next);
                 self.window_id = self.window_id.saturating_add(1);
                 Processed {
