@@ -122,14 +122,15 @@ async function playProveShuffle(event, ctx) {
   const who = event.playerId === ctx.youId ? "You" : playerName(ctx.snapshot, event.playerId);
   const cue =
     event.playerId === ctx.youId
-      ? `You proved ${role}. The card went back to the Court, the deck shuffled, and you drew a replacement.`
-      : `${who} proved ${role}. The card went back to the Court, the deck shuffled, and a replacement was dealt.`;
+      ? `You proved ${role}. Replacement dealt.`
+      : `${who} proved ${role}. Replacement dealt.`;
   showCue(cue);
   ctx.play("reveal");
   if (reducedMotion()) {
     ctx.play("slide");
     await shuffleCourt(ctx.play);
     ctx.play("deal");
+    ctx.onLanded?.(event);
     return;
   }
   const from =
@@ -179,6 +180,7 @@ async function playProveShuffle(event, ctx) {
     compact: event.playerId !== ctx.youId,
     duration: 280,
   });
+  ctx.onLanded?.(event);
 }
 
 async function playExchangeDraw(event, ctx) {
@@ -195,7 +197,10 @@ async function playExchangeDraw(event, ctx) {
         seatRect(event.playerId, ctx.youId)
       : seatRect(event.playerId, ctx.youId);
   ctx.play("deal");
-  if (reducedMotion()) return;
+  if (reducedMotion()) {
+    ctx.onLanded?.(event);
+    return;
+  }
   await Promise.all([
     flyCard({
       from: court,
@@ -214,14 +219,15 @@ async function playExchangeDraw(event, ctx) {
       }),
     ),
   ]);
+  ctx.onLanded?.(event);
 }
 
 async function playExchangeReturn(event, ctx) {
   const who = event.playerId === ctx.youId ? "You" : playerName(ctx.snapshot, event.playerId);
   showCue(
     event.playerId === ctx.youId
-      ? "You returned 2 cards to the Court. The deck shuffled."
-      : `${who} returned 2 cards to the Court. The deck shuffled.`,
+      ? "You returned 2 cards. Court shuffled."
+      : `${who} returned 2 cards. Court shuffled.`,
   );
   const court = courtRect() || ctx.anchors.court;
   const from =
@@ -249,6 +255,7 @@ async function playExchangeReturn(event, ctx) {
       ),
     ]);
   }
+  ctx.onLanded?.(event);
   await shuffleCourt(ctx.play);
 }
 
@@ -286,10 +293,14 @@ export function replacementAnchor(prevCardIds, nextCards) {
 export function playTableEvents(events, ctx) {
   if (!events.length) return queue;
   queue = queue.then(async () => {
-    for (const event of events) {
-      if (event.kind === "proveShuffle") await playProveShuffle(event, ctx);
-      else if (event.kind === "exchangeDraw") await playExchangeDraw(event, ctx);
-      else if (event.kind === "exchangeReturn") await playExchangeReturn(event, ctx);
+    try {
+      for (const event of events) {
+        if (event.kind === "proveShuffle") await playProveShuffle(event, ctx);
+        else if (event.kind === "exchangeDraw") await playExchangeDraw(event, ctx);
+        else if (event.kind === "exchangeReturn") await playExchangeReturn(event, ctx);
+      }
+    } finally {
+      ctx.onSettled?.();
     }
   });
   return queue;

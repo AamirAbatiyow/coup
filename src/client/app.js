@@ -109,6 +109,8 @@ let dealtOnce = false;
 let seenTableSeq = 0;
 let primedTableEvents = false;
 let pendingProveIndex = null;
+let motionHold = null;
+let motionTicket = 0;
 
 function titleRole(role) {
   if (!role) return "";
@@ -217,6 +219,7 @@ function onMessage(message) {
     });
     cueFromState(prevSnapshot, snapshot);
     showError("");
+    if (freshEvents.length) armMotionHold(freshEvents, prevSnapshot);
     render();
     if (freshEvents.length) {
       const replacement = replacementAnchor(
@@ -224,16 +227,70 @@ function onMessage(message) {
         snapshot.you?.cards ?? [],
       );
       anchors.replacement = replacement.rect;
+      const ticket = motionTicket;
       playTableEvents(freshEvents, {
         snapshot,
         youId: youId(),
         anchors,
         play,
         replacementRole: replacement.role,
+        onLanded: (event) => releaseMotion(event),
+        onSettled: () => {
+          if (ticket !== motionTicket) return;
+          motionHold = null;
+          render();
+        },
       });
     }
     pendingProveIndex = null;
   }
+}
+
+function armMotionHold(events, prev) {
+  motionTicket += 1;
+  const hold = motionHold ?? {
+    deckCount: null,
+    hiddenOwnId: null,
+    hiddenSeatId: null,
+    hideDrawn: false,
+  };
+  let holdDeck = hold.deckCount != null;
+  for (const event of events) {
+    if (event.kind === "proveShuffle") {
+      if (event.playerId === youId()) {
+        const prevIds = new Set((prev?.you?.cards ?? []).map((card) => card.id));
+        hold.hiddenOwnId =
+          (snapshot.you?.cards ?? []).find((card) => !prevIds.has(card.id))?.id ?? null;
+      } else {
+        hold.hiddenSeatId = event.playerId;
+      }
+    } else if (event.kind === "exchangeDraw") {
+      hold.hideDrawn = event.playerId === youId();
+      holdDeck = true;
+    } else if (event.kind === "exchangeReturn") {
+      holdDeck = true;
+    }
+  }
+  if (holdDeck) hold.deckCount = prev?.deckCount ?? snapshot.deckCount;
+  motionHold = hold;
+}
+
+function releaseMotion(event) {
+  if (!motionHold) return;
+  if (event.kind === "proveShuffle") {
+    motionHold.hiddenOwnId = null;
+    motionHold.hiddenSeatId = null;
+  } else if (event.kind === "exchangeDraw") {
+    motionHold.hideDrawn = false;
+    motionHold.deckCount = snapshot.deckCount;
+  } else if (event.kind === "exchangeReturn") {
+    motionHold.deckCount = snapshot.deckCount;
+  }
+  render();
+}
+
+function heldDeckCount() {
+  return motionHold?.deckCount ?? snapshot.deckCount;
 }
 
 function takeFreshTableEvents(next) {
@@ -359,7 +416,7 @@ function makeCard({ character, faceDown, extraClass, onClick, pressed, compact, 
 
 function exchangeCards() {
   const hand = snapshot.you?.cards ?? [];
-  const drawn = snapshot.you?.exchangeDrawn ?? [];
+  const drawn = motionHold?.hideDrawn ? [] : (snapshot.you?.exchangeDrawn ?? []);
   return [
     ...hand.map((card) => ({ ...card, origin: "hand" })),
     ...drawn.map((card) => ({ ...card, origin: "court" })),
@@ -515,6 +572,8 @@ function leaveTable() {
   seenTableSeq = 0;
   primedTableEvents = false;
   pendingProveIndex = null;
+  motionHold = null;
+  motionTicket += 1;
   resetCourtMotion();
   if (ws) {
     ws.close();
@@ -530,7 +589,7 @@ function renderGame() {
   els.phaseHeader.textContent = snapshot.phaseLabel;
   els.phaseKicker.textContent = phaseKicker(snapshot.phaseKind);
   els.turnChip.textContent = `Turn ${snapshot.turn}`;
-  els.meta.textContent = `Court ${snapshot.deckCount} · Treasury ${snapshot.treasury}${
+  els.meta.textContent = `Court ${heldDeckCount()} · Treasury ${snapshot.treasury}${
     snapshot.players.length === 2 ? " · 2-player coins" : ""
   }`;
 
@@ -565,11 +624,12 @@ function renderGame() {
 }
 
 function renderPiles() {
-  els.courtCount.textContent = String(snapshot.deckCount);
+  const deckCount = heldDeckCount();
+  els.courtCount.textContent = String(deckCount);
   els.treasuryCount.textContent = String(snapshot.treasury);
-  const backs = Math.min(5, Math.max(1, snapshot.deckCount));
+  const backs = Math.min(5, Math.max(1, deckCount));
   els.courtStack.replaceChildren(
-    ...Array.from({ length: snapshot.deckCount > 0 ? backs : 0 }, () =>
+    ...Array.from({ length: deckCount > 0 ? backs : 0 }, () =>
       makeCard({ faceDown: true, compact: true }),
     ),
   );
@@ -644,7 +704,8 @@ function renderOpponents() {
       coins.innerHTML = `<span class="coin-icon">${coinSvg()}</span><strong>${p.coins}</strong>`;
       const cards = document.createElement("div");
       cards.className = "opp-cards";
-      for (let i = 0; i < p.influenceCount; i++) {
+      const hidden = motionHold?.hiddenSeatId === p.id ? 1 : 0;
+      for (let i = 0; i < Math.max(0, p.influenceCount - hidden); i++) {
         cards.append(makeCard({ faceDown: true, compact: true }));
       }
       for (const card of p.revealed) {
@@ -686,13 +747,17 @@ function renderSelf(you) {
   if (ownCards.length) {
     els.hand.replaceChildren(
       ...ownCards.map((card, index) => {
+        const held = motionHold?.hiddenOwnId === card.id;
         const reveal = revealChoices.find((command) => command.influenceIndex === index);
         const prove = proveChoices.find((command) => command.influenceIndex === index);
-        const choice = reveal || prove;
+        const choice = held ? null : reveal || prove;
         return makeCard({
           character: titleRole(card.role),
-          extraClass: choice ? "selectable" : "",
+          extraClass: [choice ? "selectable" : "", held ? "slot-empty" : ""]
+            .filter(Boolean)
+            .join(" "),
           dealing,
+          cardId: card.id,
           onClick: choice ? () => playAction(choice) : undefined,
         });
       }),
@@ -923,7 +988,7 @@ function renderChoices() {
       .map((id) => pool.find((card) => card.id === id))
       .filter(Boolean);
     const returned = pool.filter((card) => !keeping(card.id));
-    const ready = exchangeKeep.length === keepCount;
+    const ready = exchangeKeep.length === keepCount && !motionHold?.hideDrawn;
     els.exchangePrompt.textContent =
       keepCount === 1
         ? "Tap a card to keep it. The other cards return to the Court."
@@ -947,7 +1012,9 @@ function renderChoices() {
       ? keepCount === 1
         ? "Keep this card"
         : `Keep these ${keepCount}`
-      : `Keep ${keepCount - exchangeKeep.length} more`;
+      : motionHold?.hideDrawn
+        ? "Drawing"
+        : `Keep ${keepCount - exchangeKeep.length} more`;
     hideArc();
     return;
   }

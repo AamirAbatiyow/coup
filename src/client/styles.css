@@ -582,21 +582,27 @@ input {
   100% { translate: 0 0; }
 }
 
+.card.slot-empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .table-cue {
   position: absolute;
-  left: 50%;
-  top: auto;
-  bottom: 31%;
-  transform: translateX(-50%);
+  left: 0.8rem;
+  top: 46%;
+  right: auto;
+  bottom: auto;
+  transform: none;
   z-index: 14;
   margin: 0;
-  max-width: min(34rem, 86vw);
-  padding: 0.45rem 0.75rem;
+  max-width: min(16rem, 28vw);
+  padding: 0.4rem 0.65rem;
   background: rgba(14, 12, 10, 0.92);
   border: 1px solid var(--brass);
   color: var(--ink);
-  font-size: 0.92rem;
-  text-align: center;
+  font-size: 0.88rem;
+  text-align: left;
   pointer-events: none;
   box-shadow: var(--shadow);
 }
@@ -1179,9 +1185,10 @@ input {
   .pile-stack { width: 4.6rem; height: 6.6rem; }
 
   .table-cue {
-    bottom: 36%;
-    font-size: 0.8rem;
-    max-width: calc(100% - 1.2rem);
+    top: 47%;
+    left: 0.4rem;
+    max-width: 11rem;
+    font-size: 0.78rem;
   }
 
   .self-zone,
@@ -1308,6 +1315,7 @@ input {
 
   .opponents { top: 0.05rem; }
   .hand .card { --card-w: 6.2rem; }
+  .table-cue { top: 42%; }
   .self-zone { bottom: 5.15rem; }
   .pile-stack { width: 4.05rem; height: 5.55rem; }
   .pile-stack .card { height: calc(100% - 0.7rem); }

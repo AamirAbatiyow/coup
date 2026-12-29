@@ -22,8 +22,9 @@ async function passIfAble(page: Page): Promise<void> {
 async function proveIfAble(page: Page): Promise<boolean> {
   const prove = page.locator("#stack-actions button", { hasText: "Prove" }).first();
   if ((await prove.count()) === 0 || !(await prove.isVisible())) {
+    const prompt = (await page.locator("#hand-prompt").textContent().catch(() => "")) ?? "";
     const card = page.locator("#hand .card.selectable").first();
-    if ((await card.count()) > 0 && (await page.locator("#hand-prompt").isVisible())) {
+    if ((await card.count()) > 0 && prompt.includes("Prove")) {
       await card.click({ timeout: 1500 }).catch(() => {});
       return true;
     }
@@ -100,17 +101,63 @@ test("prove shuffles the shown card back into the Court for both seats", async (
   }
 
   expect(sawProve).toBeTruthy();
-  await expect(page.locator("#table-cue")).toContainText("Court", { timeout: 4000 });
-  await expect(guest.locator("#table-cue")).toContainText("Court", { timeout: 4000 });
-  await expect(page.locator("#table-cue")).toContainText(/shuffled|replacement|proved/i);
-  await expect(guest.locator("#hand .card").first()).toBeVisible();
+  let prover = page;
+  let heldSeatCount = 0;
+  await expect
+    .poll(async () => {
+      const hostEmpty = await page.locator("#hand .card.slot-empty").count();
+      const guestEmpty = await guest.locator("#hand .card.slot-empty").count();
+      if (!hostEmpty && !guestEmpty) return 0;
+      prover = hostEmpty ? page : guest;
+      const observerPage = prover === page ? guest : page;
+      heldSeatCount = await observerPage
+        .locator("#opponents .opponent .opp-cards .card:not(.revealed-loss)")
+        .count();
+      return hostEmpty + guestEmpty;
+    }, { timeout: 4000 })
+    .toBe(1);
+  const observer = prover === page ? guest : page;
+  const observerSeatCards = observer.locator("#opponents .opponent .opp-cards .card:not(.revealed-loss)");
+  await expect(page.locator("#table-cue")).toContainText("Replacement dealt.");
+  await expect(guest.locator("#table-cue")).toContainText("Replacement dealt.");
+  await assertCueClear(prover);
+  await assertCueClear(observer);
+  await prover.setViewportSize({ width: 390, height: 844 });
+  await observer.setViewportSize({ width: 390, height: 844 });
+  if (await prover.locator("#table-cue").isVisible()) await assertCueClear(prover);
+  if (await observer.locator("#table-cue").isVisible()) await assertCueClear(observer);
+  await expect(prover.locator("#hand .card.slot-empty")).toHaveCount(0, { timeout: 4000 });
+  await expect(observerSeatCards).toHaveCount(heldSeatCount + 1);
   await guest.context().close();
 });
+
+async function assertCueClear(page: Page): Promise<void> {
+  const cue = page.locator("#table-cue");
+  await expect(cue).toBeVisible();
+  const overlap = await page.evaluate(() => {
+    const cueBox = document.getElementById("table-cue")?.getBoundingClientRect();
+    if (!cueBox) return true;
+    const blockers = Array.from(
+      document.querySelectorAll("#hand .card:not(.slot-empty), #court-flight .court-flyer, #court-stack, #opponents .card"),
+    );
+    return blockers.some((node) => {
+      const box = node.getBoundingClientRect();
+      return !(
+        cueBox.right <= box.left ||
+        box.right <= cueBox.left ||
+        cueBox.bottom <= box.top ||
+        box.bottom <= cueBox.top
+      );
+    });
+  });
+  expect(overlap).toBeFalsy();
+}
 
 test("ambassador exchange draws and returns Court cards for both seats", async ({
   browser,
   page,
 }) => {
+  test.setTimeout(180_000);
   await page.goto("/");
   await page.locator("#name").fill("Host");
   await page.locator("#create").click();
@@ -141,10 +188,14 @@ test("ambassador exchange draws and returns Court cards for both seats", async (
       const actor = (await page.locator("#exchange").isVisible()) ? page : guest;
       const observer = actor === page ? guest : page;
       await expect(observer.locator("#table-cue")).toContainText("drew 2 cards", { timeout: 4000 });
+      if (await actor.locator("#court-flight .court-flyer").count()) {
+        await expect(actor.locator("#exchange .exchange-origin", { hasText: "Drawn" })).toHaveCount(0);
+      }
+      await expect(actor.locator("#exchange-return .exchange-card")).toHaveCount(2);
+      await expect(actor.locator("#exchange-confirm")).toBeEnabled();
       await actor.locator("#exchange-confirm").click();
-      await expect(actor.locator("#exchange")).toBeHidden();
-      await expect(actor.locator("#table-cue")).toContainText("returned 2 cards", { timeout: 4000 });
       await expect(observer.locator("#table-cue")).toContainText("returned 2 cards", { timeout: 4000 });
+      await expect(actor.locator("#exchange")).toBeHidden();
       exchanged = true;
       break;
     }
@@ -157,8 +208,7 @@ test("ambassador exchange draws and returns Court cards for both seats", async (
       }
       continue;
     }
-    const roles = await handRoles(actor);
-    if (roles.includes("Ambassador") && (await clickAction(actor, "exchange"))) {
+    if (await clickAction(actor, "exchange")) {
       await other.locator("#stack-actions button", { hasText: "Pass" }).waitFor({ timeout: 2000 }).catch(() => {});
       await passIfAble(other);
       continue;

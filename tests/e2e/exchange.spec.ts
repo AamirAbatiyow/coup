@@ -18,6 +18,7 @@ for (const surface of surfaces) {
 
     const overlay = page.locator("#exchange");
     await expect(overlay).toBeVisible();
+    await expect(page.locator("#exchange-return .exchange-card")).toHaveCount(2);
     await expect(page.locator("#exchange-prompt")).toContainText("Tap a card to keep it");
     await expect(page.locator("#exchange-count")).toHaveText(/Keeping \d of [12]/);
     await expect(page.locator("#exchange-keep .exchange-card")).toHaveCount(
@@ -79,6 +80,7 @@ test("one-influence ambassador exchange draws two and keeps one", async ({ page 
   await reachOneInfluenceExchange(page);
 
   await expect(page.locator("#exchange")).toBeVisible();
+  await expect(page.locator("#exchange-return .exchange-card")).toHaveCount(2);
   await expect(page.locator("#exchange-prompt")).toHaveText(
     "Tap a card to keep it. The other cards return to the Court.",
   );

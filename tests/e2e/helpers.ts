@@ -25,10 +25,30 @@ export async function clickStack(page: Page, label: string): Promise<boolean> {
   return clickIfReady(page.locator("#stack-actions button", { hasText: label }).first());
 }
 
+async function answerProve(page: Page): Promise<boolean> {
+  const prompt = page.locator("#hand-prompt");
+  if (!(await prompt.isVisible().catch(() => false))) return false;
+  const text = (await prompt.textContent()) ?? "";
+  if (!text.includes("Prove")) return false;
+  const chain = (await page.locator("#stack-chain").textContent()) ?? "";
+  const cards = page.locator("#hand .card.selectable");
+  const count = await cards.count();
+  for (let i = 0; i < count; i += 1) {
+    const role = (await cards.nth(i).locator(".card-banner strong").textContent()) ?? "";
+    if (role && chain.includes(role)) {
+      await cards.nth(i).click({ timeout: 1500 });
+      return true;
+    }
+  }
+  return clickStack(page, "Concede");
+}
+
 export async function resolveOpenWindows(page: Page): Promise<void> {
+  if (await answerProve(page)) return;
   if (await clickStack(page, "Prove")) return;
   if (await clickStack(page, "Concede")) return;
   if (await page.locator("#exchange-confirm").isVisible()) {
+    await expect(page.locator("#exchange-confirm")).toBeEnabled();
     await page.locator("#exchange-confirm").click();
     return;
   }
@@ -81,13 +101,22 @@ async function hiddenCount(page: Page): Promise<number> {
 
 async function playTowardOneInfluence(page: Page): Promise<void> {
   const lost = (await revealedCount(page)) > 0 || (await hiddenCount(page)) === 1;
+  if (await answerProve(page)) return;
   if (!lost && (await clickStack(page, "Concede"))) return;
   if (await clickStack(page, "Prove")) return;
   if (await clickStack(page, "Concede")) return;
   if (await page.locator("#hand-prompt").isVisible()) {
-    const card = page.locator("#hand .card").first();
-    if ((await card.count()) > 0) {
-      await card.click({ timeout: 1500 }).catch(() => {});
+    const prompt = (await page.locator("#hand-prompt").textContent()) ?? "";
+    const ambassador = page.locator("#hand .card").filter({ hasText: "Ambassador" }).first();
+    const other = page.locator("#hand .card").filter({ hasNotText: "Ambassador" }).first();
+    const choice =
+      prompt.includes("Prove") && (await ambassador.count()) > 0
+        ? ambassador
+        : prompt.includes("reveal") && (await other.count()) > 0
+          ? other
+          : page.locator("#hand .card").first();
+    if ((await choice.count()) > 0) {
+      await choice.click({ timeout: 1500 }).catch(() => {});
       return;
     }
   }
@@ -118,6 +147,7 @@ export async function reachOneInfluenceExchange(page: Page, timeoutMs = 120_000)
     const start = Date.now();
     while (Date.now() - start < timeoutMs) {
       if (await page.locator("#exchange").isVisible()) {
+        await page.locator("#exchange-return .exchange-card").first().waitFor({ timeout: 4000 }).catch(() => {});
         const keepCount = await page.locator("#exchange-keep .exchange-card").count();
         if (keepCount === 1) return;
         await page.locator("#exchange-confirm").click();
@@ -146,6 +176,7 @@ export async function reachExchange(page: Page, timeoutMs = 90_000): Promise<voi
     const start = Date.now();
     while (Date.now() - start < timeoutMs) {
       if (await page.locator("#exchange").isVisible()) {
+        await expect(page.locator("#exchange-confirm")).toBeEnabled();
         return;
       }
       if (await page.locator("#game-over").isVisible()) {
