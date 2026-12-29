@@ -241,6 +241,37 @@ fn exchange_keeps_influence_count() {
 }
 
 #[test]
+fn exchange_with_one_influence_draws_two_and_keeps_one() {
+    let mut state = three(
+        p("A", 2, vec![Role::Ambassador], vec![Role::Duke]),
+        p("B", 2, vec![Role::Captain, Role::Assassin], vec![]),
+        p("C", 2, vec![Role::Contessa, Role::Duke], vec![]),
+    );
+    let deck_before = state.deck.len();
+    state = must_apply(&state, "A", Command::Exchange);
+    state = pass_challenges(state);
+    let Phase::AwaitExchange { drawn, .. } = &state.phase else {
+        panic!("expected exchange");
+    };
+    assert_eq!(drawn.len(), 2);
+    assert_eq!(player(&state, "A").influences.len(), 1);
+    let mut pool = player(&state, "A").influences.clone();
+    pool.extend(drawn.clone());
+    assert_eq!(pool.len(), 3);
+    state = must_apply(
+        &state,
+        "A",
+        Command::ReturnCards {
+            card_ids: [pool[1].id.clone(), pool[2].id.clone()],
+        },
+    );
+    assert_eq!(player(&state, "A").influences.len(), 1);
+    assert_eq!(player(&state, "A").influences[0].id, pool[0].id);
+    assert_eq!(player(&state, "A").revealed.len(), 1);
+    assert_eq!(state.deck.len(), deck_before);
+}
+
+#[test]
 fn first_challenge_wins() {
     let mut state = default_three();
     state = must_apply(&state, "A", Command::Tax);

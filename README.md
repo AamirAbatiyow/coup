@@ -103,7 +103,7 @@ Ambassador exchange draws two Court cards. You keep the same number of hidden ca
 </p>
 
 <p align="center">
-  <img src="docs/media/exchange-desktop.jpg" alt="Exchange overlay with four cards and a confirm button" width="860">
+  <img src="docs/media/exchange-desktop.jpg" alt="Exchange overlay with keep and return trays" width="860">
 </p>
 
 <p align="center">
