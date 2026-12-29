@@ -171,9 +171,21 @@
         </aside>
 
         <div id="exchange" class="exchange-layer" hidden>
-          <p id="exchange-prompt">Choose cards to keep. Court draws are included.</p>
-          <div id="exchange-pool" class="exchange-pool"></div>
-          <button id="exchange-confirm" type="button">Confirm exchange</button>
+          <p class="eyebrow">Ambassador</p>
+          <h2 id="exchange-title">Exchange with the Court</h2>
+          <p id="exchange-prompt">You drew 2 cards. Keep 2. Return the rest.</p>
+          <p id="exchange-count" class="exchange-count" aria-live="polite">Keeping 2 of 2</p>
+          <div id="exchange-pool" class="exchange-pool">
+            <section class="exchange-tray" aria-labelledby="exchange-keep-label">
+              <h3 id="exchange-keep-label">Keep in hand</h3>
+              <div id="exchange-keep" class="exchange-cards"></div>
+            </section>
+            <section class="exchange-tray return-tray" aria-labelledby="exchange-return-label">
+              <h3 id="exchange-return-label">Return to Court</h3>
+              <div id="exchange-return" class="exchange-cards"></div>
+            </section>
+          </div>
+          <button id="exchange-confirm" type="button">Keep these 2</button>
         </div>
 
         <div id="game-over" class="game-over" hidden>
@@ -229,7 +241,7 @@
     </div>
 
     <p id="sr-help" class="sr-only">
-      Keyboard: 1-7 actions, C challenge, P pass, B first block, Esc cancel, Enter confirm exchange.
+      Keyboard: 1-7 actions, C challenge, P pass, B first block, Esc cancel, Enter confirm exchange. During exchange, tap a card to move it between Keep and Return.
     </p>
 
     <script type="module" src="/app.js"></script>

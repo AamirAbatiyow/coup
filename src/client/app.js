@@ -63,7 +63,12 @@ const els = {
   stackActions: document.getElementById("stack-actions"),
   exchange: document.getElementById("exchange"),
   exchangePrompt: document.getElementById("exchange-prompt"),
+  exchangeCount: document.getElementById("exchange-count"),
   exchangePool: document.getElementById("exchange-pool"),
+  exchangeKeep: document.getElementById("exchange-keep"),
+  exchangeReturn: document.getElementById("exchange-return"),
+  exchangeKeepLabel: document.getElementById("exchange-keep-label"),
+  exchangeReturnLabel: document.getElementById("exchange-return-label"),
   exchangeConfirm: document.getElementById("exchange-confirm"),
   feed: document.getElementById("feed"),
   logToggle: document.getElementById("log-toggle"),
@@ -90,6 +95,8 @@ let prevSnapshot = null;
 let sessionToken = localStorage.getItem(SESSION_KEY) ?? "";
 let playerId = localStorage.getItem(PLAYER_KEY) ?? "";
 let exchangeKeep = new Set();
+let exchangeIncoming = null;
+let exchangeOpen = false;
 let targeting = null;
 let aimedId = null;
 let logOpen = false;
@@ -291,12 +298,14 @@ function fillAvatar(node, id, name) {
   node.innerHTML = avatarSvg(name, hueFor(id));
 }
 
-function makeCard({ character, faceDown, extraClass, onClick, pressed, compact, dealing }) {
+function makeCard({ character, faceDown, extraClass, onClick, pressed, compact, dealing, cardId, origin }) {
   const btn = document.createElement(onClick ? "button" : "div");
   if (onClick) btn.type = "button";
   btn.className = `card${extraClass ? ` ${extraClass}` : ""}${dealing ? " dealing" : ""}`;
   btn.innerHTML = faceDown ? cardBackHtml() : cardFaceHtml(character, { compact });
   if (pressed != null) btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+  if (cardId) btn.dataset.cardId = cardId;
+  if (origin) btn.dataset.origin = origin;
   if (onClick) {
     btn.addEventListener("click", () => {
       play("flick");
@@ -304,6 +313,90 @@ function makeCard({ character, faceDown, extraClass, onClick, pressed, compact, 
     });
   }
   return btn;
+}
+
+function exchangeCards() {
+  const hand = snapshot.you?.cards ?? [];
+  const drawn = snapshot.you?.exchangeDrawn ?? [];
+  return [
+    ...hand.map((card) => ({ ...card, origin: "hand" })),
+    ...drawn.map((card) => ({ ...card, origin: "court" })),
+  ];
+}
+
+function resetExchangeChoice() {
+  exchangeKeep = new Set();
+  exchangeIncoming = null;
+  exchangeOpen = false;
+}
+
+function keepWord(count) {
+  return count === 1 ? "card" : "cards";
+}
+
+function exchangeEmpty(text) {
+  const note = document.createElement("p");
+  note.className = "exchange-empty";
+  note.textContent = text;
+  return note;
+}
+
+function renderExchangeCard(card, kept) {
+  const wrap = document.createElement("div");
+  wrap.className = "exchange-slot";
+  const incoming = exchangeIncoming === card.id;
+  const node = makeCard({
+    character: titleRole(card.role),
+    extraClass: `exchange-card ${kept ? "keep" : "return"}${incoming ? " incoming" : ""}`,
+    pressed: kept,
+    compact: true,
+    cardId: card.id,
+    origin: card.origin,
+    onClick: () => chooseExchangeCard(card.id),
+  });
+  const mark = document.createElement("span");
+  mark.className = "exchange-mark";
+  mark.textContent = kept ? "Keep" : "Return";
+  node.append(mark);
+  const origin = document.createElement("span");
+  origin.className = "exchange-origin";
+  origin.textContent = card.origin === "hand" ? "In hand" : "Drawn";
+  wrap.append(node, origin);
+  return wrap;
+}
+
+function chooseExchangeCard(cardId) {
+  const keepCount = snapshot.you.cards.length;
+  if (exchangeKeep.has(cardId)) {
+    if (exchangeIncoming) {
+      exchangeKeep.delete(cardId);
+      exchangeKeep.add(exchangeIncoming);
+      exchangeIncoming = null;
+    } else {
+      exchangeKeep.delete(cardId);
+    }
+    renderChoices();
+    return;
+  }
+  if (exchangeIncoming === cardId) {
+    exchangeIncoming = null;
+    renderChoices();
+    return;
+  }
+  if (exchangeKeep.size < keepCount) {
+    exchangeKeep.add(cardId);
+    exchangeIncoming = null;
+    renderChoices();
+    return;
+  }
+  if (keepCount === 1) {
+    exchangeKeep = new Set([cardId]);
+    exchangeIncoming = null;
+    renderChoices();
+    return;
+  }
+  exchangeIncoming = cardId;
+  renderChoices();
 }
 
 function renderLobby() {
@@ -781,36 +874,51 @@ function renderChoices() {
   }
 
   if (snapshot.phaseKind !== "awaitExchange") {
-    exchangeKeep = new Set();
+    resetExchangeChoice();
   }
 
   const exchanging =
     snapshot.phaseKind === "awaitExchange" &&
     snapshot.exchangePlayerId === youId() &&
     snapshot.you?.exchangeDrawn;
+  els.game.classList.toggle("exchanging", Boolean(exchanging));
   if (exchanging) {
     els.exchange.hidden = false;
     const keepCount = snapshot.you.cards.length;
-    const pool = [...snapshot.you.cards, ...snapshot.you.exchangeDrawn];
-    if (exchangeKeep.size === 0) {
-      for (const card of snapshot.you.cards) exchangeKeep.add(card.id);
+    const pool = exchangeCards();
+    if (!exchangeOpen) {
+      exchangeKeep = new Set(snapshot.you.cards.map((card) => card.id));
+      exchangeIncoming = null;
+      exchangeOpen = true;
     }
-    els.exchangePrompt.textContent = `Keep exactly ${keepCount} card${keepCount === 1 ? "" : "s"}. Court draws are included.`;
-    els.exchangeConfirm.disabled = exchangeKeep.size !== keepCount;
-    els.exchangePool.replaceChildren(
-      ...pool.map((card) =>
-        makeCard({
-          character: titleRole(card.role),
-          extraClass: exchangeKeep.has(card.id) ? "kept selectable" : "selectable",
-          pressed: exchangeKeep.has(card.id),
-          onClick: () => {
-            if (exchangeKeep.has(card.id)) exchangeKeep.delete(card.id);
-            else if (exchangeKeep.size < keepCount) exchangeKeep.add(card.id);
-            renderChoices();
-          },
-        }),
-      ),
+    const kept = pool.filter((card) => exchangeKeep.has(card.id));
+    const returned = pool.filter((card) => !exchangeKeep.has(card.id));
+    const ready = exchangeKeep.size === keepCount && !exchangeIncoming;
+    els.exchangePrompt.textContent = exchangeIncoming
+      ? "Tap a kept card to swap."
+      : `You drew 2 cards. Keep ${keepCount} ${keepWord(keepCount)}. Return the rest.`;
+    els.exchangeCount.textContent = `Keeping ${exchangeKeep.size} of ${keepCount}`;
+    els.exchangeKeepLabel.textContent = `Keep in hand · ${kept.length}/${keepCount}`;
+    els.exchangeReturnLabel.textContent = `Return to Court · ${returned.length}`;
+    els.exchangeKeep.replaceChildren(
+      ...(kept.length
+        ? kept.map((card) => renderExchangeCard(card, true))
+        : [exchangeEmpty("Tap a card below to keep it")]),
     );
+    els.exchangeReturn.replaceChildren(
+      ...(returned.length
+        ? returned.map((card) => renderExchangeCard(card, false))
+        : [exchangeEmpty("Returned cards land here")]),
+    );
+    els.exchangeConfirm.disabled = !ready;
+    els.exchangeConfirm.classList.toggle("ready", ready);
+    els.exchangeConfirm.textContent = ready
+      ? keepCount === 1
+        ? "Keep this card"
+        : `Keep these ${keepCount}`
+      : exchangeIncoming
+        ? "Choose a card to swap"
+        : `Keep ${keepCount - exchangeKeep.size} more`;
     hideArc();
     return;
   }
@@ -944,18 +1052,18 @@ function playAction(command) {
 function confirmExchange() {
   if (!snapshot || snapshot.phaseKind !== "awaitExchange" || !snapshot.you?.exchangeDrawn) return;
   const keepCount = snapshot.you.cards.length;
-  if (exchangeKeep.size !== keepCount) {
-    showError(`Keep exactly ${keepCount} card(s)`);
+  if (exchangeKeep.size !== keepCount || exchangeIncoming) {
+    showError(`Keep exactly ${keepCount} ${keepWord(keepCount)}`);
     return;
   }
-  const pool = [...snapshot.you.cards, ...snapshot.you.exchangeDrawn];
+  const pool = exchangeCards();
   const returned = pool.filter((card) => !exchangeKeep.has(card.id)).map((card) => card.id);
   if (returned.length !== 2) {
     showError("Return exactly two cards.");
     return;
   }
   sendCommand({ kind: "returnCards", cardIds: [returned[0], returned[1]] });
-  exchangeKeep = new Set();
+  resetExchangeChoice();
 }
 
 function fillRulesRoles() {
