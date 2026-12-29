@@ -1,0 +1,29 @@
+stateDiagram-v2
+    [*] --> Connected: hello(sessionToken)
+
+    Connected --> Queued: command / drop / hello / timeout
+    Queued --> HandleHead: room.queue Promise chain
+    HandleHead --> IdempotentReplay: processed.has(seat:commandId)
+    IdempotentReplay --> Broadcast: cached ok or error
+    HandleHead --> ApplyEngine: unseen commandId
+    ApplyEngine --> Rejected: wrongPhase / notActor / alreadyResponded
+    ApplyEngine --> AwaitAction: income resolved
+    ApplyEngine --> AwaitActionChallenge: tax / steal / assassinate / exchange
+    ApplyEngine --> AwaitBlock: foreignAid or unchallenged blockable action
+    ApplyEngine --> AwaitProve: first challenge wins the window
+    ApplyEngine --> AwaitBlockChallenge: first block wins the window
+    Rejected --> Broadcast
+    AwaitActionChallenge --> AwaitProve: challenge
+    AwaitActionChallenge --> AwaitBlock: all pass and action is blockable
+    AwaitActionChallenge --> AwaitAction: all pass and tax resolves
+    AwaitBlock --> AwaitBlockChallenge: block
+    AwaitBlock --> AwaitAction: all pass, action resolves
+    AwaitBlockChallenge --> AwaitProve: challenge the block
+    AwaitBlockChallenge --> AwaitAction: all pass, block stands
+    AwaitProve --> AwaitAction: prove or concede
+    Broadcast --> Connected
+    Connected --> Disconnected: socket close
+    Disconnected --> Queued: hello(sessionToken) reconnect
+    AwaitActionChallenge --> TimeoutPass: RESPONSE_TIMEOUT_MS
+    AwaitBlock --> TimeoutPass: RESPONSE_TIMEOUT_MS
+    TimeoutPass --> HandleHead
