@@ -1,5 +1,7 @@
-app = "coup"
+app = "aamir-coup"
 primary_region = "iad"
+kill_signal = "SIGTERM"
+kill_timeout = 30
 
 [build]
   dockerfile = "Dockerfile"
@@ -43,6 +45,3 @@ primary_region = "iad"
   memory = "256mb"
   cpu_kind = "shared"
   cpus = 1
-
-kill_signal = "SIGTERM"
-kill_timeout = 30
